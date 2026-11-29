@@ -38,12 +38,11 @@ export default {
         xl: 'calc(var(--radius) + 4px)',
       },
       fontFamily: {
-        // Vazirmatn sits directly behind Inter — BEFORE the metric stand-in —
-        // so Persian letters typed into an ENGLISH interface (a content field,
-        // a note, a heading) are drawn by the face this project ships for that
-        // script instead of by the Arial the stand-in aliases. Inter has no
-        // Arabic letters at all, so Latin text never reaches Vazirmatn.
-        sans: ['Inter', 'Vazirmatn', 'Inter Fallback', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        // 'Vazirmatn Arabic' is the arabic-subset-only alias
+        // (src/styles/fonts-arabic-fallback.css), behind the metric stand-in:
+        // it can only ever draw Arabic-script letters, so an English page never
+        // fetches it and its Latin text is set exactly as before.
+        sans: ['Inter', 'Inter Fallback', 'Vazirmatn Arabic', 'ui-sans-serif', 'system-ui', 'sans-serif'],
         mono: ['ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       boxShadow: {

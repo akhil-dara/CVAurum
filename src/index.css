@@ -323,9 +323,9 @@
    so the site is typeset like the resumes it makes. Headings only; text
    stays in the interface face. */
 .font-display {
-  /* Vazirmatn before the generic serif: this face has no Persian letters, and a
-     Persian heading in an English interface must not be drawn in Georgia. */
-  font-family: 'Cormorant Garamond', 'Cormorant Fallback', 'Vazirmatn', Georgia, serif;
+  /* The arabic-only alias before the generic serif: this face has no Persian
+     letters, and it can draw nothing else, so Latin headings are unchanged. */
+  font-family: 'Cormorant Garamond', 'Cormorant Fallback', 'Vazirmatn Arabic', Georgia, serif;
   letter-spacing: -0.01em;
   text-wrap: balance;
 }
