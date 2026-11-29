@@ -209,16 +209,16 @@ function SiteMenuSheet({
   )
 }
 
-/** The theme switch as a row. On a phone with saved resumes the header gives
+/** The theme switch as a row (exported for its test). On a phone with saved resumes the header gives
  *  the switch's place to "My resumes" (HeaderActions.tsx), so it lives here
  *  for everyone on a phone. */
-function ThemeRow() {
+export function ThemeRow() {
   const theme = useAppStore((s) => s.settings.theme)
   const update = useAppStore((s) => s.updateSettings)
   const t = useT()
   const isDark =
     theme === 'dark' || (theme === 'system' && typeof window !== 'undefined' && window.matchMedia?.('(prefers-color-scheme: dark)').matches)
-  // Named for the state it switches TO, like the header's icon button.
+  // A switch: the name says what it controls, aria-checked whether it is on.
   return (
     <button
       type="button"
@@ -227,7 +227,7 @@ function ThemeRow() {
       aria-checked={isDark}
       onClick={() => update({ theme: isDark ? 'light' : 'dark' })}
     >
-      <span className="truncate">{t(isDark ? 'ui.lightModeRow' : 'ui.darkModeRow')}</span>
+      <span className="truncate">{t('ui.darkModeRow')}</span>
       {isDark ? <Moon className="h-4 w-4 text-primary" aria-hidden /> : <Sun className="h-4 w-4 text-muted-foreground" aria-hidden />}
     </button>
   )
