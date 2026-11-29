@@ -65,11 +65,11 @@ It is built around a few ideas:
 
 ### 🎨 Templates & Design
 
-- **75 premium, data-driven templates** — Clarity, Obsidian, Onyx Noir, Cascade, Sapphire, Garnet, Initials, Emblem, Verde, Onyx Gold, Pinnacle, Crest, Ribbon, Orchid, Aurum, Aurum Editorial, Swiss Aurum, Atelier, Harvard, Garamond, Aria, Oxford, Cambridge, Vector, Frost, Sterling, Vertex, Apex, Prism, Linen, Quartz, Lumière, Editorial, Amethyst, Terminal, Nova, Scholar, Onyx, Cobalt, Academia, Verdant, Sienna, Newton, Duet, Slate, Mercury, Halcyon, Graphite, Portrait, Spotlight, Mono, Opal, Plainsong, Quire, Scribe, Beacon, Bare, Signal, Marker, Console, Margin and Measure, plus the thirteen **Signature** designs below — each with folio or icon-chip section headings in three sizes and a refined type scale.
+- **75 free, ATS-ready templates** — Clarity, Obsidian, Onyx Noir, Cascade, Sapphire, Garnet, Initials, Emblem, Verde, Onyx Gold, Pinnacle, Crest, Ribbon, Orchid, Aurum, Aurum Editorial, Swiss Aurum, Atelier, Harvard, Garamond, Aria, Oxford, Cambridge, Vector, Frost, Sterling, Vertex, Apex, Prism, Linen, Quartz, Lumière, Editorial, Amethyst, Terminal, Nova, Scholar, Onyx, Cobalt, Academia, Verdant, Sienna, Newton, Duet, Slate, Mercury, Halcyon, Graphite, Portrait, Spotlight, Mono, Opal, Plainsong, Quire, Scribe, Beacon, Bare, Signal, Marker, Console, Margin and Measure, plus the thirteen **Signature** designs below — each with folio or icon-chip section headings in three sizes and a refined type scale.
 - **Every design exports real, selectable text** in reading order; the gallery's **Strictest layouts** filter narrows to the plainest single-column pages for the strictest parsers.
 - **A public gallery at [`/templates`](https://cvaurum.com/templates)** — every design shown as a picture of its real exported page, set with the same example resume, searchable and filterable, with the Signature collection leading the wall. The editor's own picker uses the same order.
 - **An example library at [`/examples`](https://cvaurum.com/examples)** — 108 complete resumes for named jobs across twelve fields, five career stages and three countries (37 written for India, 24 for the UK), each one written out in full rather than sketched, each on its own page, and each openable in the editor in one click. Every person, employer, address and figure in them is invented; the writing rules they are held to are checked in CI, not trusted. The in-app picker browses the same library.
-- **Full typography control:** separate body / heading / name fonts (**53 bundled, self-hosted fonts** — no CDN; **Latin, Cyrillic, Greek and Vietnamese** in every export: most families carry Cyrillic themselves, and where a family is Latin-only the page and the PDF both fall back, per script, to a bundled face of the same kind), font size, line-height, letter-spacing, separate size scales for section titles, the headline and the contact line, heading case (upper, small caps, or as typed) and name / heading weights, heading spacing and rule weight (with a per-section heading alignment), bullet indent and bullet spacing, accent colors plus an independent colour for the name, the headline, the section titles, the contact line and links (each Auto until set), spacing, and margins — every slider spans the document's full range and has a typed value box beside it.
+- **Full typography control:** separate body / heading / name fonts (**54 bundled, self-hosted fonts** — no CDN; **Latin, Cyrillic, Greek and Vietnamese** in every export, plus **Persian, Arabic and Urdu** through a bundled Arabic-script face: most families carry Cyrillic themselves, and where a family is Latin-only the page and the PDF both fall back, per script, to a bundled face of the same kind), font size, line-height, letter-spacing, separate size scales for section titles, the headline and the contact line, heading case (upper, small caps, or as typed) and name / heading weights, heading spacing and rule weight (with a per-section heading alignment), bullet indent and bullet spacing, accent colors plus an independent colour for the name, the headline, the section titles, the contact line and links (each Auto until set), spacing, and margins — every slider spans the document's full range and has a typed value box beside it.
 - **Layout freedom:** two-column ↔ single-column, **A4 or US-Letter** page size, a one-choice **density** (compact, balanced or airy), light / dark / system theme.
 
 #### The Signature collection
@@ -161,7 +161,7 @@ The structures they introduce are editable, not fixed decoration — see the num
 ### 📲 Installable & Offline (PWA)
 
 - **Install it like a native app** on desktop or mobile (Add to Home Screen / Install). When a new version is out, a small prompt offers to reload (saving the open resume first), so the app never swaps itself out mid-edit.
-- **Works fully offline, zero external requests** — all 53 fonts are **bundled**, the app and its Latin fonts are precached by a service worker, and each resume's export fonts are saved while you are online so the PDF exports with no connection, so CVAurum never contacts a third-party server (not even for fonts). Build resumes with no connection at all.
+- **Works fully offline, zero external requests** — all 54 fonts are **bundled**, the app and its Latin fonts are precached by a service worker, and each resume's export fonts are saved while you are online so the PDF exports with no connection, so CVAurum never contacts a third-party server (not even for fonts). Build resumes with no connection at all.
 
 ### 🔒 Privacy by Default
 
@@ -214,7 +214,7 @@ npm install
 npm run dev
 ```
 
-Open **http://localhost:5173** and start building. CVAurum makes **zero external network requests** — all 53 fonts are bundled with the app — so it works **fully offline** from the very first load and never contacts a third-party server.
+Open **http://localhost:5173** and start building. CVAurum makes **zero external network requests** — all 54 fonts are bundled with the app — so it works **fully offline** from the very first load and never contacts a third-party server.
 
 ### All scripts
 
