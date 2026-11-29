@@ -6,6 +6,23 @@ import { resumeToAtsText } from '@/lib/atsText'
  *  of them says the text is Persian rather than Arabic. */
 const PERSIAN_LETTERS = /[پچژگ]/
 
+/** Letters Urdu writes and neither Persian nor Arabic does: tteh, ddal, rreh,
+ *  noon ghunna, heh goal, do-chashmi heh, yeh barree and its hamza form. Urdu
+ *  writes the four Persian letters too, so these are what tell it apart. */
+const URDU_LETTERS = /[ٹڈڑںہھےۓ]/
+
+/** The script flags for text that holds Arabic-script letters. */
+function arabicScriptOf(text: string): PageScript {
+  const urdu = URDU_LETTERS.test(text)
+  return { arabic: true, persian: !urdu && PERSIAN_LETTERS.test(text), urdu }
+}
+
+/** The language a page in Arabic script is written in, as a BCP-47 tag:
+ *  Urdu, Persian, or Arabic when neither shows its own letters. */
+export function pageLanguage(script: PageScript): 'ur' | 'fa' | 'ar' {
+  return script.urdu ? 'ur' : script.persian ? 'fa' : 'ar'
+}
+
 /** What every address reads as here: Latin, so it never adds a letter. */
 const ADDRESS_STAND_IN = 'https://x'
 
@@ -29,11 +46,12 @@ function withoutAddresses<T>(value: T): T {
 }
 
 /** The answer for a page with no Arabic-script character anywhere. */
-const NO_SCRIPT: Readonly<PageScript> = Object.freeze({ arabic: false, persian: false })
+const NO_SCRIPT: Readonly<PageScript> = Object.freeze({ arabic: false, persian: false, urdu: false })
 
 interface PageScript {
   arabic: boolean
   persian: boolean
+  urdu?: boolean
 }
 
 /** Does any string anywhere in `value` hold an Arabic-script character? A
@@ -55,7 +73,7 @@ function holdsArabicScript(value: unknown): boolean {
  *  (a resume with no dates on it is still neither). */
 function writesArabicDates(metadata: ResumeDocument['metadata']): boolean {
   const language = metadata.dates?.language
-  return language === 'fa' || language === 'ar'
+  return language === 'fa' || language === 'ar' || language === 'ur'
 }
 
 /** The visible-text answer, per content object and then per metadata object.
@@ -91,8 +109,7 @@ export function documentScript(doc: Pick<ResumeDocument, 'content' | 'metadata'>
   // resumeToAtsText reads only `content` and `metadata`; the rest of the
   // document (id, title, timestamps) never reaches the text.
   const text = resumeToAtsText({ ...doc, content: withoutAddresses(doc.content) } as ResumeDocument)
-  const arabic = usesArabicScript(text)
-  const script = { arabic, persian: arabic && PERSIAN_LETTERS.test(text) }
+  const script = usesArabicScript(text) ? arabicScriptOf(text) : { ...NO_SCRIPT }
   if (!byMetadata) cache.set(doc.content, (byMetadata = new WeakMap()))
   byMetadata.set(doc.metadata, script)
   return { ...script }
@@ -121,5 +138,5 @@ export function drawnScript(doc: Pick<ResumeDocument, 'content' | 'metadata'>): 
   if (shown.arabic) return shown
   const words = decorativeWords(doc.metadata)
   if (!usesArabicScript(words)) return shown
-  return { arabic: true, persian: PERSIAN_LETTERS.test(words) }
+  return arabicScriptOf(words)
 }

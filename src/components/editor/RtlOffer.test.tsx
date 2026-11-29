@@ -71,6 +71,11 @@ describe('the right-to-left offer', () => {
     expect(html).toContain('This resume is in Arabic. Mirror the page right to left?')
   })
 
+  it('says Urdu for Urdu', () => {
+    const html = renderToStaticMarkup(<RtlOffer doc={doc('پرویز احمد', (d) => { d.content.basics.label = 'سافٹ ویئر انجینئر' })} />)
+    expect(html).toContain('This resume is in Urdu. Mirror the page right to left?')
+  })
+
   it('renders nothing once declined, or once the page is mirrored', () => {
     empty(renderToStaticMarkup(<RtlOffer doc={doc(PERSIAN_NAME, (d) => (d.metadata.layout.rtlOfferDismissed = true))} />))
     empty(renderToStaticMarkup(<RtlOffer doc={doc(PERSIAN_NAME, (d) => (d.metadata.layout.rtl = true))} />))

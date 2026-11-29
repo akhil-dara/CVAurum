@@ -28,14 +28,14 @@ import { PilcrowLeft } from 'lucide-react'
 import type { ResumeDocument } from '@/types/document'
 import { useResumeStore } from '@/store/useResumeStore'
 import { useAppStore } from '@/store/useAppStore'
-import { documentScript } from '@/lib/script'
+import { documentScript, pageLanguage } from '@/lib/script'
 import { applyRtlSetup, rtlOfferShown, rtlSetupSnapshot, undoRtlSetup } from '@/lib/rtlSetup'
 
 export function RtlOffer({ doc, raised = false }: { doc: ResumeDocument; raised?: boolean }) {
   const script = useMemo(() => documentScript(doc), [doc])
   const shown = rtlOfferShown(doc.metadata, script)
 
-  const language = script.persian ? 'Persian' : 'Arabic'
+  const language = { fa: 'Persian', ur: 'Urdu', ar: 'Arabic' }[pageLanguage(script)]
   const mirror = () => {
     const before = rtlSetupSnapshot(doc.metadata)
     useResumeStore.getState().updateMetadata((m) => applyRtlSetup(m, script))

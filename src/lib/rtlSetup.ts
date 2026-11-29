@@ -1,11 +1,16 @@
 import type { Metadata } from '@/types/metadata'
 import { ARABIC_FAMILY, type FontDef } from '@/data/fonts'
+import { pageLanguage } from '@/lib/script'
 
 /** What src/lib/script.ts `documentScript` reads off the page. */
 export interface PageScript {
   arabic: boolean
   persian: boolean
+  urdu?: boolean
 }
+
+/** Each page language's word for an open range's end. */
+const PRESENT_WORD = { fa: 'اکنون', ur: 'تاحال', ar: 'حتى الآن' } as const
 
 /**
  * Can this face draw Arabic script?
@@ -32,10 +37,11 @@ export function coversArabic(family: string): boolean {
  */
 export function applyRtlSetup(metadata: Metadata, script: PageScript): void {
   metadata.layout.rtl = true
-  metadata.dates.language = script.persian ? 'fa' : 'ar'
+  const language = pageLanguage(script)
+  metadata.dates.language = language
   // The open range's last word, spelled in the page language too, but only
   // while it is still the English default: a word the author typed stays.
-  if (metadata.dates.present.trim() === 'Present') metadata.dates.present = script.persian ? 'اکنون' : 'حتى الآن'
+  if (metadata.dates.present.trim() === 'Present') metadata.dates.present = PRESENT_WORD[language]
   const t = metadata.typography
   if (!coversArabic(t.fontFamily)) t.fontFamily = ARABIC_FAMILY
   if (t.headingFamily && !coversArabic(t.headingFamily)) t.headingFamily = ARABIC_FAMILY

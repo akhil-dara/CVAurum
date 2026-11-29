@@ -34,6 +34,16 @@ describe('applyRtlSetup', () => {
     expect(DATE_LANGUAGE_OPTIONS.some((o) => o.value === 'ar')).toBe(true)
   })
 
+  it('an Urdu resume gets Urdu dates on the Gregorian calendar, and the Urdu word for Present', () => {
+    const m = fresh()
+    applyRtlSetup(m, { arabic: true, persian: false, urdu: true })
+    expect(m.layout.rtl).toBe(true)
+    expect(m.dates.language).toBe('ur')
+    expect(m.dates.present).toBe('تاحال')
+    expect(m.typography.fontFamily).toBe(ARABIC_FAMILY)
+    expect(DATE_LANGUAGE_OPTIONS.some((o) => o.value === 'ur')).toBe(true)
+  })
+
   it('the words an open range ends with are spelled in the page language, unless the author typed their own', () => {
     const fa = fresh()
     applyRtlSetup(fa, { arabic: true, persian: true })

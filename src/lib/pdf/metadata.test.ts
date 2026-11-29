@@ -98,6 +98,12 @@ describe('buildDocInfo', () => {
     arabic.content.basics.label = 'مهندس برمجيات'
     expect(pdfLanguageFor(arabic)).toBe('ar')
 
+    const urdu = createDocument()
+    urdu.metadata.layout.rtl = true
+    urdu.content.basics.name = 'پرویز احمد'
+    urdu.content.basics.label = 'سافٹ ویئر انجینئر'
+    expect(pdfLanguageFor(urdu)).toBe('ur')
+
     const latin = createDocument()
     latin.content.basics.name = 'Alex Morgan'
     expect(pdfLanguageFor(latin)).toBe('en-US')

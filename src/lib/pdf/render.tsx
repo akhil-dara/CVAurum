@@ -41,7 +41,7 @@ import { pxToPt } from './units'
 import { buildDrawList, extractPageBlocks } from './walk'
 import { preparePrintTree } from './prepareTree'
 import { prepareBidi, setBidi, visualLines } from './text'
-import { drawnScript } from '@/lib/script'
+import { drawnScript, pageLanguage } from '@/lib/script'
 import type { PageBlock } from './paginate'
 import { paginate, PaginationImpossibleError, type Pagination, type PaginationInput } from './paginate'
 import { resolveForcedCutsPx } from './pageBreaks'
@@ -487,7 +487,7 @@ async function renderResumePdfNow(doc: ResumeDocument): Promise<Uint8Array> {
     // switches voice for it. A Latin resume passes no languages and none of
     // its marks carries one.
     const tagSink = createTagSink(
-      script.arabic ? { document: docInfo.language, arabic: script.persian ? 'fa' : 'ar' } : undefined
+      script.arabic ? { document: docInfo.language, arabic: pageLanguage(script) } : undefined
     )
     await paintPages(pages, ops, fonts, pxToPt(pageHpx), pageHpx, cutsPx, padding.topPx, decoBoxes, tagSink)
     // The accessibility claim is made ONLY if the tree was actually written,

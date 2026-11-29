@@ -24,7 +24,7 @@ import { documentScript } from '@/lib/script'
 import { applyRtlSetup, turnRtlOff, type PageScript } from '@/lib/rtlSetup'
 
 /** Date languages written in Arabic script: offered only where the page is. */
-const ARABIC_SCRIPT_DATE_LANGUAGES = new Set(['fa', 'ar'])
+const ARABIC_SCRIPT_DATE_LANGUAGES = new Set(['fa', 'ar', 'ur'])
 
 const BULLET_OPTIONS = [
   ['disc', '●'],
