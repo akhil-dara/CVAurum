@@ -82,6 +82,28 @@ describe('what the service worker precaches', () => {
     expect(ignored('fonts/inter-UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2')).toBe(false)
   })
 
+  /**
+   * The Persian interface (its dictionary, the landing prose in Persian and
+   * the Persian sample, about 58 KB gzipped) is a chunk of its own so that an
+   * English visitor never downloads it (src/i18n/faPack.ts). The js glob would
+   * still put it in every install; this keeps it out, and the runtime rule
+   * below keeps it for the Persian visitor who has fetched it once.
+   */
+  it('leaves the Persian chunk out, and caches it once a Persian visitor fetches it', () => {
+    const chunk = 'assets/faPack-BQiqmswq.js'
+    expect(swept(chunk)).toBe(true)
+    expect(ignored(chunk)).toBe(true)
+    expect(ignored('assets/index-BeUQf_tc.js')).toBe(false)
+    expect(ignored('assets/fitReadout-C0sL6Dz5.js')).toBe(false)
+
+    const m = config.match(/urlPattern: (\/[^\n]+\/),\n\s*handler: 'CacheFirst',\n\s*\/\/ The Persian interface/)
+    expect(m, 'the Persian chunk runtime rule moved').toBeTruthy()
+    const re = new RegExp((m as RegExpMatchArray)[1].slice(1, -1))
+    expect(re.test('/assets/faPack-BQiqmswq.js')).toBe(true)
+    expect(re.test('/assets/index-BeUQf_tc.js')).toBe(false)
+    expect(re.test('/assets/notfaPack-BQiqmswq.js')).toBe(false)
+  })
+
   it('still precaches the app itself', () => {
     for (const f of ['index.html', 'assets/index-abc123.js', 'shell.html', 'fonts/inter-UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2']) {
       expect(swept(f), f).toBe(true)

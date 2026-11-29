@@ -430,6 +430,13 @@ export default defineConfig({
           // offline from then on. Dist-relative, like every line here.
           'fonts/vazirmatn-*.woff2',
           ...nonLatinFontFiles(),
+          // The Persian interface: its dictionary, the landing prose in
+          // Persian and the Persian sample (src/i18n/faPack.ts, about 58 KB
+          // gzipped). It is a chunk of its own so that an English visitor
+          // never downloads it, and the js glob above would hand it to every
+          // install anyway. The runtime rule below keeps it for the Persian
+          // visitor once fetched, so the Persian interface works offline.
+          '**/faPack-*.js',
         ],
         // Whatever the precache leaves out of /fonts/ and /fonts-pdf/ (the
         // non-Latin web subsets, the Arabic face, the PDF instances) is cached
@@ -485,6 +492,16 @@ export default defineConfig({
             urlPattern: /\/semantic\/.+\.(wasm|onnx|json|txt)$/,
             handler: 'CacheFirst',
             options: { cacheName: 'cvaurum-semantic', expiration: { maxEntries: 40, maxAgeSeconds: 365 * 24 * 3600 } },
+          },
+          // The Persian interface chunk the precache leaves out (globIgnores
+          // above). Its name carries a hash of its bytes, so CacheFirst never
+          // serves a stale one: a new build asks for a new name. A few entries
+          // so the previous build's copy is dropped soon after an update.
+          {
+            urlPattern: /\/assets\/faPack-[\w-]+\.js$/,
+            handler: 'CacheFirst',
+            // The Persian interface, kept for the visitor who switched to it.
+            options: { cacheName: 'cvaurum-locale', expiration: { maxEntries: 4, maxAgeSeconds: 365 * 24 * 3600 } },
           },
         ],
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
