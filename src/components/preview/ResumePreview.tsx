@@ -1102,16 +1102,16 @@ export function ResumePreview({ doc }: { doc: ResumeDocument }) {
             <div className="pointer-events-auto flex items-center gap-2 rounded-full border border-primary/30 bg-surface/95 py-1 ps-3 pe-1 text-xs font-medium text-foreground shadow-float backdrop-blur">
               <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden />
               <span className="whitespace-nowrap">
-                <T>{'Exact PDF preview'}</T>
+                <T text="Exact PDF preview" />
                 <span className="hidden sm:inline">
-                  <T>{' — this is precisely what exports'}</T>
+                  <T text=" — this is precisely what exports" />
                 </span>
               </span>
               <button
                 className="rounded-full bg-primary px-2.5 py-0.5 text-[11px] font-semibold text-primary-foreground transition hover:brightness-110"
                 onClick={() => useEditorStore.getState().setPreviewExact(false)}
               >
-                <T>{'Back to editing'}</T>
+                <T text="Back to editing" />
               </button>
             </div>
           </div>

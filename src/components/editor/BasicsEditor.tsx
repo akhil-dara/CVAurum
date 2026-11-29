@@ -6,7 +6,7 @@ import type { ResumeDocument } from '@/types/document'
 import { TextField, Row, Labeled } from './fields/Inputs'
 import { CONTACT_ICON_CHOICES } from '@/templates/_shared/atoms'
 import { usePhotoPicker } from './usePhotoPicker'
-import { useLabel } from '@/i18n/labels'
+import { useLabel, verbatim } from '@/i18n/labels'
 
 export function BasicsEditor({ doc }: { doc: ResumeDocument }) {
   const L = useLabel()
@@ -70,7 +70,7 @@ export function BasicsEditor({ doc }: { doc: ResumeDocument }) {
               c.basics.email = v
             })
           }
-          placeholder="you@email.com"
+          placeholder={verbatim('you@email.com')}
         />
         <TextField
           label="Phone"
@@ -113,7 +113,7 @@ export function BasicsEditor({ doc }: { doc: ResumeDocument }) {
             c.basics.url = v
           })
         }
-        placeholder="https://yoursite.com"
+        placeholder={verbatim('https://yoursite.com')}
       />
       {/* How the website LOOKS, as opposed to where it goes. Two full-width
           rows at the same weight as the address itself, on a block that was
@@ -155,7 +155,7 @@ export function BasicsEditor({ doc }: { doc: ResumeDocument }) {
                 c.basics.urlLabel = v
               })
             }
-            placeholder={L('Leave empty to show the address')}
+            placeholder="Leave empty to show the address"
           />
         </div>
       </details>
@@ -305,7 +305,7 @@ function Profiles({ doc }: { doc: ResumeDocument }) {
                 className="input mt-1.5 w-full"
                 value={p.label ?? ''}
                 aria-label={L('Shown as')}
-                placeholder={L('Leave empty to show the address')}
+                placeholder="Leave empty to show the address"
                 onChange={(e) =>
                   update((c) => {
                     c.basics.profiles![i].label = e.target.value

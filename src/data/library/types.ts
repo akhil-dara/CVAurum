@@ -1,5 +1,6 @@
 import type { ResumeContent } from '@/types/document'
 import type { Metadata } from '@/types/metadata'
+import type { LabelText } from '@/i18n/labelTable'
 
 /**
  * The resume sample library: a browsable collection of complete, believable
@@ -31,7 +32,7 @@ export const LIBRARY_CATEGORIES = [
 ] as const
 export type LibraryCategory = (typeof LIBRARY_CATEGORIES)[number]
 
-export const CATEGORY_LABELS: Record<LibraryCategory, string> = {
+export const CATEGORY_LABELS: Record<LibraryCategory, LabelText> = {
   software: 'Software',
   data: 'Data & Analytics',
   engineering: 'Engineering',
@@ -50,7 +51,7 @@ export const CATEGORY_LABELS: Record<LibraryCategory, string> = {
 export const SENIORITIES = ['student', 'entry', 'mid', 'senior', 'lead'] as const
 export type Seniority = (typeof SENIORITIES)[number]
 
-export const SENIORITY_LABELS: Record<Seniority, string> = {
+export const SENIORITY_LABELS: Record<Seniority, LabelText> = {
   student: 'Student',
   entry: 'Entry level',
   mid: 'Mid level',
@@ -63,7 +64,7 @@ export const SENIORITY_LABELS: Record<Seniority, string> = {
 export const REGIONS = ['india', 'us', 'uk'] as const
 export type Region = (typeof REGIONS)[number]
 
-export const REGION_LABELS: Record<Region, string> = {
+export const REGION_LABELS: Record<Region, LabelText> = {
   india: 'India',
   us: 'United States',
   uk: 'United Kingdom',

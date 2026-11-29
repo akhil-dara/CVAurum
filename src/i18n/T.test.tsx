@@ -16,8 +16,15 @@ vi.mock('./index', async (importOriginal) => ({
 
 import { T } from './T'
 import { loadLocale, translate } from './core'
+import { useLabel, verbatim, type LabelText } from './labels'
 
-const read = (text: string) => renderToStaticMarkup(<T>{text}</T>)
+const read = (text: LabelText) => renderToStaticMarkup(<T text={text} />)
+
+/** A name goes through `L()` marked as shown as written. */
+function Name({ text }: { text: string }) {
+  const L = useLabel()
+  return <>{L(verbatim(text))}</>
+}
 
 describe('a panel label', () => {
   beforeAll(() => loadLocale('fa'))
@@ -36,6 +43,6 @@ describe('a panel label', () => {
     expect(read('Company')).toBe(translate('fa', 'field.company'))
     expect(read('Company')).not.toBe('Company')
     // A name is not in the table, so it passes through.
-    expect(read('LinkedIn')).toBe('LinkedIn')
+    expect(renderToStaticMarkup(<Name text="LinkedIn" />)).toBe('LinkedIn')
   })
 })

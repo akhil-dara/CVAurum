@@ -15,7 +15,7 @@ import { SAMPLE_CONTENT } from '@/data/sample'
 import { useLazyMount } from '@/components/preview/lazyMount'
 import { ThumbSkeleton } from '@/components/preview/ThumbSkeleton'
 import { usePhoneLayout } from '@/lib/layoutMode'
-import { useLabel } from '@/i18n/labels'
+import { useLabel, verbatim } from '@/i18n/labels'
 import { PAGE_DIMENSIONS } from '@/types/metadata'
 // The public gallery's own filtering, kept pure so both walls narrow the
 // same way and a design found in one is found in the other.
@@ -24,6 +24,7 @@ import {
   filterTemplates,
   isFilterActive,
   tagChoices,
+  type TagWords,
   type TemplateFilter,
 } from '@/lib/templateFilter'
 import type { TemplateTag } from '@/types/template'
@@ -37,7 +38,7 @@ const TAG_CHOICES = tagChoices(TEMPLATES)
 /** 'two-column' reads as a slug; the chip says it in words. */
 const tagLabel = (tag: TemplateTag) => {
   const words = tag.replace(/-/g, ' ')
-  return words.charAt(0).toUpperCase() + words.slice(1)
+  return (words.charAt(0).toUpperCase() + words.slice(1)) as TagWords<TemplateTag>
 }
 
 export function TemplateGallery({ doc }: { doc: ResumeDocument }) {
@@ -82,13 +83,9 @@ export function TemplateGallery({ doc }: { doc: ResumeDocument }) {
     <div className="space-y-3">
       <p className="text-sm text-muted-foreground">
         {TEMPLATES.length}{' '}
-        <T>{'templates — every one ATS-friendly.'}</T>{' '}
-        <T>
-          {isBlank
-            ? 'Pick one to start; you can switch any time. Previews show example content until you add yours.'
-            : 'Your content flows into every one — switch any time.'}
-        </T>{' '}
-        <T>{phone ? 'Tap Preview on a card for a full-size look.' : 'Hover a card for a full-size look.'}</T>
+        <T text="templates — every one ATS-friendly." />{' '}
+        <T text={isBlank ? 'Pick one to start; you can switch any time. Previews show example content until you add yours.' : 'Your content flows into every one — switch any time.'} />{' '}
+        <T text={phone ? 'Tap Preview on a card for a full-size look.' : 'Hover a card for a full-size look.'} />
       </p>
       <label className="relative block">
         <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
@@ -163,7 +160,7 @@ export function TemplateGallery({ doc }: { doc: ResumeDocument }) {
       )}
       {shown.length === 0 ? (
         <div className="rounded-xl border border-dashed border-border px-4 py-10 text-center">
-          <p className="text-xs font-medium text-foreground"><T>{"Nothing matches all of those"}</T></p>
+          <p className="text-xs font-medium text-foreground"><T text="Nothing matches all of those" /></p>
           <p className="mx-auto mt-1 max-w-[18rem] text-xs text-muted-foreground">
             {t('gallery.allHold')}
           </p>

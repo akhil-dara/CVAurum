@@ -59,7 +59,7 @@ import { useCanonical } from '@/lib/useCanonical'
 import { getTemplate } from '@/templates/registry'
 import { cn } from '@/lib/utils'
 import { useT } from '@/i18n'
-import { useLabel } from '@/i18n/labels'
+import { useLabel, type Label } from '@/i18n/labels'
 import '@/i18n/enSite'
 
 const CANONICAL = 'https://cvaurum.com/examples'
@@ -70,7 +70,7 @@ const SENIORITY_CHOICES = SENIORITIES.map((value) => ({ value, label: SENIORITY_
 const REGION_CHOICES = REGIONS.map((value) => ({ value, label: REGION_LABELS[value] }))
 
 /** What the collection is, in numbers, so the claim above it can be checked. */
-const FACTS: { value: string; label: string; good?: boolean }[] = [
+const FACTS: { value: string; label: Label; good?: boolean }[] = [
   { value: String(LIBRARY_CATEGORIES.length), label: 'fields' },
   { value: String(SENIORITIES.length), label: 'career stages' },
   { value: String(REGIONS.length), label: 'countries' },
@@ -79,7 +79,7 @@ const FACTS: { value: string; label: string; good?: boolean }[] = [
 ]
 
 type SortKey = 'shelf' | 'az'
-const SORTS: { value: SortKey; label: string }[] = [
+const SORTS: { value: SortKey; label: Label }[] = [
   { value: 'shelf', label: 'By field' },
   { value: 'az', label: 'Job title A–Z' },
 ]
@@ -438,7 +438,7 @@ function FacetGroup<T extends string>({
   onToggle,
 }: {
   legend: string
-  choices: readonly { value: T; label: string }[]
+  choices: readonly { value: T; label: Label }[]
   chosen: readonly T[]
   counts: Record<string, number>
   onToggle: (value: T) => void

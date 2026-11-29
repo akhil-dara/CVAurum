@@ -9,7 +9,8 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { TEMPLATES } from '@/templates/registry'
 import type { TemplateConfig, TemplateTag } from '@/types/template'
-import { useLabel } from '@/i18n/labels'
+import type { TagWords } from '@/lib/templateFilter'
+import { useLabel, verbatim, type Label } from '@/i18n/labels'
 import { useT } from '@/i18n'
 
 export const SHELF_TABS = [
@@ -21,7 +22,7 @@ export const SHELF_TABS = [
   { tag: 'classic', label: 'Classic' },
   { tag: 'modern', label: 'Modern' },
   { tag: 'creative', label: 'Creative' },
-] as const satisfies readonly { tag: TemplateTag; label: string }[]
+] as const satisfies readonly { tag: TemplateTag; label: Label }[]
 
 /** The first tab's opening run, hand-ordered: calm designs with some range. */
 /** The Signature designs: Broadsheet leads (the owner's call), then calm structures, loud colour last. */
@@ -30,7 +31,7 @@ const LEAD = ['modern', 'harvard', 'executive', 'cambridge', 'minimal', 'garamon
 const PER_TAB = 14
 
 /** 'two-column' -> 'Two column' (seoPages has the same; importing it would pull that module onto the homepage). */
-const tagLabel = (tag: string) => tag.charAt(0).toUpperCase() + tag.slice(1).replace(/-/g, ' ')
+const tagLabel = (tag: TemplateTag) => (tag.charAt(0).toUpperCase() + tag.slice(1).replace(/-/g, ' ')) as TagWords<TemplateTag>
 
 export function shelfFor(tag: TemplateTag): TemplateConfig[] {
   const signature = tag === 'signature'
@@ -50,8 +51,8 @@ export function TemplateCarousel({
 }: {
   onPick: (id: string) => void
   /** One entry shows that shelf with no tab row. */
-  tabs?: readonly { tag: TemplateTag; label: string }[]
-  label?: string
+  tabs?: readonly { tag: TemplateTag; label: Label }[]
+  label?: Label
 }) {
   const t = useT()
   const L = useLabel()

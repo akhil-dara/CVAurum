@@ -484,7 +484,7 @@ export function HeaderGear({ doc, editMeta, variant }: { doc: ResumeDocument; ed
                 if (!options.length) return null
                 return (
                   <div className="flex items-center gap-2 px-2 pb-1.5">
-                    <span className="w-11 shrink-0 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">Dates</span>
+                    <span className="w-11 shrink-0 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">{L('Dates')}</span>
                     <select
                       className="input h-7 min-w-0 flex-1 px-1.5 text-xs"
                       value={current}
@@ -493,11 +493,11 @@ export function HeaderGear({ doc, editMeta, variant }: { doc: ResumeDocument; ed
                           setDatesLanguage(m, e.target.value)
                         })
                       }
-                      aria-label="Language of the dates"
+                      aria-label={L('Language of the dates')}
                     >
                       {options.map((o) => (
                         <option key={o.value} value={o.value}>
-                          {o.label}
+                          {L(o.label)}
                         </option>
                       ))}
                     </select>

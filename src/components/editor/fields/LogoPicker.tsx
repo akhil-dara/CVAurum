@@ -8,13 +8,14 @@ import { downscaleDataUrl } from '@/lib/image'
 import { ImageCropper } from '../ImageCropper'
 import { Labeled } from './Inputs'
 import { MAX_ENTRY_LOGOS, moveLogoTo } from '@/lib/entryLogos'
+import type { Label } from '@/i18n/labels'
 
 export function LogoPicker({
   label = 'Logo',
   value,
   onChange,
 }: {
-  label?: string
+  label?: Label
   value?: string
   onChange: (v: string) => void
 }) {
@@ -97,7 +98,7 @@ export function LogosPicker({
   logos,
   onLogos,
 }: {
-  label: string
+  label: Label
   logos: string[]
   onLogos: (next: string[]) => void
 }) {

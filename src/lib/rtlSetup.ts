@@ -2,6 +2,7 @@ import type { Metadata } from '@/types/metadata'
 import { ARABIC_FAMILY, type FontDef } from '@/data/fonts'
 import { pageLanguage } from '@/lib/script'
 import { DATE_LANGUAGE_OPTIONS } from '@/lib/utils'
+import { verbatim, type Label } from '@/i18n/verbatim'
 
 /** What src/lib/script.ts `documentScript` reads off the page. */
 export interface PageScript {
@@ -137,9 +138,10 @@ const CANVAS_DATE_LANGUAGES = ['fa', 'ar', 'ur', 'en']
  * thing that choice changes beyond the month names. A language the author set
  * elsewhere stays in the list, so the select never shows a blank.
  */
-export function canvasDateLanguages(script: PageScript, current: string): { value: string; label: string }[] {
+export function canvasDateLanguages(script: PageScript, current: string): { value: string; label: Label }[] {
   if (!script.arabic) return []
-  const label = (v: string) => (v === 'fa' ? 'Persian (Jalali)' : DATE_LANGUAGE_OPTIONS.find((o) => o.value === v)?.label ?? v)
+  const label = (v: string): Label =>
+    v === 'fa' ? 'Persian (Jalali)' : (DATE_LANGUAGE_OPTIONS.find((o) => o.value === v)?.label ?? verbatim(v))
   const values = CANVAS_DATE_LANGUAGES.includes(current) ? CANVAS_DATE_LANGUAGES : [...CANVAS_DATE_LANGUAGES, current]
   return values.map((value) => ({ value, label: label(value) }))
 }

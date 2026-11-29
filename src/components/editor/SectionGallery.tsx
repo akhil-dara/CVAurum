@@ -6,7 +6,7 @@ import { getTemplate } from '@/templates/registry'
 import { SectionPreview } from '@/templates/_shared/Artboard'
 import { sectionLabel } from '@/lib/sections'
 import { PREVIEW_CONTENT } from '@/data/previewSections'
-import { useLabel } from '@/i18n/labels'
+import { useLabel, verbatim } from '@/i18n/labels'
 import { useT } from '@/i18n'
 import '@/i18n/enApp'
 
@@ -92,7 +92,7 @@ export function SectionGallery({
                 <div className="pointer-events-none absolute inset-x-0 bottom-0 h-12" style={{ background: `linear-gradient(to top, ${pageBg}, transparent)` }} />
               </div>
               <div className="flex items-center justify-between gap-2 px-3.5 py-2.5">
-                <span className="truncate text-sm font-semibold text-foreground">{L(sectionLabel(key, doc))}</span>
+                <span className="truncate text-sm font-semibold text-foreground">{L(verbatim(sectionLabel(key, doc)))}</span>
                 {PlusBadge}
               </div>
             </button>

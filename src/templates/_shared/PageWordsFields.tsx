@@ -7,6 +7,7 @@ import { Segmented, Toggle } from '@/components/editor/fields/Controls'
 import { pageFootText, type PageNumberStyle } from '@/lib/pageWords'
 import { translate, type Locale } from '@/i18n/core'
 import { useLocale, useT } from '@/i18n'
+import { verbatim, type Label } from '@/i18n/labels'
 
 type EditMeta = (recipe: (m: Metadata) => void) => void
 
@@ -84,10 +85,10 @@ export function KickerFields({ doc, editMeta, compact }: { doc: ResumeDocument; 
   )
 }
 
-const NUMBER_OPTIONS: { value: PageNumberStyle; label: string }[] = [
-  { value: 'slash', label: '1 / 2' },
-  { value: 'of', label: 'Page 1 of 2' },
-  { value: 'plain', label: '1' },
+const NUMBER_OPTIONS: { value: PageNumberStyle; label: Label }[] = [
+  { value: 'slash', label: verbatim('1 / 2') },
+  { value: 'of', label: verbatim('Page 1 of 2') },
+  { value: 'plain', label: verbatim('1') },
   { value: 'none', label: 'None' },
 ]
 

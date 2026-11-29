@@ -418,9 +418,9 @@ function EmptySectionsChoice() {
       <Segmented<EmptySectionsPref>
         value={pref}
         options={[
-          { value: 'auto', label: L('Auto') },
-          { value: 'show', label: L('Show') },
-          { value: 'hide', label: L('Hide') },
+          { value: 'auto', label: 'Auto' },
+          { value: 'show', label: 'Show' },
+          { value: 'hide', label: 'Hide' },
         ]}
         onChange={setPref}
       />

@@ -33,7 +33,8 @@ import { LinkButton } from './LinkButton'
 import { CanvasDate, type RailValue } from './CanvasDate'
 import { usePopoverA11y } from './popoverA11y'
 import { dateAlignOf, entryMetaOf, entryOrderOf, linkStyleOf, LOCATION_DATE_SEPARATOR } from './sectionClasses'
-import { useLabel } from '@/i18n/labels'
+import { useLabel, type Label, type LabelText } from '@/i18n/labels'
+import { useT } from '@/i18n'
 import { keywordChunks } from '@/lib/keywordChunks'
 
 /**
@@ -1126,17 +1127,20 @@ function ItemHead({
  * fights text selection, and two buttons are reachable from the keyboard for
  * free.
  */
-function ItemMove({ edit, sectionKey, id, label }: { edit?: EditFn; sectionKey: string; id?: string; label: string }) {
+function ItemMove({ edit, sectionKey, id, label }: { edit?: EditFn; sectionKey: string; id?: string; label: LabelText }) {
+  const L = useLabel()
+  const t = useT()
   if (!edit || !id) return null
   const move = (delta: number) => edit((c) => moveItem(c, sectionKey, id, delta))
+  const what = L(label)
   return (
     <span className="rm-item-move no-print" contentEditable={false}>
       <button
         type="button"
         onMouseDown={(e) => e.preventDefault()}
         onClick={() => move(-1)}
-        aria-label={`Move ${label} earlier`}
-        title={`Move ${label} up`}
+        aria-label={t('canvas.moveEarlier', { label: what })}
+        title={t('canvas.moveUp', { label: what })}
       >
         <ChevronUp />
       </button>
@@ -1144,8 +1148,8 @@ function ItemMove({ edit, sectionKey, id, label }: { edit?: EditFn; sectionKey: 
         type="button"
         onMouseDown={(e) => e.preventDefault()}
         onClick={() => move(1)}
-        aria-label={`Move ${label} later`}
-        title={`Move ${label} down`}
+        aria-label={t('canvas.moveLater', { label: what })}
+        title={t('canvas.moveDown', { label: what })}
       >
         <ChevronDown />
       </button>
@@ -1162,8 +1166,10 @@ function ItemDelete({
   edit?: EditFn
   sectionKey: string
   id?: string
-  label: string
+  label: LabelText
 }) {
+  const L = useLabel()
+  const t = useT()
   if (!edit || !id) return null
   return (
     <button
@@ -1174,8 +1180,8 @@ function ItemDelete({
       // In the editor: says what went, with an Undo right there
       // (itemActions.ts, store/deleteItem.ts).
       onClick={() => runItemDelete(edit, sectionKey, id)}
-      aria-label={`Remove ${label}`}
-      title={`Remove ${label}`}
+      aria-label={t('canvas.removeEntry', { label: L(label) })}
+      title={t('canvas.removeEntry', { label: L(label) })}
     >
       <Trash2 />
     </button>
@@ -1226,7 +1232,7 @@ function EditableChips({
   onAdd?: () => void
   onRemove?: (ki: number) => void
   onPruneEmpty?: () => void
-  addLabel?: string
+  addLabel?: Label
   placeholder?: string
   /** Match the style the document actually uses, so the canvas shows what the
    *  export will show. 'inline' renders the keywords as running text with the
@@ -1531,7 +1537,7 @@ function EditableChips({
             pendingFocus.current = items.length
             onAdd()
           }}
-          title="Add a skill"
+          title={L('Add a skill')}
         >
           {L(addLabel)}
         </button>
@@ -3727,7 +3733,10 @@ function Custom({
  *  over and never what to do. That fact moved to its tooltip. */
 function AddEntry({ sectionKey, edit, first }: { sectionKey: string; edit: EditFn; first?: boolean }) {
   const L = useLabel()
-  const label = ADD_LABEL[sectionKey] ?? 'entry'
+  const t = useT()
+  // The noun in the reader's language, then one whole sentence around it:
+  // "+ Add {label}" reads "+ افزودن {label}" in Persian, not two glued pieces.
+  const label = L(ADD_LABEL[sectionKey] ?? 'entry')
   return (
     <div className={`rm-add-entry-row no-print${first ? ' is-first' : ''}`} contentEditable={false}>
       <button
@@ -3735,9 +3744,9 @@ function AddEntry({ sectionKey, edit, first }: { sectionKey: string; edit: EditF
         className="rm-add-btn"
         onMouseDown={(e) => e.preventDefault()}
         onClick={() => edit((c) => pushNewItem(c, sectionKey))}
-        title={first ? `Add ${L(label)}. An empty section is left out of the PDF.` : `Add ${L(label)}`}
+        title={t(first ? 'canvas.addEntryFirst' : 'canvas.addEntryTitle', { label })}
       >
-        {L('+ Add')} {L(label)}
+        {t('canvas.addEntry', { label })}
       </button>
     </div>
   )

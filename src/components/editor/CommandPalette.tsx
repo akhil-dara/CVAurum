@@ -20,7 +20,8 @@ import { useEditorStore } from '@/store/useEditorStore'
 import { useAppStore } from '@/store/useAppStore'
 import { runPdfExport } from '@/lib/pdf/exportFlow'
 import { switchLanguage } from '@/components/ui/LanguageToggle'
-import { LOCALE_NAME, useLocale, type Locale } from '@/i18n'
+import { LOCALE_NAME, useLocale, useT, type Locale } from '@/i18n'
+import '@/i18n/enApp'
 
 interface Cmd {
   id: string
@@ -103,6 +104,7 @@ export function CommandPalette({ doc }: { doc: ResumeDocument }) {
   const inputRef = useRef<HTMLInputElement>(null)
   const listRef = useRef<HTMLDivElement>(null)
   const locale = useLocale()
+  const tr = useT()
 
   // Global keybind (and a custom event so buttons can open it too).
   useEffect(() => {
@@ -271,8 +273,8 @@ export function CommandPalette({ doc }: { doc: ResumeDocument }) {
       cmds.push({
         id: 'rtl',
         group: 'View',
-        label: 'Right-to-left page',
-        hint: on ? 'on: turn off' : 'mirror the page right to left',
+        label: tr('palette.rtl'),
+        hint: tr(on ? 'palette.rtlOn' : 'palette.rtlOff'),
         run: () =>
           updateMetadata((m) => {
             if (on) turnRtlOff(m)
@@ -295,7 +297,7 @@ export function CommandPalette({ doc }: { doc: ResumeDocument }) {
     cmds.push(languageCommand(locale))
 
     return cmds
-  }, [doc, locale])
+  }, [doc, locale, tr])
 
   // Opens on what was used last and the actions people come here for; a
   // query ranks word-start matches first (src/lib/paletteRank.ts).

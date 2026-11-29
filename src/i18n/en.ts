@@ -218,6 +218,16 @@ export const en = {
     'In the footer strip this section prints as one line per group. Move it to the main flow to choose a style or a meter.',
   'gear.ringsNeedLevel': 'Rings need a skill with a level',
   'gear.ringsNeedLevelLong': 'Rings need a level on at least one skill.',
+  'canvas.addEntry': '+ Add {label}',
+  'canvas.addEntryTitle': 'Add {label}',
+  'canvas.addEntryFirst': 'Add {label}. An empty section is left out of the PDF.',
+  'canvas.moveEarlier': 'Move {label} earlier',
+  'canvas.moveUp': 'Move {label} up',
+  'canvas.moveLater': 'Move {label} later',
+  'canvas.moveDown': 'Move {label} down',
+  'canvas.removeEntry': 'Remove {label}',
+  'gear.iconAutoTitle': "The glyph this section's title suggests ({glyph})",
+  'gear.iconAria': '{name} icon',
 } as const
 
 export type ShellKey = keyof typeof en

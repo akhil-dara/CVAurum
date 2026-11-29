@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ChevronDown } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { commitTyped } from '@/lib/designRanges'
-import { useLabel } from '@/i18n/labels'
+import { useLabel, type Label } from '@/i18n/labels'
 
 export function Slider({
   label,
@@ -14,7 +14,7 @@ export function Slider({
   onChange,
   format,
 }: {
-  label: string
+  label: Label
   value: number
   min: number
   max: number
@@ -95,7 +95,7 @@ export function Slider({
   )
 }
 
-export function Toggle({ label, checked, onChange }: { label: string; checked: boolean; onChange: (v: boolean) => void }) {
+export function Toggle({ label, checked, onChange }: { label: Label; checked: boolean; onChange: (v: boolean) => void }) {
   const L = useLabel()
   return (
     <label className="flex cursor-pointer items-center justify-between gap-2">
@@ -121,7 +121,7 @@ export function Segmented<T extends string>({
   itemClass,
 }: {
   value: T
-  options: { value: T; label: string }[]
+  options: { value: T; label: Label }[]
   onChange: (v: T) => void
   /** Let a long option list flow onto a second line instead of clipping
    *  at the panel's edge (a row of seven text buttons lost its last one). */
@@ -155,9 +155,9 @@ export function Select<T extends string>({
   options,
   onChange,
 }: {
-  label: string
+  label: Label
   value: T
-  options: { value: T; label: string }[]
+  options: { value: T; label: Label }[]
   onChange: (v: T) => void
 }) {
   const L = useLabel()
@@ -185,7 +185,7 @@ export function ColorField({
   onClear,
   note,
 }: {
-  label: string
+  label: Label
   value: string | undefined
   /** What the page draws while nothing is set: the swatch shows it and the
    *  box reads Auto. */
@@ -217,17 +217,17 @@ export function ColorField({
           <button
             type="button"
             onClick={onClear}
-            title="Back to Auto"
+            title={L('Back to Auto')}
             className="h-7 rounded border border-input bg-surface px-1.5 text-[11px] text-muted-foreground transition hover:text-foreground"
           >
-            Auto
+            {L('Auto')}
           </button>
         ) : null}
         <input
           value={value ?? ''}
-          placeholder={onClear ? 'Auto' : undefined}
+          placeholder={onClear ? L('Auto') : undefined}
           onChange={(e) => onChange(e.target.value)}
-          aria-label={`${label} hex`}
+          aria-label={`${L(label)} hex`}
           className="h-7 w-20 rounded border border-input bg-surface px-2 text-xs tabular-nums"
         />
         <label className="relative h-7 w-7 overflow-hidden rounded border border-input" style={{ background: shown }}>
@@ -236,7 +236,7 @@ export function ColorField({
             value={normalizeHex(shown)}
             onChange={(e) => onChange(e.target.value)}
             className="absolute inset-0 cursor-pointer opacity-0"
-            aria-label={label}
+            aria-label={L(label)}
           />
         </label>
       </div>
@@ -287,7 +287,7 @@ export function FieldGroup({
   children,
   defaultOpen = true,
 }: {
-  title: string
+  title: Label
   children: React.ReactNode
   defaultOpen?: boolean
 }) {

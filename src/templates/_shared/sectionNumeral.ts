@@ -1,4 +1,5 @@
 import type { Metadata } from '@/types/metadata'
+import type { LabelText, Verbatim } from '@/i18n/verbatim'
 
 /** The four shapes a running section numeral can take (layout.sectionNumberStyle). */
 export type SectionNumberStyle = Metadata['layout']['sectionNumberStyle']
@@ -11,12 +12,15 @@ export type SectionNumberStyle = Metadata['layout']['sectionNumberStyle']
  * the section Style sheet, where a person looking to switch the numbering off
  * went first - and two hand-written copies of four value/label pairs is
  * exactly the kind of pair that drifts a label at a time.
+ *
+ * A figure reads the same in every language; a title is translated (its row
+ * is in src/i18n/labelTable.ts).
  */
-export const SECTION_NUMBER_STYLES: { value: SectionNumberStyle; label: string; title: string }[] = [
-  { value: 'padded', label: '01', title: 'Two-figure folio (01, 02, 03)' },
-  { value: 'plain', label: '1', title: 'A plain figure (1, 2, 3)' },
-  { value: 'dot', label: '1.', title: 'A figure and a full stop (1., 2., 3.)' },
-  { value: 'roman', label: 'I', title: 'Roman capitals (I, II, III)' },
+export const SECTION_NUMBER_STYLES: { value: SectionNumberStyle; label: Verbatim; title: LabelText }[] = [
+  { value: 'padded', label: '01' as Verbatim, title: 'Two-figure folio (01, 02, 03)' },
+  { value: 'plain', label: '1' as Verbatim, title: 'A plain figure (1, 2, 3)' },
+  { value: 'dot', label: '1.' as Verbatim, title: 'A figure and a full stop (1., 2., 3.)' },
+  { value: 'roman', label: 'I' as Verbatim, title: 'Roman capitals (I, II, III)' },
 ]
 
 /** Value, numeral - largest first, subtractive pairs included, so the walk

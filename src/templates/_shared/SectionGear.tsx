@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useRef, useState } from 'react'
-import { useLabel } from '@/i18n/labels'
+import { useLabel, verbatim, type Label } from '@/i18n/labels'
 import { useT } from '@/i18n'
 import { createPortal } from 'react-dom'
 import { Eye,
@@ -41,19 +41,19 @@ const OPT_IN = new Set<ToggleField>(['showBadges', 'showDuration'])
 
 /** An entry's two head fields. The section says which leads and which is
  *  bold; unset is the title on both rows, the page as it always was. */
-const ENTRY_FIELDS: { label: string; value: 'title' | 'org'; title: string }[] = [
+const ENTRY_FIELDS: { label: Label; value: 'title' | 'org'; title: Label }[] = [
   { label: 'Title', value: 'title', title: 'The position or degree' },
   { label: 'Organization', value: 'org', title: 'The company, school or organization (a custom entry: its subtitle)' },
 ]
 
 /** Where an entry's location prints ('' = the sub-line, the classic look). */
-const LOCATION_PLACEMENTS: { label: string; value: string; title: string }[] = [
+const LOCATION_PLACEMENTS: { label: Label; value: string; title: Label }[] = [
   { label: 'Sub-line', value: '', title: 'Under the title, with the rest of the entry detail' },
   { label: 'With date', value: 'with-date', title: 'Beside the date, on the title row' },
 ]
 
 /** Which edge of the title row the date sits on ('' = the right, as always). */
-const DATE_ALIGNS: { label: string; value: string; title: string }[] = [
+const DATE_ALIGNS: { label: Label; value: string; title: Label }[] = [
   { label: 'Right', value: 'right', title: 'At the right edge of the title row' },
   { label: 'Left', value: 'left', title: 'Ahead of the title, in a column of its own' },
   { label: 'After title', value: 'title', title: 'Straight after the title, on the same row' },
@@ -62,7 +62,7 @@ const DATE_ALIGNS: { label: string; value: string; title: string }[] = [
 
 /** What the line under the title is called in each section, so the in-line
  *  choice names the line it moves the date to. */
-const SUB_LINE: Record<string, string> = {
+const SUB_LINE: Record<string, Label> = {
   certificates: 'Issuer line',
   awards: 'Awarder line',
   publications: 'Publisher line',
@@ -72,14 +72,14 @@ const SUB_LINE: Record<string, string> = {
 
 /** Whether a page break may fall inside one of this section's entries.
  *  undefined = Auto, the document's own switch (page.keepEntriesWhole). */
-const KEEP_ENTRIES: { label: string; value?: boolean; title: string }[] = [
+const KEEP_ENTRIES: { label: Label; value?: boolean; title: Label }[] = [
   { label: 'Auto', value: undefined, title: 'Follow the document (Design panel)' },
   { label: 'On', value: true, title: 'Move a whole entry to the next page rather than break it' },
   { label: 'Off', value: false, title: 'Let a page break fall inside an entry' },
 ]
 
 /** Per-section heading treatments ('' = the template's own default). */
-const HEADING_STYLES: { label: string; value: string }[] = [
+const HEADING_STYLES: { label: Label; value: string }[] = [
   { label: 'Auto', value: '' },
   { label: 'Underline', value: 'underline' },
   { label: 'Rule', value: 'rule-after' },
@@ -92,28 +92,28 @@ const HEADING_STYLES: { label: string; value: string }[] = [
 ]
 
 /** Per-section heading alignment ('' = the template's own). */
-const HEADING_ALIGNS: { label: string; value: string; title: string }[] = [
+const HEADING_ALIGNS: { label: Label; value: string; title: Label }[] = [
   { label: 'Auto', value: '', title: "The template's own alignment" },
   { label: 'Left', value: 'left', title: 'Flush left' },
   { label: 'Center', value: 'center', title: 'Centred over the section' },
 ]
 
 /** Education score placements ('' = inline, the classic look). */
-const SCORE_STYLES: { label: string; value: string }[] = [
+const SCORE_STYLES: { label: Label; value: string }[] = [
   { label: 'Inline', value: '' },
   { label: 'Right', value: 'right' },
   { label: 'Pill', value: 'pill' },
 ]
 
 /** How much room a skill pill takes around its text. */
-const CHIP_SIZES: { label: string; value: string }[] = [
+const CHIP_SIZES: { label: Label; value: string }[] = [
   { label: 'Auto', value: '' },
   { label: 'Compact', value: 's' },
   { label: 'Roomy', value: 'l' },
 ]
 
 /** Skills display styles ('' = the template's own default). */
-const SKILL_STYLES: { label: string; value: string }[] = [
+const SKILL_STYLES: { label: Label; value: string }[] = [
   { label: 'Auto', value: '' },
   { label: 'Pills', value: 'chips' },
   { label: 'Tags', value: 'tags' },
@@ -128,7 +128,7 @@ const SKILL_STYLES: { label: string; value: string }[] = [
  *  a project's tag row can be made to read exactly like a skills row - the
  *  reduced vocabulary was the complaint. Rings alone is left out: a ring
  *  draws a proficiency level, and a project keyword has none to draw. */
-const TAG_STYLES: { label: string; value: string }[] = [
+const TAG_STYLES: { label: Label; value: string }[] = [
   { label: 'Auto', value: '' },
   { label: 'Pills', value: 'chips' },
   { label: 'Tags', value: 'tags' },
@@ -142,7 +142,7 @@ const TAG_STYLES: { label: string; value: string }[] = [
  *  contacts; the address printed under a project title answered nothing at
  *  all until this row. Shown by default, and it stays that way: an address a
  *  portfolio resume prints is a real signal to lose silently. */
-const LINK_STYLES: { label: string; value: string; title: string }[] = [
+const LINK_STYLES: { label: Label; value: string; title: Label }[] = [
   { label: 'Auto', value: '', title: "Follow the document's link style (Design panel)" },
   { label: 'Tag', value: 'tag', title: 'The same small paper tag a named link wears' },
   { label: 'Plain', value: 'plain', title: 'The address as ordinary text' },
@@ -150,7 +150,7 @@ const LINK_STYLES: { label: string; value: string; title: string }[] = [
 ]
 
 /** Entry-flow layouts ('' = the template's own default). */
-const ENTRY_LAYOUTS: { label: string; value: string }[] = [
+const ENTRY_LAYOUTS: { label: Label; value: string }[] = [
   { label: 'Auto', value: '' },
   { label: 'Timeline', value: 'timeline' },
   { label: 'Cards', value: 'cards' },
@@ -160,7 +160,7 @@ const ENTRY_LAYOUTS: { label: string; value: string }[] = [
 
 /** Section badge treatments - one choice for the whole document, so the row
  *  that offers them says so. Folio first: it is the default. */
-const ICON_STYLES: { label: string; value: Metadata['layout']['sectionIconStyle'] }[] = [
+const ICON_STYLES: { label: Label; value: Metadata['layout']['sectionIconStyle'] }[] = [
   { label: 'Folio', value: 'folio' },
   { label: 'Chip', value: 'chip' },
   { label: 'Plain', value: 'plain' },
@@ -171,10 +171,10 @@ const ICON_STYLES: { label: string; value: Metadata['layout']['sectionIconStyle'
 ]
 
 /** Section badge sizes, document-wide as well. */
-const ICON_SIZES: { label: string; value: Metadata['layout']['sectionIconSize']; title: string }[] = [
-  { label: 'S', value: 's', title: 'Small badges' },
-  { label: 'M', value: 'm', title: 'Medium badges' },
-  { label: 'L', value: 'l', title: 'Large badges' },
+const ICON_SIZES: { label: Label; value: Metadata['layout']['sectionIconSize']; title: Label }[] = [
+  { label: verbatim('S'), value: 's', title: 'Small badges' },
+  { label: verbatim('M'), value: 'm', title: 'Medium badges' },
+  { label: verbatim('L'), value: 'l', title: 'Large badges' },
 ]
 
 /* Tiny visual mock of each style so users SEE what they're picking. */
@@ -458,25 +458,25 @@ const HAS_SUMMARY = new Set(['work'])
 const HAS_ORG = HAS_ENTRY_ORG
 
 /** Per-section bullet markers (glyph chips — the marker itself is the preview). */
-const BULLET_CHOICES: { v: string; label: string; title: string }[] = [
+const BULLET_CHOICES: { v: string; label: Label; title: Label }[] = [
   { v: '', label: 'Auto', title: 'Use the resume-wide bullet style (Design panel)' },
-  { v: 'disc', label: '•', title: 'Disc' },
-  { v: 'circle', label: '○', title: 'Circle' },
-  { v: 'square', label: '▪', title: 'Square' },
-  { v: 'dash', label: '–', title: 'Dash' },
-  { v: 'arrow', label: '›', title: 'Arrow' },
-  { v: 'check', label: '✓', title: 'Check' },
-  { v: 'diamond', label: '◆', title: 'Diamond' },
-  { v: 'chevron', label: '>', title: 'Chevron' },
+  { v: 'disc', label: verbatim('•'), title: 'Disc' },
+  { v: 'circle', label: verbatim('○'), title: 'Circle' },
+  { v: 'square', label: verbatim('▪'), title: 'Square' },
+  { v: 'dash', label: verbatim('–'), title: 'Dash' },
+  { v: 'arrow', label: verbatim('›'), title: 'Arrow' },
+  { v: 'check', label: verbatim('✓'), title: 'Check' },
+  { v: 'diamond', label: verbatim('◆'), title: 'Diamond' },
+  { v: 'chevron', label: verbatim('>'), title: 'Chevron' },
   { v: 'none', label: 'None', title: 'No bullet markers' },
 ]
 
 /** Per-section proficiency meters (skills & languages). */
-const METER_CHOICES: { v: string; label: string; title: string }[] = [
+const METER_CHOICES: { v: string; label: Label; title: Label }[] = [
   { v: '', label: 'Auto', title: 'Use the resume-wide meter style (Design panel)' },
-  { v: 'dots', label: '●●●○○', title: 'Dots' },
-  { v: 'bars', label: '▰▰▰▱▱', title: 'Bars' },
-  { v: 'stars', label: '★★★☆☆', title: 'Stars' },
+  { v: 'dots', label: verbatim('●●●○○'), title: 'Dots' },
+  { v: 'bars', label: verbatim('▰▰▰▱▱'), title: 'Bars' },
+  { v: 'stars', label: verbatim('★★★☆☆'), title: 'Stars' },
   { v: 'text', label: 'Text', title: 'Written level (e.g. Native, Professional)' },
   { v: 'none', label: 'None', title: 'Hide proficiency' },
 ]
@@ -839,7 +839,7 @@ export function SectionGear({
     setOpen(true)
   }
 
-  const rows: { label: string; field: ToggleField }[] = []
+  const rows: { label: Label; field: ToggleField }[] = []
   if (HAS_BULLETS.has(base)) rows.push({ label: 'Bullet points', field: 'showBullets' })
   if (HAS_DATES.has(base)) rows.push({ label: 'Dates', field: 'showDates' })
   // A span rides on the dates, so the row goes with them.
@@ -1166,12 +1166,14 @@ export function SectionGear({
                   <>
                     <Group label="Logo & badge size" more>
                       <div className="grid grid-cols-4 gap-1">
-                        {[
-                          { v: '', label: 'Auto' },
-                          { v: 's', label: 'S' },
-                          { v: 'm', label: 'M' },
-                          { v: 'l', label: 'L' },
-                        ].map((b) => (
+                        {(
+                          [
+                            { v: '', label: 'Auto' },
+                            { v: 's', label: verbatim('S') },
+                            { v: 'm', label: verbatim('M') },
+                            { v: 'l', label: verbatim('L') },
+                          ] satisfies { v: string; label: Label }[]
+                        ).map((b) => (
                           <ChipBtn
                             key={b.v || 'auto'}
                             label={b.label}
@@ -1188,12 +1190,14 @@ export function SectionGear({
                     </Group>
                     <Group label="Logo & badge shape" more>
                       <div className="grid grid-cols-4 gap-1">
-                        {[
-                          { v: '', label: 'Auto', title: 'Template default shape' },
-                          { v: 'rounded', label: '▢', title: 'Rounded corners' },
-                          { v: 'circle', label: '◯', title: 'Circle' },
-                          { v: 'square', label: '□', title: 'Square' },
-                        ].map((b) => (
+                        {(
+                          [
+                            { v: '', label: 'Auto', title: 'Template default shape' },
+                            { v: 'rounded', label: verbatim('▢'), title: 'Rounded corners' },
+                            { v: 'circle', label: verbatim('◯'), title: 'Circle' },
+                            { v: 'square', label: verbatim('□'), title: 'Square' },
+                          ] satisfies { v: string; label: Label; title: Label }[]
+                        ).map((b) => (
                           <ChipBtn
                             key={b.v || 'auto'}
                             label={b.label}
@@ -1615,9 +1619,11 @@ function IconChoice({
   value?: string
   onPick: (v: string | undefined) => void
 }) {
+  const L = useLabel()
+  const t = useT()
   const current = sectionIconKind(sectionKey, title, value)
   const suggested = suggestedIcons(title, sectionKey)
-  const labelOf = (k: string) => ICON_KINDS.find((x) => x.kind === k)?.label ?? k
+  const labelOf = (k: string): Label => ICON_KINDS.find((x) => x.kind === k)?.label ?? verbatim(k)
   const cell = (k: string, big: boolean) => {
     const Icon = iconForKind(k)
     const on = value !== undefined && current === k
@@ -1626,15 +1632,15 @@ function IconChoice({
         key={k}
         type="button"
         aria-pressed={on}
-        title={labelOf(k)}
-        aria-label={`${labelOf(k)} icon`}
+        title={L(labelOf(k))}
+        aria-label={t('gear.iconAria', { name: L(labelOf(k)) })}
         onClick={() => onPick(k)}
         className={`flex flex-col items-center justify-center gap-1 rounded-md border transition ${
           big ? 'h-14 px-1' : 'h-9'
         } ${on ? 'border-primary bg-primary/10 text-primary' : 'border-border text-muted-foreground hover:border-primary/50'}`}
       >
         <Icon className={big ? 'h-4 w-4' : 'h-3.5 w-3.5'} aria-hidden />
-        {big ? <span className="text-[10px] leading-none">{labelOf(k)}</span> : null}
+        {big ? <span className="text-[10px] leading-none">{L(labelOf(k))}</span> : null}
       </button>
     )
   }
@@ -1652,7 +1658,7 @@ function IconChoice({
       <div className="grid grid-cols-2 gap-1">
         <ChipBtn
           label="Auto"
-          title={`The glyph this section's title suggests (${labelOf(sectionIconKind(sectionKey, title))})`}
+          title={verbatim(t('gear.iconAutoTitle', { glyph: L(labelOf(sectionIconKind(sectionKey, title))) }))}
           on={value === undefined}
           onClick={() => onPick(undefined)}
         />
@@ -1669,7 +1675,7 @@ const MoreOpen = createContext(true)
  *  setting: it shows once the author asks for More options, so the popover
  *  opens on the five groups people restyle a section with (Show, heading,
  *  bullets or meter, skills, layout) instead of 22 in one scroll. */
-function Group({ label, more, children }: { label: string; more?: boolean; children: React.ReactNode }) {
+function Group({ label, more, children }: { label: Label; more?: boolean; children: React.ReactNode }) {
   const L = useLabel()
   const moreOpen = useContext(MoreOpen)
   if (more && !moreOpen) return null
@@ -1690,8 +1696,8 @@ function ChipBtn({
   disabled,
   reason,
 }: {
-  label: string
-  title?: string
+  label: Label
+  title?: Label
   on: boolean
   onClick: () => void
   /** An option this section cannot take right now; `reason` says why in a
@@ -1707,8 +1713,8 @@ function ChipBtn({
   return (
     <button
       type="button"
-      title={disabled && reason ? reason : title || label}
-      aria-label={glyph ? title || label : undefined}
+      title={disabled && reason ? reason : L(title || label)}
+      aria-label={glyph ? L(title || label) : undefined}
       aria-pressed={on}
       disabled={disabled}
       onClick={onClick}
@@ -1733,7 +1739,7 @@ function StyleChip({
   reason,
   title,
 }: {
-  label: string
+  label: Label
   kind: string
   on: boolean
   onClick: () => void
@@ -1742,7 +1748,7 @@ function StyleChip({
   reason?: string
   /** A fuller sentence for the hover, where the chip's own word is short.
    *  Falls back to that word, which is what every other chip shows. */
-  title?: string
+  title?: Label
 }) {
   const L = useLabel()
   return (
@@ -1768,7 +1774,7 @@ function StyleChip({
   )
 }
 
-function ToggleRow({ label, on, onClick }: { label: string; on: boolean; onClick: () => void }) {
+function ToggleRow({ label, on, onClick }: { label: Label; on: boolean; onClick: () => void }) {
   const L = useLabel()
   return (
     <button

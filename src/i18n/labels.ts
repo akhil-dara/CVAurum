@@ -16,6 +16,9 @@
 import { useCallback } from 'react'
 import { labelKey, translate } from './core'
 import { useLocale } from './index'
+import type { Label } from './verbatim'
+
+export { verbatim, type Label, type LabelText, type Verbatim } from './verbatim'
 
 /** Translate one of the panel's own English labels. Anything the loaded
  *  language's table does not hold — a name, a placeholder example, a sentence
@@ -25,7 +28,7 @@ import { useLocale } from './index'
 export function useLabel() {
   const locale = useLocale()
   return useCallback(
-    (text: string) => {
+    (text: Label): string => {
       const key = labelKey(locale, text)
       return key ? translate(locale, key) : text
     },

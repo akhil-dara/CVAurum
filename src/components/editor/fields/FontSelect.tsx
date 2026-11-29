@@ -3,9 +3,9 @@ import { ChevronDown, Check, Search } from 'lucide-react'
 import { FONTS, FONTS_BY_CATEGORY, FONT_MAP, ensureFont, fontStack, type FontCategory } from '@/data/fonts'
 import { cn } from '@/lib/utils'
 import { offeredFonts } from '@/lib/rtlSetup'
-import { useLabel } from '@/i18n/labels'
+import { useLabel, verbatim, type Label, type LabelText } from '@/i18n/labels'
 
-const CATEGORY_LABELS: Record<FontCategory, string> = {
+const CATEGORY_LABELS: Record<FontCategory, LabelText> = {
   sans: 'Sans-serif',
   serif: 'Serif',
   mono: 'Monospace',
@@ -22,7 +22,7 @@ export function FontSelect({
   arabicPage = false,
   chosen = [],
 }: {
-  label: string
+  label: Label
   value: string
   onChange: (v: string) => void
   allowInherit?: boolean
@@ -79,7 +79,7 @@ export function FontSelect({
             </div>
             <div className="max-h-64 overflow-auto p-1">
               {allowInherit && (
-                <Option name="" label={L('Same as body')} value={value} onPick={onChange} setOpen={setOpen} />
+                <Option name="" label="Same as body" value={value} onPick={onChange} setOpen={setOpen} />
               )}
               {filtered.map((g) => (
                 <div key={g.cat}>
@@ -87,7 +87,7 @@ export function FontSelect({
                     {L(CATEGORY_LABELS[g.cat])}
                   </div>
                   {g.fonts.map((f) => (
-                    <Option key={f.name} name={f.name} label={f.label} value={value} onPick={onChange} setOpen={setOpen} />
+                    <Option key={f.name} name={f.name} label={f.label ? verbatim(f.label) : undefined} value={value} onPick={onChange} setOpen={setOpen} />
                   ))}
                 </div>
               ))}
@@ -107,7 +107,7 @@ function Option({
   setOpen,
 }: {
   name: string
-  label?: string
+  label?: Label
   value: string
   onPick: (v: string) => void
   setOpen: (v: boolean) => void

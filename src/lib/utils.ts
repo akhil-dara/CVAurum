@@ -3,6 +3,7 @@ import { twMerge } from 'tailwind-merge'
 import { customAlphabet } from 'nanoid'
 import type { Dates } from '@/types/metadata'
 import { translate, type Locale } from '@/i18n/core'
+import type { LabelText } from '@/i18n/labelTable'
 
 /** Tailwind-aware className combiner. */
 export function cn(...inputs: ClassValue[]) {
@@ -423,7 +424,9 @@ function arabicCount(n: number, unit: 'year' | 'month'): string {
 const DATE_LANGUAGES: Record<
   string,
   {
-    label: string
+    /** The language's English name, as the Design panel lists it (and
+     *  translates it: a row in src/i18n/labelTable.ts). */
+    label: LabelText
     words: [yr: string, yrs: string, mo: string, mos: string]
     /** The unit word for a count, where one-or-many is not enough. */
     count?: (n: number, unit: 'year' | 'month') => string
@@ -454,7 +457,7 @@ const DATE_LANGUAGES: Record<
 
 /** The language list the date settings offer, in the table's own order. Any
  *  other BCP-47 tag still works when set by hand; its spans read in English. */
-export const DATE_LANGUAGE_OPTIONS: { value: string; label: string }[] = Object.entries(DATE_LANGUAGES).map(
+export const DATE_LANGUAGE_OPTIONS: { value: string; label: LabelText }[] = Object.entries(DATE_LANGUAGES).map(
   ([value, { label }]) => ({ value, label })
 )
 

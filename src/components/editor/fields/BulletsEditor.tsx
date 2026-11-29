@@ -3,6 +3,7 @@ import { SortableList } from '../SortableList'
 import { RichTextLazy as RichTextEditor } from './RichTextLazy'
 import { Labeled } from './Inputs'
 import { htmlEscape } from '@/lib/utils'
+import type { Label } from '@/i18n/labels'
 
 export function BulletsEditor({
   label,
@@ -10,10 +11,10 @@ export function BulletsEditor({
   onChange,
   placeholder,
 }: {
-  label?: string
+  label?: Label
   items: string[]
   onChange: (items: string[]) => void
-  placeholder?: string
+  placeholder?: Label
 }) {
   const ids = items.map((_, i) => String(i))
   // The arrows are the twin of the canvas bullet tools, and the only way to

@@ -1,4 +1,5 @@
 import { folioIconKind, type FolioIconKind } from './folioIcons'
+import type { LabelText } from '@/i18n/labelTable'
 
 /**
  * Which glyph a section's heading badge wears.
@@ -10,7 +11,7 @@ import { folioIconKind, type FolioIconKind } from './folioIcons'
  * the section that happens to use them, so a custom section can wear any of
  * them.
  */
-export const ICON_KINDS: { kind: FolioIconKind; label: string; words: string[] }[] = [
+export const ICON_KINDS: { kind: FolioIconKind; label: LabelText; words: string[] }[] = [
   { kind: 'summary', label: 'Lines', words: ['summary', 'profile', 'about', 'objective', 'overview', 'statement'] },
   { kind: 'work', label: 'Briefcase', words: ['work', 'experience', 'employment', 'career', 'leadership', 'internship', 'freelance', 'consulting', 'positions'] },
   { kind: 'education', label: 'Cap', words: ['education', 'course', 'coursework', 'training', 'study', 'school', 'academic', 'degree', 'thesis', 'teaching'] },

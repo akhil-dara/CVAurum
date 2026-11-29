@@ -3,9 +3,9 @@ import { ChevronLeft, ChevronRight, X } from 'lucide-react'
 import { cn, monthNames } from '@/lib/utils'
 import { parseYM, pickMonthYear } from '@/lib/monthYear'
 import { useResumeStore } from '@/store/useResumeStore'
-import { useLabel } from '@/i18n/labels'
+import { useLabel, type Label } from '@/i18n/labels'
 
-export function Labeled({ label, hint, children, className }: { label?: string; hint?: string; children: ReactNode; className?: string }) {
+export function Labeled({ label, hint, children, className }: { label?: Label; hint?: Label; children: ReactNode; className?: string }) {
   // One place translates every field's label and hint: a call site keeps
   // saying label="Company", and the table in src/i18n/labels.ts decides what
   // the Persian panel says (and leaves a name alone).
@@ -82,11 +82,11 @@ export function TextField({
   hint,
   type = 'text',
 }: {
-  label?: string
+  label?: Label
   value: string
   onChange: (v: string) => void
-  placeholder?: string
-  hint?: string
+  placeholder?: Label
+  hint?: Label
   type?: string
 }) {
   const t = useDebouncedText(value, onChange)
@@ -118,10 +118,10 @@ export function TextAreaField({
   placeholder,
   rows = 3,
 }: {
-  label?: string
+  label?: Label
   value: string
   onChange: (v: string) => void
-  placeholder?: string
+  placeholder?: Label
   rows?: number
 }) {
   const t = useDebouncedText(value, onChange)
@@ -156,7 +156,7 @@ export function DateField({
   allowPresent,
   singleWith,
 }: {
-  label?: string
+  label?: Label
   value: string
   onChange: (v: string) => void
   allowPresent?: boolean
@@ -272,10 +272,10 @@ export function TagInput({
   onChange,
   placeholder,
 }: {
-  label?: string
+  label?: Label
   value: string[]
   onChange: (v: string[]) => void
-  placeholder?: string
+  placeholder?: Label
 }) {
   const L = useLabel()
   const [draft, setDraft] = useState('')
@@ -358,7 +358,7 @@ export function RatingField({
   onChange,
   max = 5,
 }: {
-  label?: string
+  label?: Label
   value?: number
   onChange: (v: number) => void
   max?: number

@@ -21,6 +21,7 @@ import { SiteMenuButton } from '@/components/site/SiteMenu'
 import { useResumeActions, NewResumeModal, SamplePicker } from '@/components/dashboard/newResume'
 import { InstallButton } from '@/components/ui/InstallButton'
 import { useTitle } from '@/lib/useTitle'
+import { verbatim } from '@/i18n/verbatim'
 
 const REPO_URL = 'https://github.com/akhil-dara/cvaurum'
 
@@ -173,8 +174,8 @@ export function Landing() {
           </div>
           <TemplateCarousel
             onPick={(id) => create(true, id)}
-            tabs={[{ tag: 'signature', label: t('land.signature') }]}
-            label={t('land.signatureDesigns')}
+            tabs={[{ tag: 'signature', label: verbatim(t('land.signature')) }]}
+            label={verbatim(t('land.signatureDesigns'))}
           />
         </section>
 

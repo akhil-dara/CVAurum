@@ -3,8 +3,9 @@
  * Design panel picker and the on-canvas header gear, so users always SEE what
  * each layout looks like before picking it.
  */
+import type { LabelText } from '@/i18n/labelTable'
 
-export const HEADER_STYLES: { label: string; value: string }[] = [
+export const HEADER_STYLES: { label: LabelText; value: string }[] = [
   { label: 'Auto', value: '' },
   { label: 'Classic', value: 'standard' },
   { label: 'Centered', value: 'centered' },

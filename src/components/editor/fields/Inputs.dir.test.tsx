@@ -12,7 +12,7 @@ import { TagInput, TextAreaField, TextField } from './Inputs'
 describe('panel fields pick their own direction', () => {
   const cases: Array<[string, () => string]> = [
     ['text field', () => renderToStaticMarkup(<TextField label="Name" value="Priya Menon" onChange={() => {}} />)],
-    ['text area', () => renderToStaticMarkup(<TextAreaField label="About" value="Ships things." onChange={() => {}} />)],
+    ['text area', () => renderToStaticMarkup(<TextAreaField label="Summary" value="Ships things." onChange={() => {}} />)],
     ['tag input', () => renderToStaticMarkup(<TagInput value={['React']} onChange={() => {}} />)],
   ]
   for (const [what, render] of cases) {

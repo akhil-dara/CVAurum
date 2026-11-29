@@ -29,7 +29,7 @@ import { ALL_GUIDES_LINK } from '@/data/pageLinks'
 import { useResumeActions, NewResumeModal, SamplePicker } from '@/components/dashboard/newResume'
 import { useTitle } from '@/lib/useTitle'
 import { useT } from '@/i18n'
-import { useLabel } from '@/i18n/labels'
+import { useLabel, verbatim } from '@/i18n/labels'
 import { useCanonical } from '@/lib/useCanonical'
 import { cn } from '@/lib/utils'
 import {
@@ -40,6 +40,7 @@ import {
   readTemplateFilter,
   tagChoices,
   templateFilterParams,
+  type TagWords,
   type TemplateFilter,
 } from '@/lib/templateFilter'
 import '@/i18n/enSite'
@@ -55,7 +56,7 @@ const GALLERY = galleryOrder(TEMPLATES)
 /** 'two-column' reads as a slug; the chip says it in words. */
 const tagLabel = (tag: TemplateTag) => {
   const words = tag.replace(/-/g, ' ')
-  return words.charAt(0).toUpperCase() + words.slice(1)
+  return (words.charAt(0).toUpperCase() + words.slice(1)) as TagWords<TemplateTag>
 }
 
 /**

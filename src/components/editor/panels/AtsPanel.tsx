@@ -132,7 +132,7 @@ function SkimCard() {
     <div className="flex items-center gap-2.5 rounded-lg border border-border bg-surface p-2.5">
       <span className="mt-0.5 h-2 w-9 shrink-0 rounded-full" style={{ background: 'linear-gradient(90deg, rgba(245,158,11,0.35), rgba(220,38,38,0.65))' }} aria-hidden />
       <div className="min-w-0 flex-1">
-        <p className="text-[13px] font-medium"><T>{"Recruiter skim heat"}</T></p>
+        <p className="text-[13px] font-medium"><T text="Recruiter skim heat" /></p>
         <p className="text-xs leading-snug text-muted-foreground">{t('ats.skimBody')}</p>
       </div>
       <button
@@ -166,7 +166,7 @@ function WritingCard({ doc }: { doc: ResumeDocument }) {
     <div className="space-y-3">
       <div className="flex items-center gap-2">
         <PenLine className="h-4 w-4 text-primary" />
-        <h3 className="text-sm font-semibold"><T>{"Writing strength"}</T></h3>
+        <h3 className="text-sm font-semibold"><T text="Writing strength" /></h3>
         <span className="ms-auto inline-flex items-center gap-1 rounded-full bg-muted px-2 py-0.5 text-[11px] font-medium text-muted-foreground">
           <Sparkles className="h-3 w-3" /> {t('ats.onDevice')}
         </span>
@@ -326,7 +326,7 @@ export function AtsPanel({ doc }: { doc: ResumeDocument }) {
       <div className="space-y-3">
         <div className="flex items-center gap-2">
           <Target className="h-4 w-4 text-primary" />
-          <h3 className="text-sm font-semibold"><T>{"Tailor to a job"}</T></h3>
+          <h3 className="text-sm font-semibold"><T text="Tailor to a job" /></h3>
         </div>
         <p className="text-xs text-muted-foreground">
           {t('ats.jdPaste')}
@@ -351,13 +351,13 @@ export function AtsPanel({ doc }: { doc: ResumeDocument }) {
                 <p className="font-medium">
                   {fill(t('ats.jdMatched'), { matched: report.jd.matched.length, total: report.jd.keywords.length })}
                 </p>
-                <p className="mt-1 text-xs text-muted-foreground"><T>{"Found in your resume vs. extracted from the job post."}</T></p>
+                <p className="mt-1 text-xs text-muted-foreground"><T text="Found in your resume vs. extracted from the job post." /></p>
               </div>
             </div>
 
             {report.jd.missing.length > 0 && (
               <div>
-                <p className="mb-1.5 text-xs font-medium text-muted-foreground"><T>{"Missing keywords"}</T></p>
+                <p className="mb-1.5 text-xs font-medium text-muted-foreground"><T text="Missing keywords" /></p>
                 <div className="flex flex-wrap gap-1.5">
                   {report.jd.missing.map((k) => (
                     <span key={k} className="chip border-warning/40 bg-warning/10 text-[11px] text-warning">
@@ -369,7 +369,7 @@ export function AtsPanel({ doc }: { doc: ResumeDocument }) {
             )}
             {report.jd.matched.length > 0 && (
               <div>
-                <p className="mb-1.5 text-xs font-medium text-muted-foreground"><T>{"Matched"}</T></p>
+                <p className="mb-1.5 text-xs font-medium text-muted-foreground"><T text="Matched" /></p>
                 <div className="flex flex-wrap gap-1.5">
                   {report.jd.matched.map((k) => (
                     <span key={k} className="chip border-success/40 bg-success/10 text-[11px] text-success">

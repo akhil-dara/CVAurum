@@ -1,62 +1,40 @@
 /**
- * The label table, checked against the source that uses it.
+ * The label table, and the check that holds the source to it.
  *
- * `<T>Layout</T>` and `L('Company')` are looked up by the English string
- * itself (src/i18n/labels.ts), which is what keeps forty call sites readable —
- * and what makes a typo silent: one letter changed in a JSX string and the
- * label quietly renders in English for ever. The dictionaries are checked by
- * src/i18n/dict.test.ts; this is the other half, the table.
+ * `<T text="Layout" />`, `L('Company')` and a field's `label="Company"` are
+ * looked up by the English string itself (src/i18n/labels.ts), which is what
+ * keeps forty call sites readable - and what once made a typo silent: one
+ * letter changed and the label rendered in English for ever, while a test
+ * that read the source with a regex missed every label passed through a
+ * prop, a ternary or bare JSX text. So the strings are TYPED: each of those
+ * accepts only `LabelText`, the keys of the table, or a string marked
+ * `verbatim()`. A label with no row is a compile error where it is written;
+ * the lines marked @ts-expect-error below fail `tsc` the day that stops being
+ * true. The dictionaries themselves are checked by src/i18n/dict.test.ts.
  */
-import { readFileSync, readdirSync, statSync } from 'node:fs'
-import { join, relative } from 'node:path'
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { LABELS } from './labelTable'
-
-const ROOT = join(__dirname, '..', '..')
-
-/** Every `.tsx` file under src/, tests excluded: a test may spell a label to
- *  assert it, and that spelling is not a call site. */
-function sources(dir: string, out: string[] = []): string[] {
-  for (const name of readdirSync(dir)) {
-    const path = join(dir, name)
-    const stat = statSync(path)
-    if (stat.isDirectory()) sources(path, out)
-    else if (name.endsWith('.tsx') && !name.endsWith('.test.tsx')) out.push(path)
-  }
-  return out
-}
-
-/** The literals handed to the two translation entry points. */
-function usedLabels(source: string): string[] {
-  const found: string[] = []
-  // <T>Layout</T> and <T>{'Layout'}</T>, single or double quoted, no template
-  // literals (a computed label cannot be checked here).
-  const t = /<T>\s*\{?\s*(["'])((?:\\.|(?!\1)[^\\])*)\1\s*\}?\s*<\/T>/g
-  for (const m of source.matchAll(t)) found.push(m[2])
-  // L('Company')
-  const l = /\bL\(\s*(["'])((?:\\.|(?!\1)[^\\])*)\1\s*\)/g
-  for (const m of source.matchAll(l)) found.push(m[2])
-  return found
-}
+import { verbatim, type Label, type LabelText } from './verbatim'
+import type { TagWords } from '@/lib/templateFilter'
+import type { TemplateTag } from '@/types/template'
 
 describe('the label table', () => {
-  const files = sources(join(ROOT, 'src'))
-  const used = new Map<string, string>()
-  for (const file of files) {
-    for (const label of usedLabels(readFileSync(file, 'utf8'))) {
-      if (!used.has(label)) used.set(label, relative(ROOT, file))
-    }
-  }
-
-  it('has a row for every label the source translates', () => {
-    const missing = [...used].filter(([text]) => !(text in LABELS))
-    expect(
-      missing.map(([text, file]) => `${text}  (${file})`),
-      'add these to LABELS in src/i18n/labelTable.ts, or the label renders in English'
-    ).toEqual([])
+  it('is what a translated label is checked against, at compile time', () => {
+    const known: LabelText = 'Company'
+    // @ts-expect-error: no row in the table, so not a label the panel may show
+    const unknown: LabelText = 'A label nobody translated'
+    // @ts-expect-error: a plain string is no label either: it says nothing about a row
+    const loose: Label = String('Company')
+    // A name passes only when it says it is shown as written.
+    const name: Label = verbatim('LinkedIn')
+    // Every design tag a chip translates has its row.
+    const tagsHaveRows: TagWords<TemplateTag> extends LabelText ? true : false = true
+    expect([known, unknown, loose, name, tagsHaveRows]).toHaveLength(5)
   })
 
-  it('translates every row it holds, in both languages', () => {
+  it('maps every row to a dictionary key', () => {
     for (const [text, key] of Object.entries(LABELS)) {
       expect(key, text).toMatch(/^[a-z]+\.[A-Za-z0-9.]+$/)
     }

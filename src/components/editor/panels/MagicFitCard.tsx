@@ -11,6 +11,7 @@ import { Slider, Toggle, Segmented } from '../fields/Controls'
 import { FitReadout } from './FitReadout'
 import { useT } from '@/i18n'
 import { T } from '@/i18n/T'
+import { verbatim } from '@/i18n/labels'
 import '@/i18n/enAts'
 
 type FitTarget = Metadata['page']['fit']['target']
@@ -65,13 +66,13 @@ export function MagicFitCard({ doc }: { doc: ResumeDocument }) {
       {on && (
         <>
           <div>
-            <label className="label"><T>{'Pages'}</T></label>
+            <label className="label"><T text="Pages" /></label>
             <Segmented<`${FitTarget}`>
               value={`${fit.target}`}
               options={[
-                { value: '1', label: '1' },
-                { value: '2', label: '2' },
-                { value: '3', label: '3' },
+                { value: '1', label: verbatim('1') },
+                { value: '2', label: verbatim('2') },
+                { value: '3', label: verbatim('3') },
               ]}
               onChange={(v) =>
                 update((md) => {
@@ -85,7 +86,7 @@ export function MagicFitCard({ doc }: { doc: ResumeDocument }) {
           </div>
           <Suggest doc={doc} />
           <details className="space-y-3" open={rulesOpen} onToggle={(e) => setRulesOpen((e.currentTarget as HTMLDetailsElement).open)}>
-            <summary className="cursor-pointer text-xs font-medium text-muted-foreground"><T>{'Fit rules'}</T></summary>
+            <summary className="cursor-pointer text-xs font-medium text-muted-foreground"><T text="Fit rules" /></summary>
             <div className="mt-3 space-y-3">
               <Slider
                 label="Body size never below"
@@ -121,7 +122,7 @@ export function MagicFitCard({ doc }: { doc: ResumeDocument }) {
                 )}
               </p>
               <div>
-                <label className="label"><T>{'Shrink first'}</T></label>
+                <label className="label"><T text="Shrink first" /></label>
                 <Segmented<FitPriority>
                   value={fit.priority}
                   options={[
@@ -140,7 +141,7 @@ export function MagicFitCard({ doc }: { doc: ResumeDocument }) {
                 </p>
               </div>
               <div>
-                <label className="label"><T>{'Keep as set'}</T></label>
+                <label className="label"><T text="Keep as set" /></label>
                 <div className="flex flex-wrap gap-1.5" role="group" aria-label={t('fit.keepSet')}>
                   {LOCKS.map((l) => {
                     const locked = fit.lock[l.key]
