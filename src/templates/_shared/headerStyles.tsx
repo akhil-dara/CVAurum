@@ -26,7 +26,7 @@ export const HEADER_STYLES: { label: LabelText; value: string }[] = [
  * composed - the canvas gear and the Design panel both draw this list, so a
  * phone reaches every one of them.
  */
-export const ART_BANDS: { label: string; value: string }[] = [
+export const ART_BANDS: { label: LabelText; value: string }[] = [
   { label: 'None', value: 'none' },
   { label: 'Navy gold', value: 'navy-gold' },
   { label: 'Terracotta', value: 'terracotta' },
@@ -155,7 +155,7 @@ export function ArtBandRow({ value, onPick }: { value: string; onPick: (band: st
             type="button"
             role="radio"
             aria-checked={on}
-            title={a.label}
+            title={L(a.label)}
             onClick={() => onPick(a.value)}
             className={`flex w-[64px] flex-col items-center gap-1 rounded-lg border p-1.5 transition ${on ? 'border-primary bg-primary/10 ring-1 ring-primary' : 'border-border bg-surface hover:border-primary/50'}`}
           >
@@ -163,7 +163,7 @@ export function ArtBandRow({ value, onPick }: { value: string; onPick: (band: st
               <ArtMini kind={a.value} />
             </span>
             <span className={`text-center text-[11px] font-medium leading-tight ${on ? 'text-primary' : 'text-muted-foreground'}`}>
-              {a.label}
+              {L(a.label)}
             </span>
           </button>
         )
