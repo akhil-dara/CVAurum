@@ -9,7 +9,7 @@
  * it, so a component still imports `useT` and `Locale` from `@/i18n`.
  */
 import { en, type MsgKey } from './en'
-import { fa } from './fa'
+import type { PersianPack } from './faPack'
 
 export type { MsgKey }
 
@@ -34,12 +34,50 @@ export function dirOf(locale: Locale): 'ltr' | 'rtl' {
   return locale === 'fa' ? 'rtl' : 'ltr'
 }
 
-const DICTS: Record<Locale, Record<MsgKey, string>> = { en, fa }
+/** The dictionaries loaded so far. English is always here; Persian joins it
+ *  when `loadLocale('fa')` has run. */
+const DICTS: Partial<Record<Locale, Record<MsgKey, string>>> = { en }
+
+let persian: PersianPack | null = null
+let persianLoading: Promise<void> | null = null
+
+/** Fetch what a language needs before the interface switches to it.
+ *
+ *  Persian (the dictionary, the landing prose, the sample resume) is a chunk
+ *  of its own, so an English visitor never downloads it: the app awaits this
+ *  in `init` for a saved Persian choice, before the first paint, and in
+ *  `updateSettings` before it switches. English has nothing to fetch. */
+export function loadLocale(locale: Locale): Promise<void> {
+  if (locale !== 'fa' || persian) return Promise.resolve()
+  persianLoading ??= import('./faPack').then(
+    (m) => {
+      persian = m.persian
+      DICTS.fa = m.persian.dict
+    },
+    (e: unknown) => {
+      // A failed fetch (offline, a stale deploy) may be retried later.
+      persianLoading = null
+      throw e
+    },
+  )
+  return persianLoading
+}
+
+/** Whether a language's words are here yet. */
+export function isLocaleLoaded(locale: Locale): boolean {
+  return locale === 'en' || Boolean(DICTS[locale])
+}
+
+/** The Persian landing prose and sample, once `loadLocale('fa')` has run. */
+export function persianPack(): PersianPack | null {
+  return persian
+}
 
 /** One sentence in one language, with `{n}`-style figures filled in.
  *
  *  Missing keys fall back to English rather than to the key: a stray English
- *  sentence is a smaller failure than "top.downloadPdf" on a button. */
+ *  sentence is a smaller failure than "top.downloadPdf" on a button. So does a
+ *  language whose dictionary has not loaded yet (`loadLocale`). */
 export function translate(locale: Locale, key: MsgKey, vars?: Record<string, string | number>): string {
   const dict = DICTS[locale] ?? en
   let text = dict[key] ?? en[key] ?? key

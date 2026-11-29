@@ -23,6 +23,25 @@ function visit(search: string) {
   vi.stubGlobal('location', { search })
 }
 
+describe('the Persian chunk', () => {
+  beforeEach(() => {
+    saved = { ...DEFAULT_SETTINGS }
+    useAppStore.setState({ settings: { ...DEFAULT_SETTINGS }, settingsLoaded: false })
+  })
+  afterEach(() => vi.unstubAllGlobals())
+
+  it('is in before the first paint of a Persian session', async () => {
+    const { isLocaleLoaded, translate } = await import('@/i18n/core')
+    // First in this file, so nothing has fetched Persian yet.
+    expect(isLocaleLoaded('fa')).toBe(false)
+    saved = { ...DEFAULT_SETTINGS, locale: 'fa' }
+    visit('')
+    await useAppStore.getState().init()
+    expect(isLocaleLoaded('fa')).toBe(true)
+    expect(translate(useAppStore.getState().settings.locale, 'ui.language')).toBe('زبان')
+  })
+})
+
 describe('useAppStore.init', () => {
   beforeEach(() => {
     saved = { ...DEFAULT_SETTINGS }

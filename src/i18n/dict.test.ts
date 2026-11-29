@@ -7,15 +7,18 @@
  * translated, and a `{n}` on one side with no counterpart on the other — a
  * figure that would silently print as "{n}" in one language.
  */
-import { describe, expect, it } from 'vitest'
+import { beforeAll, describe, expect, it } from 'vitest'
 import { en } from './en'
 import { fa } from './fa'
-import { LOCALE_CHIP, LOCALE_NAME, dirOf, isLocale, translate } from './index'
+import { LOCALE_CHIP, LOCALE_NAME, dirOf, isLocale, loadLocale, translate } from './index'
 
 const keys = Object.keys(en) as (keyof typeof en)[]
 const figures = (s: string) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort()
 
 describe('the interface dictionaries', () => {
+  // translate() reads Persian once the Persian chunk is in, as in the app.
+  beforeAll(() => loadLocale('fa'))
+
   it('holds the same keys in both languages', () => {
     expect(Object.keys(fa).sort()).toEqual([...keys].sort())
   })

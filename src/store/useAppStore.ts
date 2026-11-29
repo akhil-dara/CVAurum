@@ -12,6 +12,7 @@ import {
 } from '@/lib/storage'
 import type { ResumeDocument } from '@/types/document'
 import { asksForPersian } from '@/i18n/chip'
+import { loadLocale } from '@/i18n/core'
 
 type ToastKind = 'info' | 'success' | 'error'
 export interface Toast {
@@ -61,6 +62,16 @@ export const useAppStore = create<AppState>((set, get) => ({
       settings = { ...settings, locale: 'fa' }
       void saveSettings(settings)
     }
+    // Persian is a chunk of its own (src/i18n/faPack.ts). A Persian session
+    // fetches it here, before the first paint, so it opens in Persian rather
+    // than flashing English; if the fetch fails this visit reads in English.
+    if (settings.locale !== 'en') {
+      try {
+        await loadLocale(settings.locale)
+      } catch {
+        settings = { ...settings, locale: 'en' }
+      }
+    }
     set({ settings, settingsLoaded: true })
     get().applyAppearance()
     void loadAllDocs().then((library) => set({ library, libraryLoaded: true }))
@@ -72,6 +83,15 @@ export const useAppStore = create<AppState>((set, get) => ({
   },
 
   updateSettings: async (patch) => {
+    // The words first, then the switch: the interface never shows a language
+    // whose dictionary is still on its way. A failed fetch leaves it as it was.
+    if (patch.locale) {
+      try {
+        await loadLocale(patch.locale)
+      } catch {
+        return
+      }
+    }
     const next: AppSettings = {
       ...get().settings,
       ...patch,

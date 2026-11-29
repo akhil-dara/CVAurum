@@ -6,7 +6,7 @@
 import { SkipLink } from '@/components/ui/SkipLink'
 import { CreateButton, HeaderThemeToggle, PhoneResumesLink } from '@/components/site/HeaderActions'
 import { HeaderLanguageChip } from '@/components/ui/LanguageToggle'
-import { useT, useLocale } from '@/i18n'
+import { persianPack, useT, useLocale } from '@/i18n'
 import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { FileText, Plus, ArrowRight, Github, Check, CircleHelp } from 'lucide-react'
@@ -14,7 +14,6 @@ import { useAppStore } from '@/store/useAppStore'
 import { TEMPLATE_COUNT, TEMPLATES } from '@/templates/registry'
 import { SAMPLE_COUNT } from '@/data/library/count'
 import { SITE } from '@/data/siteCopy'
-import { SITE_FA } from '@/data/siteCopyFa'
 import { HeroTypeOnce } from '@/components/landing/HeroTypeOnce'
 import { TemplateCarousel } from '@/components/landing/TemplateCarousel'
 import { Logo } from '@/components/ui/Logo'
@@ -33,8 +32,10 @@ export function Landing() {
   // The comparison table and the FAQ are long-form: English is also what the
   // static HTML and llms.txt carry, so they live outside the key table and
   // get a Persian twin here.
-  const comparison = locale === 'fa' ? SITE_FA.comparison : SITE.comparison
-  const faq = locale === 'fa' ? SITE_FA.faq : SITE.faq
+  // The Persian prose arrives with the Persian chunk (src/i18n/faPack.ts).
+  const persian = locale === 'fa' ? persianPack()?.site : undefined
+  const comparison = persian?.comparison ?? SITE.comparison
+  const faq = persian?.faq ?? SITE.faq
   useTitle('CVAurum — Free Open-Source Resume Builder (Local, Private, ATS-Ready)')
   const library = useAppStore((s) => s.library)
   const { create, importFile, importPdf } = useResumeActions()
