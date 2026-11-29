@@ -38,6 +38,11 @@ export function dirOf(locale: Locale): 'ltr' | 'rtl' {
  *  when `loadLocale('fa')` has run. */
 const DICTS: Partial<Record<Locale, Record<MsgKey, string>>> = { en }
 
+/** For each loaded language, its panel labels: an English label (the text a
+ *  field is written with) to the key that translates it. English needs no
+ *  table, since a label already reads as it is written (labels.ts). */
+const LABEL_KEYS: Partial<Record<Locale, Record<string, MsgKey>>> = {}
+
 let persian: PersianPack | null = null
 let persianLoading: Promise<void> | null = null
 
@@ -53,6 +58,7 @@ export function loadLocale(locale: Locale): Promise<void> {
     (m) => {
       persian = m.persian
       DICTS.fa = m.persian.dict
+      LABEL_KEYS.fa = m.persian.labels
     },
     (e: unknown) => {
       // A failed fetch (offline, a stale deploy) may be retried later.
@@ -66,6 +72,12 @@ export function loadLocale(locale: Locale): Promise<void> {
 /** Whether a language's words are here yet. */
 export function isLocaleLoaded(locale: Locale): boolean {
   return locale === 'en' || Boolean(DICTS[locale])
+}
+
+/** The key that translates a panel label in `locale`, if that language has
+ *  loaded and holds one. */
+export function labelKey(locale: Locale, text: string): MsgKey | undefined {
+  return LABEL_KEYS[locale]?.[text]
 }
 
 /** The Persian landing prose and sample, once `loadLocale('fa')` has run. */

@@ -10,7 +10,7 @@
 import { readFileSync, readdirSync, statSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { LABELS } from './labels'
+import { LABELS } from './labelTable'
 
 const ROOT = join(__dirname, '..', '..')
 
@@ -52,7 +52,7 @@ describe('the label table', () => {
     const missing = [...used].filter(([text]) => !(text in LABELS))
     expect(
       missing.map(([text, file]) => `${text}  (${file})`),
-      'add these to LABELS in src/i18n/labels.ts, or the label renders in English'
+      'add these to LABELS in src/i18n/labelTable.ts, or the label renders in English'
     ).toEqual([])
   })
 
