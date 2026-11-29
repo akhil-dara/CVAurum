@@ -782,15 +782,30 @@ function Contacts({ entries, icons, cls, rtl }: { entries: ContactEntry[]; icons
       {entries.map((e, i) => {
         const link = e.kind === 'url' || e.kind === 'profile'
         const value = link ? <AddressText text={e.text} wrap={wrap} /> : e.text
+        const lead = strip ? <Deco className="rm-contact-label">{e.label}</Deco> : icons ? e.icon : null
+        const text = e.href ? <a href={e.href} dir={rtl ? 'auto' : undefined}>{value}</a> : <span dir={rtl ? 'auto' : undefined}>{value}</span>
         return (
-          // The item follows the page, so on a right-to-left page its icon is
-          // always on the right; only the value picks its own direction, so a
-          // phone keeps its digits in order. An item that resolved its own
-          // direction put an email's icon on the left and a city's on the
-          // right, and two icons met in the middle (owner report, 2026-11-23).
+          // The item follows the page, and only the value picks its own
+          // direction, so a phone keeps its digits in order. An item that
+          // resolved its own direction put an email's icon on the left and a
+          // city's on the right, and two icons met (owner report, 2026-11-23).
+          // On a right-to-left page the icon comes AFTER the value, which puts
+          // it on the value's left: contact values are almost always Latin,
+          // and an icon trailing "alex@example.com" read backwards (owner
+          // report, 2026-11-29). Every icon in the line keeps that one side.
+          // A strip's word label still leads, on the reading side.
           <span className={`rm-contact${link ? ' rm-contact-link' : ''}`} key={i}>
-            {strip ? <Deco className="rm-contact-label">{e.label}</Deco> : icons ? e.icon : null}
-            {e.href ? <a href={e.href} dir={rtl ? 'auto' : undefined}>{value}</a> : <span dir={rtl ? 'auto' : undefined}>{value}</span>}
+            {rtl && !strip ? (
+              <>
+                {text}
+                {lead}
+              </>
+            ) : (
+              <>
+                {lead}
+                {text}
+              </>
+            )}
           </span>
         )
       })}
@@ -838,11 +853,14 @@ function EditableContacts({
       className={`rm-contact${link ? ' rm-contact-link' : ''}${linked ? ' rm-contact-linked' : ''}${linked === 'auto' ? ' rm-contact-auto' : ''}`}
       key={key}
     >
-      {strip ? <Deco className="rm-contact-label">{label ?? ''}</Deco> : icons ? icon : null}
-      {/* The item follows the page (its icon on the reading side); the value
-          alone picks its own direction, so a phone keeps its digits in order
-          and a city reads the way it is written. See Contacts. */}
+      {/* The item follows the page; the value alone picks its own direction,
+          so a phone keeps its digits in order and a city reads the way it is
+          written. On a right-to-left page the icon follows the value, which
+          puts it on the value's left; a strip's label still leads. See
+          Contacts. */}
+      {doc.metadata.layout.rtl && !strip ? null : strip ? <Deco className="rm-contact-label">{label ?? ''}</Deco> : icons ? icon : null}
       {doc.metadata.layout.rtl && isValidElement<{ dir?: 'auto' }>(el) ? cloneElement(el, { dir: 'auto' }) : el}
+      {doc.metadata.layout.rtl && !strip && icons ? icon : null}
       {after}
     </span>
   )

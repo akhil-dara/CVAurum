@@ -45,6 +45,21 @@ const itemTags = (html: string) => html.match(/<span class="rm-contact[ "][^>]*>
 /** Every contacts block, whole. A contacts block holds no nested div. */
 const blocks = (html: string) => html.match(/<div class="rm-contacts[\s\S]*?<\/div>/g) ?? []
 
+/** Each contact item's markup, from its opening tag to the next item or the
+ *  end of its block. */
+const items = (html: string) =>
+  blocks(html).flatMap((b) => b.split(/(?=<span class="rm-contact[ "])/).filter((p) => p.startsWith('<span class="rm-contact')))
+
+/** Where an item's value starts: the element that carries dir="auto" on a
+ *  mirrored page; otherwise the link, the editable field or the plain span
+ *  after the icon. */
+function valueAt(item: string, rtl: boolean): number {
+  const body = item.indexOf('>') + 1
+  const rest = item.slice(body)
+  const at = rtl ? rest.search(/<(?:a|span|div)\b[^>]*\sdir="auto"/) : rest.search(/<(?:a|span|div)\b(?![^>]*rm-contact-label)/)
+  return at < 0 ? -1 : body + at
+}
+
 const CONTACT_STYLES: Array<[string, (d: ResumeDocument) => void]> = [
   ['inline', () => {}],
   ['inline with separators', (d) => void (d.metadata.layout.contactSeparator = 'dot')],
@@ -75,6 +90,34 @@ describe('contact line direction', () => {
           const values = block.match(/<(?:a|span)\b[^>]*\sdir="auto"[^>]*>/g) ?? []
           expect(values.length).toBe(itemTags(block).length)
         }
+      })
+
+      it(`${mode}, ${style}: in RTL every icon comes after its value, so it sits on the value's left`, () => {
+        // Owner report, 2026-11-29: on a mirrored page an email read
+        // "alex@example.com ✉", the icon trailing the address. Contact values
+        // are almost always Latin even on a Persian resume, so each icon now
+        // sits before its value as it reads - on its left - while the item
+        // order and the line's alignment stay mirrored, and every icon in a
+        // line keeps one side (an item-by-item direction swapped them).
+        if (style === 'strip') return // a strip labels its contacts with words, not icons
+        const doc = persianDoc(true)
+        set(doc)
+        const withIcon = items(render(doc, edit)).filter((i) => i.includes('<svg'))
+        expect(withIcon.length).toBeGreaterThan(0)
+        for (const item of withIcon) {
+          const value = valueAt(item, true)
+          expect(value, item.slice(0, 200)).toBeGreaterThan(-1)
+          expect(item.indexOf('<svg'), item.slice(0, 200)).toBeGreaterThan(value)
+        }
+      })
+
+      it(`${mode}, ${style}: an LTR page keeps every icon before its value`, () => {
+        if (style === 'strip') return
+        const doc = persianDoc(false)
+        set(doc)
+        const withIcon = items(render(doc, edit)).filter((i) => i.includes('<svg'))
+        expect(withIcon.length).toBeGreaterThan(0)
+        for (const item of withIcon) expect(item.indexOf('<svg'), item.slice(0, 200)).toBeLessThan(valueAt(item, false))
       })
 
       it(`${mode}, ${style}: an LTR page carries no dir and no extra wrapper in its contacts`, () => {
