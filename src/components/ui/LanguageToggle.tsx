@@ -25,11 +25,12 @@ export function LanguageToggle({ className = 'btn-icon' }: { className?: string 
       onClick={() => update({ locale: next })}
       title={label}
       aria-label={`${t('ui.language')}: ${label}`}
-      lang={next}
     >
       {/* Two letters, not a globe: the chip reads at a glance, and it keeps the
-          36px target the other icon buttons have. */}
-      <span aria-hidden className="text-[13px] font-semibold leading-none">
+          36px target the other icon buttons have. They are the one part in the
+          OTHER language, so `lang` sits here: the button's name is in the
+          interface's own. */}
+      <span aria-hidden lang={next} className="text-[13px] font-semibold leading-none">
         {LOCALE_CHIP[locale]}
       </span>
     </button>
