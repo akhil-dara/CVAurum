@@ -38,11 +38,7 @@ export default {
         xl: 'calc(var(--radius) + 4px)',
       },
       fontFamily: {
-        // 'Vazirmatn Arabic' is the arabic-subset-only alias
-        // (src/styles/fonts-arabic-fallback.css), behind the metric stand-in:
-        // it can only ever draw Arabic-script letters, so an English page never
-        // fetches it and its Latin text is set exactly as before.
-        sans: ['Inter', 'Inter Fallback', 'Vazirmatn Arabic', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        sans: ['Inter', 'Inter Fallback', 'ui-sans-serif', 'system-ui', 'sans-serif'],
         mono: ['ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       boxShadow: {
