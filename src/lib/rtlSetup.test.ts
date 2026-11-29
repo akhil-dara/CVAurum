@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { MetadataSchema, type Metadata } from '@/types/metadata'
 import { ARABIC_FAMILY, FONTS } from '@/data/fonts'
-import { applyRtlSetup, coversArabic, offeredFonts, rtlOfferShown, rtlSetupSnapshot, turnRtlOff, undoRtlSetup } from './rtlSetup'
+import { applyRtlSetup, canvasDateLanguages, setDatesLanguage, coversArabic, offeredFonts, rtlOfferShown, rtlSetupSnapshot, turnRtlOff, undoRtlSetup } from './rtlSetup'
 import { DATE_LANGUAGE_OPTIONS } from './utils'
 
 const fresh = (): Metadata => MetadataSchema.parse({})
@@ -160,3 +160,55 @@ describe('undoRtlSetup (the Undo on the offer toast)', () => {
     expect(m.typography.fontFamily).toBe(fresh().typography.fontFamily)
   })
 })
+
+describe('canvasDateLanguages', () => {
+  // The header's Style menu on the canvas offers the dates' language only to a
+  // page in Arabic script: the calendar is the one setting such a page needs
+  // that the canvas had no way to reach (owner, 2026-11-29). A Latin page
+  // sees nothing new.
+  it('offers nothing to a page with no Arabic-script letters', () => {
+    expect(canvasDateLanguages({ arabic: false, persian: false, urdu: false }, 'en')).toEqual([])
+  })
+
+  it('offers Persian with its calendar named, Arabic, Urdu and English to a page in Arabic script', () => {
+    const options = canvasDateLanguages({ arabic: true, persian: true, urdu: false }, 'fa')
+    expect(options.map((o) => o.value)).toEqual(['fa', 'ar', 'ur', 'en'])
+    expect(options[0].label).toBe('Persian (Jalali)')
+  })
+
+  it('keeps a language the author chose elsewhere in the list, so the select never shows a blank', () => {
+    const options = canvasDateLanguages({ arabic: true, persian: false, urdu: false }, 'de')
+    expect(options.map((o) => o.value)).toContain('de')
+  })
+})
+
+describe('setDatesLanguage', () => {
+  // Choosing Persian dates on the canvas left "Present" in English:
+  // "اسفند 1399 — Present" (owner check, 2026-11-29). The built-in word for
+  // an open range follows the dates' language; a word the author typed stays.
+  it('swaps the built-in word for Present to the new language', () => {
+    const m = fresh()
+    setDatesLanguage(m, 'fa')
+    expect(m.dates.language).toBe('fa')
+    expect(m.dates.present).toBe('اکنون')
+    setDatesLanguage(m, 'ur')
+    expect(m.dates.present).toBe('تاحال')
+    setDatesLanguage(m, 'en')
+    expect(m.dates.present).toBe('Present')
+  })
+
+  it('keeps a word the author typed', () => {
+    const m = fresh()
+    m.dates.present = 'Now'
+    setDatesLanguage(m, 'fa')
+    expect(m.dates.present).toBe('Now')
+  })
+
+  it('a language with no built-in word leaves the word as it is', () => {
+    const m = fresh()
+    setDatesLanguage(m, 'de')
+    expect(m.dates.language).toBe('de')
+    expect(m.dates.present).toBe('Present')
+  })
+})
+

@@ -1,6 +1,7 @@
 import type { Metadata } from '@/types/metadata'
 import { ARABIC_FAMILY, type FontDef } from '@/data/fonts'
 import { pageLanguage } from '@/lib/script'
+import { DATE_LANGUAGE_OPTIONS } from '@/lib/utils'
 
 /** What src/lib/script.ts `documentScript` reads off the page. */
 export interface PageScript {
@@ -11,6 +12,20 @@ export interface PageScript {
 
 /** Each page language's word for an open range's end. */
 const PRESENT_WORD = { fa: 'اکنون', ur: 'تاحال', ar: 'حتى الآن' } as const
+
+/** The built-in words for an open range's end, English's included. */
+const BUILT_IN_PRESENT: Record<string, string> = { en: 'Present', ...PRESENT_WORD }
+
+/** Set the dates' language, and with it the built-in word for an open range's
+ *  end while the author has not typed their own: choosing Persian dates left
+ *  "Present" in English beside a Persian month (owner check, 2026-11-29). A
+ *  language with no built-in word leaves the word as it is. */
+export function setDatesLanguage(metadata: Metadata, language: string): void {
+  metadata.dates.language = language
+  const word = BUILT_IN_PRESENT[language]
+  const typed = metadata.dates.present.trim()
+  if (word && Object.values(BUILT_IN_PRESENT).includes(typed)) metadata.dates.present = word
+}
 
 /**
  * Can this face draw Arabic script?
@@ -110,3 +125,22 @@ export function offeredFonts<T extends Pick<FontDef, 'name'>>(fonts: readonly T[
 export function rtlOfferShown(metadata: Metadata, script: PageScript): boolean {
   return script.arabic && !metadata.layout.rtl && !metadata.layout.rtlOfferDismissed
 }
+
+/** The date languages a page in Arabic script is most likely to want, in the
+ *  order the canvas offers them. */
+const CANVAS_DATE_LANGUAGES = ['fa', 'ar', 'ur', 'en']
+
+/**
+ * The dates' language as the canvas offers it, in the header's Style menu:
+ * only to a page in Arabic script, whose calendar the canvas could not reach
+ * (the Design panel holds the full list). Persian names its calendar, the one
+ * thing that choice changes beyond the month names. A language the author set
+ * elsewhere stays in the list, so the select never shows a blank.
+ */
+export function canvasDateLanguages(script: PageScript, current: string): { value: string; label: string }[] {
+  if (!script.arabic) return []
+  const label = (v: string) => (v === 'fa' ? 'Persian (Jalali)' : DATE_LANGUAGE_OPTIONS.find((o) => o.value === v)?.label ?? v)
+  const values = CANVAS_DATE_LANGUAGES.includes(current) ? CANVAS_DATE_LANGUAGES : [...CANVAS_DATE_LANGUAGES, current]
+  return values.map((value) => ({ value, label: label(value) }))
+}
+

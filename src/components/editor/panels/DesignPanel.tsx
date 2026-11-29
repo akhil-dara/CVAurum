@@ -21,7 +21,7 @@ import { SECTION_NUMBER_STYLES } from '@/templates/_shared/sectionNumeral'
 import { justifiedBlocks } from '@/lib/pdf/looseLines'
 import { FootFields, KickerFields } from '@/templates/_shared/PageWordsFields'
 import { documentScript } from '@/lib/script'
-import { applyRtlSetup, turnRtlOff, type PageScript } from '@/lib/rtlSetup'
+import { applyRtlSetup, setDatesLanguage, turnRtlOff, type PageScript } from '@/lib/rtlSetup'
 
 /** Date languages written in Arabic script: offered only where the page is. */
 const ARABIC_SCRIPT_DATE_LANGUAGES = new Set(['fa', 'ar', 'ur'])
@@ -811,7 +811,7 @@ note={notes[r.key]}
           options={dateLanguageOptions}
           onChange={(v) =>
             update((md) => {
-              md.dates.language = v
+              setDatesLanguage(md, v)
             })
           }
         />
