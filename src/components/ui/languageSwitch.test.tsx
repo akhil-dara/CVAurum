@@ -1,7 +1,7 @@
 /**
- * A quiet way to switch language, for a visitor who gets no header chip (an
- * English browser on a wide screen has no menu row in reach): a small «فارسی»
- * in the site footer.
+ * The quiet ways to switch language, for a visitor who gets no header chip
+ * (an English browser on a wide screen has no menu row in reach): a small
+ * «فارسی» in the site footer, and a command in the editor's palette.
  */
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { renderToStaticMarkup } from 'react-dom/server'
@@ -19,6 +19,7 @@ vi.mock('@/i18n', async (importOriginal) => ({
 }))
 
 import { FooterLanguageLink, switchLanguage } from './LanguageToggle'
+import { languageCommand } from '@/components/editor/CommandPalette'
 import { useAppStore } from '@/store/useAppStore'
 import { DEFAULT_SETTINGS } from '@/lib/storage'
 
@@ -49,5 +50,23 @@ describe('the footer link', () => {
     locale = 'fa'
     const html = renderToStaticMarkup(<FooterLanguageLink />)
     expect(html).toMatch(/^<button[^>]*\slang="en"[^>]*>English<\/button>$/)
+  })
+})
+
+describe('the palette command', () => {
+  afterEach(reset)
+
+  it('names the language it switches to, sits in the App group, and is found by "persian"', () => {
+    const en = languageCommand('en')
+    expect(en.group).toBe('App')
+    expect(en.label).toBe('Language: فارسی')
+    expect(`${en.label} ${en.hint}`.toLowerCase()).toContain('persian')
+    expect(languageCommand('fa').label).toBe('Language: English')
+  })
+
+  it('switches the interface when run', async () => {
+    reset()
+    languageCommand('en').run()
+    await vi.waitFor(() => expect(useAppStore.getState().settings.locale).toBe('fa'))
   })
 })

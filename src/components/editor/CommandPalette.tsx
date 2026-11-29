@@ -19,6 +19,8 @@ import { useResumeStore } from '@/store/useResumeStore'
 import { useEditorStore } from '@/store/useEditorStore'
 import { useAppStore } from '@/store/useAppStore'
 import { runPdfExport } from '@/lib/pdf/exportFlow'
+import { switchLanguage } from '@/components/ui/LanguageToggle'
+import { LOCALE_NAME, useLocale, type Locale } from '@/i18n'
 
 interface Cmd {
   id: string
@@ -52,6 +54,20 @@ function readRecent(): string[] {
     return []
   }
 }
+/** The interface-language switch, named for the language it switches TO and
+ *  written in that language, as the footer link is. "persian" and "farsi"
+ *  find it through the hint. */
+export function languageCommand(locale: Locale): Cmd {
+  const next: Locale = locale === 'fa' ? 'en' : 'fa'
+  return {
+    id: 'language',
+    group: 'App',
+    label: `Language: ${LOCALE_NAME[next]}`,
+    hint: next === 'fa' ? 'switch the interface to Persian (Farsi)' : 'switch the interface to English',
+    run: () => void switchLanguage(),
+  }
+}
+
 function rememberRecent(id: string) {
   try {
     const next = [id, ...readRecent().filter((r) => r !== id)].slice(0, 5)
@@ -86,6 +102,7 @@ export function CommandPalette({ doc }: { doc: ResumeDocument }) {
   const [sel, setSel] = useState(0)
   const inputRef = useRef<HTMLInputElement>(null)
   const listRef = useRef<HTMLDivElement>(null)
+  const locale = useLocale()
 
   // Global keybind (and a custom event so buttons can open it too).
   useEffect(() => {
@@ -275,9 +292,10 @@ export function CommandPalette({ doc }: { doc: ResumeDocument }) {
         app.updateSettings({ theme: next })
       },
     })
+    cmds.push(languageCommand(locale))
 
     return cmds
-  }, [doc])
+  }, [doc, locale])
 
   // Opens on what was used last and the actions people come here for; a
   // query ranks word-start matches first (src/lib/paletteRank.ts).
