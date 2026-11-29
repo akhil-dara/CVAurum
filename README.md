@@ -408,6 +408,6 @@ CVAurum is open source under the **GNU Affero General Public License v3.0** (AGP
 
 **If CVAurum helps you land an interview, consider giving the repo a ⭐ — it really helps.**
 
-Built with care, for everyone job hunting. · [Report an issue](https://github.com/akhil-dara/cvaurum/issues) · [Star the repo](https://github.com/akhil-dara/cvaurum)
+Built with care, for everyone job hunting. · [Report an issue](https://github.com/akhil-dara/cvaurum/issues) · [Star the repo](https://github.com/akhil-dara/cvaurum) · [Buy me a coffee](https://buymeacoffee.com/akhildara1l)
 
 </div>
