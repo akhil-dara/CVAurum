@@ -429,16 +429,16 @@ const SYMBOL_OK = new Set(['©', '®', '™'])
  * the LABELS they are written under ("Date of Birth:", "Marital Status"), not
  * as bare words, so "married" in a sentence about a merger is not one.
  */
-const PERSONAL: readonly [RegExp, string][] = [
-  [/\b(date of birth|birth ?date|d\.o\.b\.?|dob\b|born on)/i, 'date of birth'],
-  [/\bage\s*[:\-–]\s*\d{2}\b|\b\d{2}\s*(?:years|yrs)\s*old\b/i, 'age'],
-  [/\bmarital status\b/i, 'marital status'],
-  [/\b(gender|sex)\s*[:\-–]/i, 'gender'],
-  [/\breligion\b/i, 'religion'],
-  [/\bcaste\b/i, 'caste'],
-  [/\bnationality\b/i, 'nationality'],
-  [/\b(father|mother|husband|spouse)['’]?s?\s+name\b/i, "a parent's or spouse's name"],
-  [/\bpassport\s*(?:no|number|#)/i, 'passport number'],
+const PERSONAL: readonly [RegExp, MsgKey][] = [
+  [/\b(date of birth|birth ?date|d\.o\.b\.?|dob\b|born on)/i, 'ats.personal.dob'],
+  [/\bage\s*[:\-–]\s*\d{2}\b|\b\d{2}\s*(?:years|yrs)\s*old\b/i, 'ats.personal.age'],
+  [/\bmarital status\b/i, 'ats.personal.marital'],
+  [/\b(gender|sex)\s*[:\-–]/i, 'ats.personal.gender'],
+  [/\breligion\b/i, 'ats.personal.religion'],
+  [/\bcaste\b/i, 'ats.personal.caste'],
+  [/\bnationality\b/i, 'ats.personal.nationality'],
+  [/\b(father|mother|husband|spouse)['’]?s?\s+name\b/i, 'ats.personal.family'],
+  [/\bpassport\s*(?:no|number|#)/i, 'ats.personal.passport'],
 ]
 
 /** Headings every parser files. A section under any other name may be filed nowhere. */
@@ -715,7 +715,9 @@ export function analyzeResume(
       'dates',
       tx('ats.r.dates.label'),
       undated.length === 0 ? 'pass' : 'fail',
-      undated.length === 0 ? tx('ats.r.dates.ok') : tx('ats.r.dates.some', { n: undated.length }),
+      undated.length === 0
+        ? tx('ats.r.dates.ok')
+        : tx(undated.length === 1 ? 'ats.r.dates.one' : 'ats.r.dates.some', { n: undated.length }),
       1.5,
       'content',
       undated[0] ? { section: undated[0].section, entry: undated[0].i } : undefined
@@ -769,7 +771,7 @@ export function analyzeResume(
       tx('ats.r.skillGroups.label'),
       grouped ? 'pass' : 'warn',
       grouped
-        ? tx('ats.r.skillGroups.ok', { n: c.skills.length })
+        ? tx(c.skills.length === 1 ? 'ats.r.skillGroups.one' : 'ats.r.skillGroups.ok', { n: c.skills.length })
         : namedGroups < c.skills.length
           ? tx('ats.r.skillGroups.unnamed')
           : tx('ats.r.skillGroups.big', { n: biggestGroup }),
@@ -821,7 +823,10 @@ export function analyzeResume(
       stubs.length === 0 ? 'pass' : stubs.length <= 2 ? 'warn' : 'fail',
       stubs.length === 0
         ? tx('ats.r.bulletDepth.ok')
-        : tx('ats.r.bulletDepth.short', { n: stubs.length, text: snippet(stubs[0].text, 48) }),
+        : tx(stubs.length === 1 ? 'ats.r.bulletDepth.one' : 'ats.r.bulletDepth.short', {
+            n: stubs.length,
+            text: snippet(stubs[0].text, 48),
+          }),
       0.75,
       'writing',
       at(stubs[0])
@@ -982,7 +987,7 @@ export function analyzeResume(
   for (const r of roles.slice(1)) {
     const months = r.a - reach - 1
     const uncovered = months > 6 && months < 600 ? bare(reach + 1, r.a - 1) : 0
-    if (uncovered > 6) gaps.push({ months: uncovered, before: reachTitle, after: r.w.position || r.w.name || 'the next role', entry: r.i })
+    if (uncovered > 6) gaps.push({ months: uncovered, before: reachTitle, after: r.w.position || r.w.name || tx('ats.r.gaps.nextRole'), entry: r.i })
     if (r.b > reach) {
       reach = r.b
       reachTitle = r.w.position || r.w.name || ''
@@ -1000,7 +1005,12 @@ export function analyzeResume(
             months: g.months,
             before: g.before,
             after: g.after,
-            more: gaps.length > 1 ? tx('ats.r.gaps.more', { n: gaps.length - 1 }) : '',
+            more:
+              gaps.length > 2
+                ? tx('ats.r.gaps.more', { n: gaps.length - 1 })
+                : gaps.length === 2
+                  ? tx('ats.r.gaps.moreOne')
+                  : '',
           }),
       0.75,
       'content',
@@ -1017,7 +1027,7 @@ export function analyzeResume(
       where: { section: `custom-${sec.id}` },
     })),
   ]
-  const personal = new Set<string>()
+  const personal = new Set<MsgKey>()
   let personalWhere: AtsCheck['where']
   for (const src of personalSources) {
     for (const [re, name] of PERSONAL) {
@@ -1032,7 +1042,9 @@ export function analyzeResume(
     tx('ats.r.personal.label'),
     personal.size ? 'warn' : 'pass',
     personal.size
-      ? tx('ats.r.personal.some', { list: [...personal].join(', ') })
+      ? tx(personal.size === 1 ? 'ats.r.personal.one' : 'ats.r.personal.some', {
+          list: [...personal].map((k) => tx(k)).join(tx('ats.listSep')),
+        })
       : tx('ats.r.personal.ok'),
     0.75,
     'content',
@@ -1132,7 +1144,9 @@ export function analyzeResume(
         ? tx('ats.r.textLayer.ok')
         : allScanned
           ? tx('ats.r.textLayer.all')
-          : tx('ats.r.textLayer.some', { pages: scanned.join('، ') }),
+          : tx(scanned.length === 1 ? 'ats.r.textLayer.one' : 'ats.r.textLayer.some', {
+              pages: scanned.join(tx('ats.listSep')),
+            }),
       3,
       'file'
     )
@@ -1147,7 +1161,7 @@ export function analyzeResume(
           ? tx('ats.r.characters.ok')
           : share >= 0.05
             ? tx('ats.r.characters.many', { bad: file.unmappedChars, total: file.textChars })
-            : tx('ats.r.characters.few', { n: file.unmappedChars }),
+            : tx(file.unmappedChars === 1 ? 'ats.r.characters.one' : 'ats.r.characters.few', { n: file.unmappedChars }),
         2,
         'file'
       )
@@ -1237,9 +1251,9 @@ export function analyzeResume(
         'headings',
         tx('ats.r.unknownHeadings.label'),
         'warn',
-        tx('ats.r.unknownHeadings.some', {
+        tx(unknown.length === 1 ? 'ats.r.unknownHeadings.one' : 'ats.r.unknownHeadings.some', {
           name: unknown[0].name,
-          more: unknown.length > 1 ? tx('ats.r.unknownHeadings.more', { n: unknown.length - 1 }) : '',
+          n: unknown.length - 1,
         }),
         0.75,
         'format',

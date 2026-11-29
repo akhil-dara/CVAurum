@@ -135,6 +135,8 @@ export const enAts = {
   // One key per sentence the analysis can produce. `lib/ats.ts` picks a key
   // and fills the figures, rather than assembling an English sentence that a
   // second language would have to be built inside of.
+  /** Between the items of a list inside a sentence: page numbers, details. */
+  'ats.listSep': ', ',
   'ats.cat.file': 'Can a parser read the file',
   'ats.cat.content': 'What is on the page',
   'ats.cat.writing': 'How it is written',
@@ -160,7 +162,7 @@ export const enAts = {
   'ats.r.verbs.label': 'Strong action verbs',
   'ats.r.verbs.ok': '{n} bullets start with strong verbs.',
   'ats.r.verbs.weak':
-    '{n} bullet(s) start with weak phrases like “responsible for”. Lead with action verbs.',
+    '{n} bullet(s) start with weak phrases like "responsible for". Lead with action verbs.',
   'ats.r.length.label': 'Length',
   'ats.r.length.detail': '{n} words. Aim for ~400–800 for a focused 1–2 page resume.',
   'ats.r.template.label': 'ATS-safe layout',
@@ -194,6 +196,7 @@ export const enAts = {
   'ats.r.bulletsPerRole.role': 'A role',
   'ats.r.dates.label': 'Dates on every entry',
   'ats.r.dates.ok': 'Every role and course is dated.',
+  'ats.r.dates.one': '1 entry has no date. A parser reads an undated role as no role at all.',
   'ats.r.dates.some': '{n} entries have no date. A parser reads an undated role as no role at all.',
   'ats.r.entryLocation.label': 'Location on each role',
   'ats.r.entryLocation.ok': 'Every role says where it was.',
@@ -205,6 +208,7 @@ export const enAts = {
   'ats.r.summaryLength.long':
     '{n} words. A summary past about 60 is skipped — the detail belongs in the bullets.',
   'ats.r.skillGroups.label': 'Skills grouped',
+  'ats.r.skillGroups.one': '1 named group.',
   'ats.r.skillGroups.ok': '{n} named groups.',
   'ats.r.skillGroups.unnamed':
     'Some skill groups have no name. A parser reads the name as the category.',
@@ -220,6 +224,7 @@ export const enAts = {
     'Trim the address to linkedin.com/in/your-name — the tracking tail after it is noise on a printed page.',
   'ats.r.bulletDepth.label': 'Bullets that say something',
   'ats.r.bulletDepth.ok': 'No bullet is too short to carry a result.',
+  'ats.r.bulletDepth.one': '1 bullet is a fragment — e.g. “{text}”. Say what changed, and by how much.',
   'ats.r.bulletDepth.short':
     '{n} bullets are a fragment — e.g. “{text}”. Say what changed, and by how much.',
   'ats.r.punctuation.label': 'Consistent punctuation',
@@ -249,9 +254,22 @@ export const enAts = {
   'ats.r.gaps.ok': 'No unexplained gap of more than six months between roles.',
   'ats.r.gaps.some':
     '{months} months between “{before}” and “{after}”{more}. One line saying what filled it — study, caring, travel, a career break — answers the question before it is asked.',
-  'ats.r.gaps.more': ', and {n} more gap(s)',
+  'ats.r.gaps.moreOne': ', and 1 more gap',
+  'ats.r.gaps.more': ', and {n} more gaps',
+  'ats.r.gaps.nextRole': 'the next role',
+  'ats.personal.dob': 'date of birth',
+  'ats.personal.age': 'age',
+  'ats.personal.marital': 'marital status',
+  'ats.personal.gender': 'gender',
+  'ats.personal.religion': 'religion',
+  'ats.personal.caste': 'caste',
+  'ats.personal.nationality': 'nationality',
+  'ats.personal.family': "a parent's or spouse's name",
+  'ats.personal.passport': 'passport number',
   'ats.r.personal.label': 'No details that invite bias',
   'ats.r.personal.ok': 'No date of birth, marital status or other personal detail that invites bias.',
+  'ats.r.personal.one':
+    'The page gives your {list}. No shortlist needs it, and in most countries it invites bias; leave it out unless the employer or a visa application asks.',
   'ats.r.personal.some':
     'The page gives your {list}. No shortlist needs them, and in most countries they invite bias; leave them out unless the employer or a visa application asks.',
   'ats.r.declaration.label': 'No declaration',
@@ -278,14 +296,18 @@ export const enAts = {
   'ats.r.textLayer.ok': 'Every page carries real text a parser can read.',
   'ats.r.textLayer.all':
     'The file is a picture of a resume: there is no text in it, so a parser sees a blank page. This report read it with OCR. Export the original document to PDF instead of scanning or printing it to an image.',
+  'ats.r.textLayer.one':
+    'Page {pages} is a picture of text, which a parser reads as blank. Export the original to PDF instead.',
   'ats.r.textLayer.some':
-    'Page(s) {pages} is a picture of text, which a parser reads as blank. Export the original to PDF instead.',
+    'Pages {pages} are pictures of text, which a parser reads as blank. Export the original to PDF instead.',
   'ats.r.characters.label': 'Characters that decode',
   'ats.r.characters.ok': 'Every character in the file decodes to a real letter.',
   'ats.r.characters.many':
     '{bad} of {total} characters decode to nothing a parser can read — the font was embedded without its character map. Re-export, or export from another app, and check that you can copy the text out of the PDF.',
+  'ats.r.characters.one':
+    '1 character decodes to nothing — usually icons set in an icon font (a phone, an envelope). Harmless on paper; to a parser, noise beside your contact details.',
   'ats.r.characters.few':
-    '{n} character(s) decode to nothing — usually icons set in an icon font (a phone, an envelope). Harmless on paper; to a parser, noise beside your contact details.',
+    '{n} characters decode to nothing — usually icons set in an icon font (a phone, an envelope). Harmless on paper; to a parser, noise beside your contact details.',
   'ats.r.spacing.label': 'Words not spaced apart',
   'ats.r.spacing.ok': 'No word is letter-spaced into single letters.',
   'ats.r.spacing.some':
@@ -315,9 +337,10 @@ export const enAts = {
   'ats.r.fileName.anonymous':
     '“{name}” does not say whose it is. Name it after yourself — “First-Last-Resume.pdf” — some systems show it to the recruiter.',
   'ats.r.unknownHeadings.label': 'Headings a parser knows',
+  'ats.r.unknownHeadings.one':
+    '“{name}” is not a heading parsers know, so what sits under it may be filed nowhere. Use a standard name — Experience, Projects, Certifications — where one fits.',
   'ats.r.unknownHeadings.some':
-    '“{name}”{more} is not a heading parsers know, so what sits under it may be filed nowhere. Use a standard name — Experience, Projects, Certifications — where one fits.',
-  'ats.r.unknownHeadings.more': ' and {n} more',
+    '“{name}” and {n} more are not a heading parsers know, so what sits under it may be filed nowhere. Use a standard name — Experience, Projects, Certifications — where one fits.',
 
   // ------------------------------------------- the five-parser simulation
   'ats.sim.workday':
@@ -348,7 +371,7 @@ export const enAts = {
   'ats.sim.twoCol.risk':
     'Your PDF puts the main column ahead of the sidebar ({sidebar}), so a parser reading in order gets your name and experience first. This one rebuilds the page from where text sits instead, so a side column can still land out of order — and on a resume over one page, each page is read main-column-then-sidebar, so a sidebar section continuing overleaf arrives in two pieces. A single-column template avoids both.',
   'ats.sim.twoCol.ok':
-    'Handled reasonably: your PDF emits the main column before the sidebar ({sidebar}), so the name and experience are read first. On a resume over one page, each page is read main-column-then-sidebar, so a sidebar section that continues overleaf arrives in two pieces. Check the order in “What an ATS sees”.',
+    'Handled reasonably: your PDF emits the main column before the sidebar ({sidebar}), so the name and experience are read first. On a resume over one page, each page is read main-column-then-sidebar, so a sidebar section that continues overleaf arrives in two pieces. Check the order in "What an ATS sees".',
   'ats.sim.sidebar': 'the side column',
   'ats.sim.photo.title': 'Profile photo present',
   'ats.sim.photo.risk':
@@ -357,7 +380,7 @@ export const enAts = {
     'The image itself is ignored, but keep important text away from it.',
   'ats.sim.heading.title': 'Non-standard section headings',
   'ats.sim.heading.risk':
-    'This system routes content by recognising headings like “Experience”, “Education” and “Skills”. Custom or renamed headings may land in the wrong field — keep at least the core sections named conventionally.',
+    'This system routes content by recognising headings like "Experience", "Education" and "Skills". Custom or renamed headings may land in the wrong field — keep at least the core sections named conventionally.',
   'ats.sim.heading.ok':
     'Custom headings are mostly fine here, but the core sections read best with conventional names.',
   'ats.sim.bullets.title': 'Decorative bullet markers',
