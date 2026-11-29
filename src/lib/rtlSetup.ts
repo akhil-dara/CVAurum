@@ -37,6 +37,10 @@ export function coversArabic(family: string): boolean {
  */
 export function applyRtlSetup(metadata: Metadata, script: PageScript): void {
   metadata.layout.rtl = true
+  // A page with no Arabic-script letters (Hebrew, or a mirrored layout by
+  // choice, forced from the command palette) only mirrors: nothing on it is
+  // in that script, so its dates and faces stay as the author set them.
+  if (!script.arabic) return
   const language = pageLanguage(script)
   metadata.dates.language = language
   // The open range's last word, spelled in the page language too, but only

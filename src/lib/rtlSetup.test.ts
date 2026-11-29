@@ -19,6 +19,19 @@ describe('applyRtlSetup', () => {
     expect(m.typography.nameFamily).toBe(ARABIC_FAMILY)
   })
 
+  it('a page with no Arabic-script letters only mirrors: dates, words and faces stay as they are', () => {
+    // Forced from the command palette - a Hebrew resume, or a mirrored layout
+    // by choice. Nothing on the page is Arabic script, so nothing is set to it.
+    const m = fresh()
+    m.typography.headingFamily = 'Lora'
+    applyRtlSetup(m, { arabic: false, persian: false, urdu: false })
+    expect(m.layout.rtl).toBe(true)
+    expect(m.dates.language).toBe('en')
+    expect(m.dates.present).toBe('Present')
+    expect(m.typography.fontFamily).toBe(fresh().typography.fontFamily)
+    expect(m.typography.headingFamily).toBe('Lora')
+  })
+
   it('an empty heading or name face follows the body and stays empty', () => {
     const m = fresh()
     applyRtlSetup(m, { arabic: true, persian: true })
