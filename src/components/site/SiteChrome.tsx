@@ -8,6 +8,7 @@
  */
 import { SkipLink } from '@/components/ui/SkipLink'
 import { HeaderLanguageToggle, HeaderThemeToggle, PhoneResumesLink } from './HeaderActions'
+import { FooterLanguageLink } from '@/components/ui/LanguageToggle'
 import { useT } from '@/i18n'
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
@@ -141,6 +142,7 @@ export function SiteFooter() {
           <a className="transition hover:text-foreground" href={REPO_URL} target="_blank" rel="noreferrer">
             GitHub
           </a>
+          <FooterLanguageLink />
           <span>{t('footer.local')}</span>
         </span>
       </div>

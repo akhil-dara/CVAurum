@@ -1,5 +1,5 @@
 import { useAppStore } from '@/store/useAppStore'
-import { LOCALE_CHIP, useLocale, useT, type Locale } from '@/i18n'
+import { LOCALE_CHIP, LOCALE_NAME, useLocale, useT, type Locale } from '@/i18n'
 import { showLanguageChip } from '@/i18n/chip'
 
 /**
@@ -55,4 +55,24 @@ export function useLanguageChip(): boolean {
  *  Persian. Everyone else has the Language row of a menu. */
 export function HeaderLanguageChip({ className }: { className?: string }) {
   return useLanguageChip() ? <LanguageToggle className={className} /> : null
+}
+
+/** Switch the interface to the language it is not in. updateSettings loads
+ *  Persian first, so the switch never shows a sentence still on its way. */
+export function switchLanguage(): Promise<void> {
+  const { settings, updateSettings } = useAppStore.getState()
+  return updateSettings({ locale: settings.locale === 'fa' ? 'en' : 'fa' })
+}
+
+/** The footer's quiet way in: the other language, named in that language
+ *  («فارسی» from English, "English" from Persian). It is there for the visitor
+ *  who gets no header chip and, on a wide screen, has no menu row in reach. */
+export function FooterLanguageLink() {
+  const locale = useLocale()
+  const next: Locale = locale === 'fa' ? 'en' : 'fa'
+  return (
+    <button type="button" className="transition hover:text-foreground" lang={next} onClick={() => void switchLanguage()}>
+      {LOCALE_NAME[next]}
+    </button>
+  )
 }

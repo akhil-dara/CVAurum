@@ -5,7 +5,7 @@
  */
 import { SkipLink } from '@/components/ui/SkipLink'
 import { CreateButton, HeaderThemeToggle, PhoneResumesLink } from '@/components/site/HeaderActions'
-import { HeaderLanguageChip } from '@/components/ui/LanguageToggle'
+import { FooterLanguageLink, HeaderLanguageChip } from '@/components/ui/LanguageToggle'
 import { persianPack, useT, useLocale } from '@/i18n'
 import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -379,6 +379,7 @@ export function Landing() {
             <a className="transition hover:text-foreground" href={REPO_URL} target="_blank" rel="noreferrer">
               {t('nav.github')}
             </a>
+            <FooterLanguageLink />
             <span>{t('land.licence')}</span>
           </span>
         </div>
