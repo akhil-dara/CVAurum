@@ -236,7 +236,6 @@ function ThemeRow() {
 /** The language switch as a row: on a phone with saved resumes the header's
  *  right-hand cluster has no room for it (HeaderActions.tsx). */
 function LanguageRow() {
-  const locale = useLocale()
   const t = useT()
   return (
     <div className={cn(ROW, 'text-foreground')}>

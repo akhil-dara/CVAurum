@@ -5,6 +5,7 @@
  */
 import { withProfileAddresses } from '@/lib/profileAddress'
 import { createStore, get, set, del, keys } from 'idb-keyval'
+import { isLocale, type Locale } from '@/i18n/core'
 import { ResumeDocumentSchema, type ResumeDocument } from '@/types/document'
 import type { JobApplication } from '@/types/tracker'
 
@@ -18,7 +19,7 @@ export interface AppSettings {
   theme: 'light' | 'dark' | 'system'
   /** The interface's language. Persian also makes it right-to-left; a resume's
    *  own direction is separate (metadata.layout.rtl). */
-  locale: 'en' | 'fa'
+  locale: Locale
   /** id of the most recently opened resume */
   lastOpened?: string
   /** whether the first-run welcome has been dismissed */
@@ -216,6 +217,9 @@ export async function loadSettings(): Promise<AppSettings> {
   // Drop any legacy fields (e.g. the removed `ai` block) so they don't linger.
   const rest = { ...raw }
   delete (rest as Record<string, unknown>).ai
+  // A language this build cannot speak (an older or newer build wrote it)
+  // reads as the default rather than asking for a dictionary that is not there.
+  if (!isLocale(rest.locale)) delete rest.locale
   return { ...DEFAULT_SETTINGS, ...rest }
 }
 
