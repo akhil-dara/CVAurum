@@ -16,6 +16,7 @@ import { en } from './en'
 import { enApp } from './enApp'
 import { enAts } from './enAts'
 import { enSite } from './enSite'
+import { enLabel } from './enLabel'
 
 const ROOT = join(__dirname, '..', '..')
 
@@ -30,7 +31,7 @@ function sources(dir: string, out: string[] = []): string[] {
 
 /** The dictionaries themselves, and the label table (read only in a
  *  translated interface, which loads every area at once). */
-const DICTIONARIES = /src[\\/]i18n[\\/](en|enSite|enApp|enAts|fa|faSite|faApp|faAts|labelTable)\.ts$/
+const DICTIONARIES = /src[\\/]i18n[\\/](en|enSite|enApp|enAts|enLabel|fa|faSite|faApp|faAts|faLabel|labelTable)\.ts$/
 
 const AREAS = [
   { file: 'enSite', keys: new Set(Object.keys(enSite)) },
@@ -65,6 +66,21 @@ describe('the English areas', () => {
       }
     }
     expect(missing).toEqual([])
+  })
+
+  it('leave the label-only keys to the label table', () => {
+    // enLabel.ts is a type: an English label reads as written, so its words
+    // never load, and a module that asked `t()` for one would print the key.
+    const labelKeys = new Set(Object.keys(enLabel))
+    const misuse: string[] = []
+    for (const path of files) {
+      const source = readFileSync(path, 'utf8')
+      if (/import\s+(?!type\b)[^;]*from\s+['"](?:@\/i18n|\.)\/enLabel['"]/.test(source))
+        misuse.push(`${relative(ROOT, path)} imports enLabel at run time`)
+      const used = keysIn(source, labelKeys)
+      if (used.length) misuse.push(`${relative(ROOT, path)} reads ${used[0]}`)
+    }
+    expect(misuse).toEqual([])
   })
 
   it('are imported only where they are read, so the first page stays light', () => {

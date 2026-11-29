@@ -26,6 +26,7 @@
 import type { AppKey } from './enApp'
 import type { AtsKey } from './enAts'
 import type { SiteKey } from './enSite'
+import type { LabelKey } from './enLabel'
 
 export const en = {
   // ------------------------------------------------------------ the interface
@@ -232,4 +233,4 @@ export const en = {
 export type ShellKey = keyof typeof en
 
 /** Every sentence the interface has, whichever area holds it. */
-export type MsgKey = ShellKey | SiteKey | AppKey | AtsKey
+export type MsgKey = ShellKey | SiteKey | AppKey | AtsKey | LabelKey

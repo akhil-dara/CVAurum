@@ -12,16 +12,18 @@ import { en as enShell, type MsgKey } from './en'
 import { enApp } from './enApp'
 import { enAts } from './enAts'
 import { enSite } from './enSite'
+import { enLabel } from './enLabel'
 import { fa as faShell } from './fa'
 import { faApp } from './faApp'
 import { faAts } from './faAts'
 import { faSite } from './faSite'
+import { faLabel } from './faLabel'
 import { LOCALE_CHIP, LOCALE_NAME, dirOf, isLocale, loadLocale, translate } from './index'
 
 // Each language's areas, as one table: the split is where the words load,
 // not what they say.
-const en: Record<MsgKey, string> = { ...enShell, ...enSite, ...enApp, ...enAts }
-const fa: Record<MsgKey, string> = { ...faShell, ...faSite, ...faApp, ...faAts }
+const en: Record<MsgKey, string> = { ...enShell, ...enSite, ...enApp, ...enAts, ...enLabel }
+const fa: Record<MsgKey, string> = { ...faShell, ...faSite, ...faApp, ...faAts, ...faLabel }
 const keys = Object.keys(en) as MsgKey[]
 const figures = (s: string) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort()
 
@@ -39,6 +41,7 @@ describe('the interface dictionaries', () => {
       [enSite, faSite],
       [enApp, faApp],
       [enAts, faAts],
+      [enLabel, faLabel],
     ] as const
     expect(areas.reduce((n, [e]) => n + Object.keys(e).length, 0)).toBe(keys.length)
     for (const [e, f] of areas) expect(Object.keys(f).sort()).toEqual(Object.keys(e).sort())
