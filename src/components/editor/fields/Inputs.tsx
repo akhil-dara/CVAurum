@@ -203,7 +203,7 @@ export function DateField({
           value={present ? '' : m || pendingMonth}
           disabled={present}
           onChange={(e) => pick({ month: e.target.value })}
-          aria-label={`${label ?? 'Date'} month`}
+          aria-label={L('{label} month', { label: L(label ?? 'Date') })}
         >
           <option value="">{L('Month')}</option>
           {months.map((name, i) => (
@@ -217,7 +217,7 @@ export function DateField({
           value={present ? '' : y}
           disabled={present}
           onChange={(e) => pick({ year: e.target.value })}
-          aria-label={waitingForYear ? `${label ?? 'Date'} year — pick it to keep the month` : `${label ?? 'Date'} year`}
+          aria-label={L(waitingForYear ? '{label} year — pick it to keep the month' : '{label} year', { label: L(label ?? 'Date') })}
         >
           <option value="">{L('Year')}</option>
           {YEARS.map((yy) => (
@@ -310,7 +310,7 @@ export function TagInput({
                 ;[next[i - 1], next[i]] = [next[i], next[i - 1]]
                 onChange(next)
               }}
-              aria-label={`Move ${t} earlier`}
+              aria-label={L('Move {name} earlier', { name: t })}
             >
               <ChevronLeft className="h-3 w-3" />
             </button>
@@ -323,11 +323,11 @@ export function TagInput({
                 ;[next[i], next[i + 1]] = [next[i + 1], next[i]]
                 onChange(next)
               }}
-              aria-label={`Move ${t} later`}
+              aria-label={L('Move {name} later', { name: t })}
             >
               <ChevronRight className="h-3 w-3" />
             </button>
-            <button type="button" onClick={() => onChange(value.filter((_, j) => j !== i))} aria-label={`Remove ${t}`}>
+            <button type="button" onClick={() => onChange(value.filter((_, j) => j !== i))} aria-label={L('Remove {name}', { name: t })}>
               <X className="h-3 w-3" />
             </button>
           </span>
@@ -364,6 +364,7 @@ export function RatingField({
   onChange: (v: number) => void
   max?: number
 }) {
+  const L = useLabel()
   return (
     <Labeled label={label}>
       <div className="flex items-center gap-1.5">
@@ -375,7 +376,7 @@ export function RatingField({
               type="button"
               onClick={() => onChange(i + 1 === value ? 0 : i + 1)}
               className={cn('h-4 w-4 rounded-full border transition-colors', filled ? 'border-primary bg-primary' : 'border-input bg-transparent hover:border-primary')}
-              aria-label={`Set rating ${i + 1}`}
+              aria-label={L('Set rating {n}', { n: i + 1 })}
             />
           )
         })}

@@ -153,8 +153,8 @@ export function LinkButton({
           contentEditable={false}
           onMouseDown={stop}
           onClick={open}
-          aria-label={href ? `Edit the link on ${label}` : `Add a link to ${label}`}
-          title={href ? `Edit link: ${href}` : L('Add a link')}
+          aria-label={href ? L('Edit the link on {label}', { label }) : L('Add a link to {label}', { label })}
+          title={href ? L('Edit link: {href}', { href }) : L('Add a link')}
         >
           &#128279;
         </button>
@@ -166,7 +166,7 @@ export function LinkButton({
             <div
               ref={cardRef}
               role="dialog"
-              aria-label={`Link on ${label}`}
+              aria-label={L('Link on {label}', { label })}
               tabIndex={-1}
               className="fixed z-[61] w-64 rounded-lg border border-border bg-surface p-2 text-foreground shadow-float"
               style={{ top: at.top, left: at.left }}
@@ -181,7 +181,7 @@ export function LinkButton({
                 {hint ??
                   (onText
                     ? L('Leave "Shown as" empty to print the address itself.')
-                    : `Reads as "${text || label}" on the page.`)}
+                    : L('Reads as "{text}" on the page.', { text: text || label }))}
               </p>
               {/* The clickable state lives HERE, where links are edited - it
                   used to exist only as a Design switch, so nothing at the link

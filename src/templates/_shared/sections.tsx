@@ -1385,7 +1385,7 @@ function EditableChips({
       <button
         type="button"
         className="rm-kw-grip no-print"
-        aria-label={`Reorder ${k || placeholder}. Hold Alt and Shift and press the left or right arrow key to move it.`}
+        aria-label={L('Reorder {name}. Hold Alt and Shift and press the left or right arrow key to move it.', { name: k || placeholder })}
         title={L('Drag to reorder (or Alt + Shift + arrow keys)')}
         onMouseDown={() => setGrabbed(ki)}
         onMouseUp={() => setGrabbed(null)}
@@ -1440,7 +1440,7 @@ function EditableChips({
               <button
                 type="button"
                 className="rm-kw-x no-print"
-                aria-label={`Remove ${k || placeholder}`}
+                aria-label={L('Remove {name}', { name: k || placeholder })}
                 onMouseDown={(e) => {
                   deleting.current = true
                   stop(e)
@@ -2044,7 +2044,7 @@ function Projects({ doc, edit, opts }: { doc: ResumeDocument; edit?: EditFn; opt
                         href={safeHref(p.url)}
                         role="button"
                         tabIndex={0}
-                        title={`Edit this link: ${p.url}`}
+                        title={L('Edit this link: {url}', { url: p.url })}
                         onKeyDown={(e) => {
                           if (e.key === 'Enter' || e.key === ' ') {
                             e.preventDefault()
@@ -2138,7 +2138,7 @@ function Projects({ doc, edit, opts }: { doc: ResumeDocument; edit?: EditFn; opt
                                 // Enter, which a bare anchor never does.
                                 role="button"
                                 tabIndex={0}
-                                title={`Edit this link${l.url ? `: ${l.url}` : ''}`}
+                                title={l.url ? L('Edit this link: {url}', { url: l.url }) : L('Edit this link')}
                                 onKeyDown={(e) => {
                                   if (e.key === 'Enter' || e.key === ' ') {
                                     e.preventDefault()
@@ -2730,6 +2730,7 @@ function Languages({
 }
 
 function Certificates({ doc, edit, opts }: { doc: ResumeDocument; edit?: EditFn; opts?: SecOpts }) {
+  const L = useLabel()
   return (
     <>
       {doc.content.certificates.map((cert, i) => {
@@ -2915,7 +2916,7 @@ function Certificates({ doc, edit, opts }: { doc: ResumeDocument; edit?: EditFn;
                         href={safeHref(cert.url)}
                         role="button"
                         tabIndex={0}
-                        title={`Edit this link: ${cert.url}`}
+                        title={L('Edit this link: {url}', { url: cert.url })}
                         onKeyDown={(e) => {
                           if (e.key === 'Enter' || e.key === ' ') {
                             e.preventDefault()
@@ -2965,6 +2966,7 @@ function Certificates({ doc, edit, opts }: { doc: ResumeDocument; edit?: EditFn;
 }
 
 function Awards({ doc, edit, opts }: { doc: ResumeDocument; edit?: EditFn; opts?: SecOpts }) {
+  const L = useLabel()
   return (
     <>
       {doc.content.awards.map((a, i) => {
@@ -3109,7 +3111,7 @@ function Awards({ doc, edit, opts }: { doc: ResumeDocument; edit?: EditFn; opts?
                         href={safeHref(a.url)}
                         role="button"
                         tabIndex={0}
-                        title={`Edit this link: ${a.url}`}
+                        title={L('Edit this link: {url}', { url: String(a.url) })}
                         onKeyDown={(e) => {
                           if (e.key === 'Enter' || e.key === ' ') {
                             e.preventDefault()

@@ -30,6 +30,7 @@ import { useT } from '@/i18n'
 /** Create/import a resume and land the user in the editor. */
 export function useResumeActions() {
   const t = useT()
+  const L = useLabel()
   const navigate = useNavigate()
   const refreshLibrary = useAppStore((s) => s.refreshLibrary)
   const toast = useAppStore((s) => s.toast)
@@ -73,7 +74,7 @@ export function useResumeActions() {
       const doc = await importDocumentFromFile(file)
       await saveDoc(doc)
       await refreshLibrary()
-      toast('Resume imported', 'success')
+      toast(L('Resume imported'), 'success')
       navigate(`/resume/${doc.id}`)
     } catch (e) {
       console.error(e)
@@ -426,13 +427,14 @@ function SampleCard({
   // nine seconds only 35 of the 108 cards had a resume in them (production
   // build, 2026-09-15). It is the picture of the exported page now.
   const pick = () => onPick({ template: sample.template, content: sample.content, tweaks: sample.tweaks, role: sample.role })
+  const L = useLabel()
 
   return (
     <HoverZoom
       src={pics.sampleThumbImage(sample.slug)}
       height={pics.sampleThumbHeight(sample.slug)}
       srcWidth={PAGE_THUMB_WIDTH}
-      label={`${sample.role} example`}
+      label={L('{role} example', { role: sample.role })}
     >
       <button
         onClick={pick}
@@ -441,7 +443,7 @@ function SampleCard({
         // theme tokens, so in dark mode the title was light-on-white and
         // effectively invisible (2026-08-25 report).
         className="group flex h-full w-full flex-col overflow-hidden rounded-xl border border-border bg-surface text-start shadow-soft transition hover:-translate-y-0.5 hover:border-primary hover:shadow-card"
-        title={`Start from the ${sample.role} example`}
+        title={L('Start from the {role} example', { role: sample.role })}
       >
         <PagePicture
           src={pics.sampleThumbImage(sample.slug)}

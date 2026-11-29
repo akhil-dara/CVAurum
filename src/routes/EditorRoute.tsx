@@ -7,9 +7,12 @@ import { Editor } from '@/components/editor/Editor'
 import { useTitle } from '@/lib/useTitle'
 import { useT } from '@/i18n'
 import '@/i18n/enApp'
+import { useLabel } from '@/i18n/labels'
+import { Sentence } from '@/i18n/Sentence'
 
 export function EditorRoute() {
   const t = useT()
+  const L = useLabel()
   useTitle(t('editor.docTitle'))
   const { id } = useParams<{ id: string }>()
   const load = useResumeStore((s) => s.load)
@@ -53,15 +56,18 @@ export function EditorRoute() {
       // and point at the one place that can bring it back: a backup file.
       <div className="flex h-screen flex-col items-center justify-center gap-4 bg-background px-4 text-foreground">
         <div className="max-w-sm text-center">
-          <h1 className="text-lg font-semibold">This resume isn’t in this browser</h1>
+          <h1 className="text-lg font-semibold">{L('This resume isn’t in this browser')}</h1>
           <p className="mt-2 text-sm text-muted-foreground">
-            Resumes are saved only in the browser that made them. If you opened this link on another device or browser,
-            or cleared this site’s data, it can’t be found here. A backup file brings it back: open your resumes and
-            choose <span className="font-medium text-foreground">Restore from backup</span>.
+            <Sentence
+              text={L(
+                'Resumes are saved only in the browser that made them. If you opened this link on another device or browser, or cleared this site’s data, it can’t be found here. A backup file brings it back: open your resumes and choose {restore}.'
+              )}
+              values={{ restore: <span className="font-medium text-foreground">{L('Restore from backup')}</span> }}
+            />
           </p>
         </div>
         <Link to="/app" className="btn-primary">
-          Open your resumes
+          {L('Open your resumes')}
         </Link>
       </div>
     )

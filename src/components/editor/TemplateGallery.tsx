@@ -15,7 +15,7 @@ import { SAMPLE_CONTENT } from '@/data/sample'
 import { useLazyMount } from '@/components/preview/lazyMount'
 import { ThumbSkeleton } from '@/components/preview/ThumbSkeleton'
 import { usePhoneLayout } from '@/lib/layoutMode'
-import { useLabel, verbatim } from '@/i18n/labels'
+import { label, useLabel, verbatim } from '@/i18n/labels'
 import { PAGE_DIMENSIONS } from '@/types/metadata'
 // The public gallery's own filtering, kept pure so both walls narrow the
 // same way and a design found in one is found in the other.
@@ -294,13 +294,13 @@ function TemplateCard({
   )
 
   return (
-    <HoverZoom doc={previewDoc} label={`${tpl.name} — with your content`}>
+    <HoverZoom doc={previewDoc} label={L('{name} — with your content', { name: tpl.name })}>
       <div className="relative">
       {onPreview && (
         <button
           className="absolute bottom-10 end-1.5 z-10 flex h-10 items-center gap-1 rounded-full border border-border bg-surface/95 px-2.5 text-xs font-medium shadow-soft backdrop-blur"
           onClick={onPreview}
-          aria-label={`Preview ${tpl.name} full size`}
+          aria-label={L('Preview {name} full size', { name: tpl.name })}
         >
           <ZoomIn className="h-4 w-4" /> {L('Preview')}
         </button>
@@ -365,9 +365,9 @@ export function switchTemplate(
   const before = useResumeStore.getState().doc?.metadata
   const snapshot = before ? structuredClone(before) : null
   applyTemplate(tpl.defaults)
-  toast(`Switched to ${tpl.name}`, 'success', snapshot
+  toast(label('Switched to {name}', { name: tpl.name }), 'success', snapshot
     ? {
-        label: 'Undo',
+        label: label('Undo'),
         run: () =>
           useResumeStore.getState().updateDoc((d) => {
             d.metadata = structuredClone(snapshot)

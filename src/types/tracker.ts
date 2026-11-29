@@ -1,3 +1,5 @@
+import type { LabelText } from '@/i18n/verbatim'
+
 export type JobStatus = 'wishlist' | 'applied' | 'interview' | 'offer' | 'rejected'
 
 export interface JobApplication {
@@ -13,7 +15,7 @@ export interface JobApplication {
   updatedAt: number
 }
 
-export const JOB_STATUSES: { id: JobStatus; label: string; color: string }[] = [
+export const JOB_STATUSES: { id: JobStatus; label: LabelText; color: string }[] = [
   { id: 'wishlist', label: 'Wishlist', color: '#64748b' },
   { id: 'applied', label: 'Applied', color: '#2563eb' },
   { id: 'interview', label: 'Interview', color: '#7c3aed' },

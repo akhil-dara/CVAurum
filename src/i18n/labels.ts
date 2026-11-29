@@ -14,11 +14,26 @@
  * and travels with that language's chunk: in English the label IS the words.
  */
 import { useCallback } from 'react'
-import { labelKey, translate } from './core'
+import { labelKey, translate, type Locale } from './core'
+import { fill } from './fill'
 import { useLocale } from './index'
+import { useAppStore } from '@/store/useAppStore'
 import type { Label } from './verbatim'
 
 export { verbatim, type Label, type LabelText, type Verbatim } from './verbatim'
+
+type Values = Record<string, string | number>
+
+/** One label in one language. A label with a value in it holds the
+ *  placeholder whole ("Remove {name}"), so each language puts the value
+ *  where its sentence does: English fills the text as written, once
+ *  (fill.ts); a translated interface fills its own sentence, numbers in its
+ *  own digits (translate). */
+function labelIn(locale: Locale, text: Label, values?: Values): string {
+  const key = labelKey(locale, text)
+  if (key) return translate(locale, key, values)
+  return values ? fill(text, values) : text
+}
 
 /** Translate one of the panel's own English labels. Anything the loaded
  *  language's table does not hold — a name, a placeholder example, a sentence
@@ -27,11 +42,11 @@ export { verbatim, type Label, type LabelText, type Verbatim } from './verbatim'
  *  language added there needs no change here. */
 export function useLabel() {
   const locale = useLocale()
-  return useCallback(
-    (text: Label): string => {
-      const key = labelKey(locale, text)
-      return key ? translate(locale, key) : text
-    },
-    [locale]
-  )
+  return useCallback((text: Label, values?: Values): string => labelIn(locale, text, values), [locale])
+}
+
+/** The same lookup for code outside React: a store's toast, a helper's
+ *  message. Reads the language the app is in right now. */
+export function label(text: Label, values?: Values): string {
+  return labelIn(useAppStore.getState().settings.locale, text, values)
 }

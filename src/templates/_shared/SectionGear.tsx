@@ -1654,7 +1654,7 @@ function IconChoice({
       {suggested.length ? (
         <>
           <p className="px-1 text-[10px] leading-tight text-muted-foreground">
-            {sectionKey.startsWith('custom-') ? `Suggested for “${title}”` : L('Suggested')}
+            {sectionKey.startsWith('custom-') ? L('Suggested for “{title}”', { title }) : L('Suggested')}
           </p>
           <div className="grid grid-cols-4 gap-1">{suggested.map((k) => cell(k, true))}</div>
         </>

@@ -1,6 +1,7 @@
 import { findItem, insertItem, removeItem } from '@/lib/sections'
 import { breakUndoBurst, useResumeStore } from './useResumeStore'
 import { useAppStore } from './useAppStore'
+import { label } from '@/i18n/labels'
 
 type AnyItem = Record<string, unknown>
 
@@ -34,8 +35,8 @@ export function deleteItem(sectionKey: string, id: string): void {
   breakUndoBurst()
   const after = useResumeStore.getState().doc
   const { item, index } = found
-  useAppStore.getState().toast(`Deleted “${itemName(item)}”`, 'info', {
-    label: 'Undo',
+  useAppStore.getState().toast(label('Deleted “{name}”', { name: itemName(item) }), 'info', {
+    label: label('Undo'),
     run: () => {
       if (useResumeStore.getState().doc === after) useResumeStore.temporal.getState().undo()
       else useResumeStore.getState().updateContent((c) => insertItem(c, sectionKey, item, index))

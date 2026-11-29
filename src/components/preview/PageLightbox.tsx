@@ -162,7 +162,7 @@ export function PageLightbox({
       className="fixed inset-0 z-[80] flex items-center justify-center"
       role="dialog"
       aria-modal="true"
-      aria-label={`${item.title} — full page`}
+      aria-label={L('{title} — full page', { title: item.title })}
       onTouchStart={(e) => {
         const t = e.touches[0]
         touch.current = { x: t.clientX, y: t.clientY }

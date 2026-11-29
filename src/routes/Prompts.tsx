@@ -34,6 +34,7 @@ import { useSeo } from '@/lib/useSeo'
 import { cn } from '@/lib/utils'
 import { useLocale, useT } from '@/i18n'
 import '@/i18n/enSite'
+import { verbatim } from '@/i18n/labels'
 
 /** How long the button says "Copied" before going back to "Copy". */
 const COPIED_MS = 1800
@@ -382,7 +383,7 @@ function PasteAnswer({ onImport }: { onImport: (file?: File) => void | Promise<v
         onChange={(e) => setText(e.target.value)}
         rows={5}
         spellCheck={false}
-        placeholder={'{\n  "basics": { "name": "…" },\n  "work": [ … ]\n}'}
+        placeholder={verbatim('{\n  "basics": { "name": "…" },\n  "work": [ … ]\n}')}
         aria-label={t('pr.pasteAria')}
         // `textarea`, not `input`: the latter is a fixed 36px row, which
         // squashed a five-row box down to one line and hid all but the first

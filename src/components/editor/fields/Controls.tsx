@@ -227,7 +227,7 @@ export function ColorField({
           value={value ?? ''}
           placeholder={onClear ? L('Auto') : undefined}
           onChange={(e) => onChange(e.target.value)}
-          aria-label={`${L(label)} hex`}
+          aria-label={L('{label} hex', { label: L(label) })}
           className="h-7 w-20 rounded border border-input bg-surface px-2 text-xs tabular-nums"
         />
         <label className="relative h-7 w-7 overflow-hidden rounded border border-input" style={{ background: shown }}>

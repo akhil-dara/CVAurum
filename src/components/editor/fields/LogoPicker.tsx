@@ -51,7 +51,7 @@ export function LogoPicker({
           type="file"
           accept="image/*"
           className="hidden"
-          aria-label={`${label} image`}
+          aria-label={L('{label} image', { label: L(label) })}
           onChange={(e) => pick(e.target.files?.[0] ?? undefined)}
         />
         <button
@@ -149,7 +149,7 @@ export function LogosPicker({
           type="file"
           accept="image/*"
           className="hidden"
-          aria-label={`${label} image`}
+          aria-label={L('{label} image', { label: L(label) })}
           onChange={(e) => {
             pick(e.target.files?.[0] ?? undefined)
             e.target.value = ''
@@ -164,7 +164,7 @@ export function LogosPicker({
                 type="button"
                 className="btn-icon h-7 w-5 coarse:h-10 coarse:w-8"
                 onClick={() => move(i, -1)}
-                aria-label={`Move logo ${i + 1} left`}
+                aria-label={L('Move logo {n} left', { n: i + 1 })}
                 title={L('Move left')}
               >
                 <ChevronLeft className="h-3.5 w-3.5" />
@@ -187,7 +187,7 @@ export function LogosPicker({
                 className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-md border border-border bg-white transition hover:border-primary/60 coarse:h-11 coarse:w-11"
                 onClick={() => open(i)}
                 title={logos.length > 1 ? L('Replace logo, or drag to reorder') : L('Replace logo')}
-                aria-label={logos.length > 1 ? `Replace logo ${i + 1} of ${logos.length}` : L('Replace logo')}
+                aria-label={logos.length > 1 ? L('Replace logo {n} of {total}', { n: i + 1, total: logos.length }) : L('Replace logo')}
               >
                 <img src={src} alt="" className="h-full w-full object-contain p-0.5" />
               </button>
@@ -195,7 +195,7 @@ export function LogosPicker({
                 type="button"
                 className="absolute -end-1.5 -top-1.5 flex h-4 w-4 items-center justify-center rounded-full border border-border bg-surface text-muted-foreground shadow-sm before:absolute before:-inset-1.5 before:content-[''] hover:text-danger coarse:h-6 coarse:w-6 coarse:before:-inset-2.5"
                 onClick={() => onLogos(logos.filter((_, j) => j !== i))}
-                aria-label={logos.length > 1 ? `Remove logo ${i + 1}` : L('Remove logo')}
+                aria-label={logos.length > 1 ? L('Remove logo {n}', { n: i + 1 }) : L('Remove logo')}
                 title={L('Remove logo')}
               >
                 <X className="h-2.5 w-2.5" />

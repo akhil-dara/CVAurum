@@ -43,10 +43,10 @@ export function ExportDialog({ fmt, doc, onClose }: { fmt: ExportFormat; doc: Re
         const scale = d.metadata.page.autoFit ? useEditorStore.getState().onePageScale : 1
         await exportDocumentDocx(d, fileName, scale)
       }
-      toast(`Downloaded ${fileName}`, 'success')
+      toast(L('Downloaded {file}', { file: fileName }), 'success')
       onClose()
     } catch {
-      toast('Could not export — please try again.', 'error')
+      toast(L('Could not export — please try again.'), 'error')
     } finally {
       setBusy(false)
     }

@@ -5,6 +5,7 @@ import { cn } from '@/lib/utils'
 import { useT } from '@/i18n'
 import type { MsgKey } from '@/i18n/core'
 import '@/i18n/enAts'
+import { useLabel } from '@/i18n/labels'
 
 /**
  * The pieces of an ATS report that look the same wherever a report is read:
@@ -34,8 +35,9 @@ export function Ring({ value, label, size = 92 }: { value: number; label?: strin
   const r = (size - 10) / 2
   const circ = 2 * Math.PI * r
   const off = circ * (1 - value / 100)
+  const L = useLabel()
   return (
-    <div className="relative shrink-0" style={{ width: size, height: size }} role="img" aria-label={`${label ?? 'Score'}: ${value} out of 100`}>
+    <div className="relative shrink-0" style={{ width: size, height: size }} role="img" aria-label={L('{label}: {value} out of 100', { label: label ?? L('Score'), value })}>
       <svg width={size} height={size} className="-rotate-90" aria-hidden>
         <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="hsl(var(--muted))" strokeWidth={7} />
         <circle

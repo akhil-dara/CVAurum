@@ -524,7 +524,7 @@ function SampleCard({
   const t = useT()
   const L = useLabel()
   const accent = getTemplate(sample.template).defaults.theme.primary
-  const facts = [CATEGORY_LABELS[sample.category], SENIORITY_LABELS[sample.seniority], REGION_LABELS[sample.region]].map(L)
+  const facts = [CATEGORY_LABELS[sample.category], SENIORITY_LABELS[sample.seniority], REGION_LABELS[sample.region]].map((l) => L(l))
 
   return (
     <div className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-surface shadow-soft transition hover:border-primary/50 hover:shadow-card">

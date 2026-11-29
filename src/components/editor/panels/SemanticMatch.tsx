@@ -175,7 +175,7 @@ export function SemanticMatchCard({ doc, jd }: { doc: ResumeDocument; jd: string
       {phase === 'working' && (
         <div className="space-y-1.5">
           <p className="text-xs text-muted-foreground">
-            {progress ? `Loading the on-device model — ${progress.file} ${progress.pct}%` : L('Reading your resume and the JD…')}
+            {progress ? L('Loading the on-device model — {file} {pct}%', { file: progress.file ?? '', pct: progress.pct ?? 0 }) : L('Reading your resume and the JD…')}
           </p>
           <div className="h-1.5 overflow-hidden rounded-full bg-muted">
             <div className="h-full rounded-full bg-primary transition-all" style={{ width: `${progress?.pct ?? 30}%` }} />

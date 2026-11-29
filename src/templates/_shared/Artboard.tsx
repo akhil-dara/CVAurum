@@ -832,6 +832,7 @@ function EditableContacts({
   icons: boolean
   inSidebar?: boolean
 }) {
+  const L = useLabel()
   const cls = contactsClass(doc, inSidebar)
   const strip = isStrip(cls)
   const b = doc.content.basics
@@ -1014,7 +1015,7 @@ function EditableContacts({
                   ;(c.basics.profiles ??= [])[i].label = v.trim()
                 }}
                 placeholder="Label"
-                label={`${p.network || 'Profile'} link text`}
+                label={L('{network} link text', { network: p.network || L('Profile') })}
               />,
               `p${i}`,
               <LinkButton
