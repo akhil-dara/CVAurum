@@ -32,6 +32,7 @@ import {
   type SectionPlace,
 } from '@/lib/sections'
 import { Segmented } from './fields/Controls'
+import { useLabel } from '@/i18n/labels'
 import { sectionIconFor } from '@/components/icons/sectionIcons'
 import { SectionBoard } from './SectionBoard'
 import { SectionItemsEditor } from './SectionItemEditors'
@@ -49,6 +50,7 @@ function countItems(doc: ResumeDocument, key: string): number {
 }
 
 export function SectionsOrganizer({ doc }: { doc: ResumeDocument }) {
+  const L = useLabel()
   const updateMetadata = useResumeStore((s) => s.updateMetadata)
   const updateDoc = useResumeStore((s) => s.updateDoc)
   const [expanded, setExpanded] = useState<string | null>(null)
@@ -202,13 +204,13 @@ export function SectionsOrganizer({ doc }: { doc: ResumeDocument }) {
         renderCard={renderCard}
         beforeFooter={
           <button className="btn-outline btn-sm w-full border-dashed" onClick={() => setAddOpen(true)}>
-            <Plus className="h-4 w-4" /> Add section
+            <Plus className="h-4 w-4" /> {L('Add section')}
           </button>
         }
       />
       {twoCol && (
         <p className="text-[11px] text-muted-foreground">
-          Drag a section between the main column, the sidebar and the footer strip, or use its ⋯ menu.
+          {L('Drag a section between the main column, the sidebar and the footer strip, or use its ⋯ menu.')}
         </p>
       )}
 
@@ -270,6 +272,7 @@ function SectionCard({
   onRemove: () => void
   onRename: (label: string) => void
 }) {
+  const L = useLabel()
   const updateMeta = useResumeStore((st) => st.updateMetadata)
   const [menu, setMenu] = useState(false)
   const [menuPos, setMenuPos] = useState({ top: 0, left: 0 })
@@ -288,7 +291,7 @@ function SectionCard({
           className="cursor-grab touch-none text-muted-foreground/50 hover:text-muted-foreground active:cursor-grabbing coarse:-m-2.5 coarse:p-2.5"
           {...handle.attributes}
           {...handle.listeners}
-          aria-label="Drag to reorder"
+          aria-label={L('Drag to reorder')}
         >
           <GripVertical className="h-4 w-4" />
         </button>
@@ -312,7 +315,7 @@ function SectionCard({
             {count > 0 && <span className="rounded-full bg-muted px-1.5 text-[11px] text-muted-foreground">{count}</span>}
           </button>
         )}
-        <button type="button" className="btn-icon h-9 w-9 md:h-7 md:w-7" onClick={onHide} title={hidden ? 'Show section' : 'Hide section'}>
+        <button type="button" className="btn-icon h-9 w-9 md:h-7 md:w-7" onClick={onHide} title={hidden ? L('Show section') : L('Hide section')}>
           {hidden ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
         </button>
         <div className="relative">
@@ -324,7 +327,7 @@ function SectionCard({
               setMenuPos({ top: r.bottom + 4, left: Math.max(8, Math.min(r.right - 160, window.innerWidth - 168)) })
               setMenu((m) => !m)
             }}
-            aria-label="Section options"
+            aria-label={L('Section options')}
           >
             <MoreHorizontal className="h-4 w-4" />
           </button>
@@ -337,13 +340,13 @@ function SectionCard({
                 <div className="fixed inset-0 z-[60]" onClick={() => setMenu(false)} />
                 <div className="card fixed z-[61] w-40 overflow-hidden p-1 shadow-float" style={{ top: menuPos.top, left: menuPos.left }}>
                   <button className="btn-ghost w-full justify-start" onClick={() => { setRenaming(true); setMenu(false) }}>
-                    <Check className="h-4 w-4" /> Rename
+                    <Check className="h-4 w-4" /> {L('Rename')}
                   </button>
                   <button className="btn-ghost w-full justify-start" onClick={() => { onShift(-1); setMenu(false) }}>
-                    <ChevronUp className="h-4 w-4" /> Move up
+                    <ChevronUp className="h-4 w-4" /> {L('Move up')}
                   </button>
                   <button className="btn-ghost w-full justify-start" onClick={() => { onShift(1); setMenu(false) }}>
-                    <ChevronDown className="h-4 w-4" /> Move down
+                    <ChevronDown className="h-4 w-4" /> {L('Move down')}
                   </button>
                   {/* The phone's way between the main flow, the sidebar and
                       the footer strip: the grip is unusable there. */}
@@ -351,14 +354,14 @@ function SectionCard({
                     <moveRow.Icon className="h-4 w-4" /> {moveRow.label}
                   </button>
                   <button className="btn-ghost w-full justify-start text-danger hover:bg-danger/10" onClick={() => { onRemove(); setMenu(false) }}>
-                    <Trash2 className="h-4 w-4" /> {isCustom ? 'Delete' : 'Remove'}
+                    <Trash2 className="h-4 w-4" /> {isCustom ? L('Delete') : L('Remove')}
                   </button>
                 </div>
               </>,
               document.body,
             )}
         </div>
-        <button type="button" className="btn-icon h-9 w-9 md:h-7 md:w-7" onClick={onToggle} aria-label={open ? 'Collapse' : 'Expand'}>
+        <button type="button" className="btn-icon h-9 w-9 md:h-7 md:w-7" onClick={onToggle} aria-label={open ? L('Collapse') : L('Expand')}>
           <ChevronDown className={cn('h-4 w-4 transition-transform', open && 'rotate-180')} />
         </button>
       </div>
@@ -369,13 +372,13 @@ function SectionCard({
               was one more thing a reader on a phone simply could not do. */}
           <div>
             <label className="label" htmlFor={`sec-url-${sectionKey}`}>
-              Heading link
+              {L('Heading link')}
             </label>
             <input
               id={`sec-url-${sectionKey}`}
               className="input w-full"
               value={doc.metadata.layout.sectionSettings?.[sectionKey]?.url ?? ''}
-              placeholder="Leave empty for no link"
+              placeholder={L('Leave empty for no link')}
               onChange={(e) => {
                 const v = e.target.value
                 useResumeStore.getState().updateMetadata((m) => {
@@ -392,7 +395,7 @@ function SectionCard({
               badge size and shape, bullet style - was unreachable without a
               canvas, which a phone never shows in edit mode. */}
           <div className="rm-panel-gear flex items-center justify-between gap-2">
-            <span className="text-[12px] text-muted-foreground">Section style</span>
+            <span className="text-[12px] text-muted-foreground">{L('Section style')}</span>
             <SectionGear sectionKey={sectionKey} doc={doc} editMeta={updateMeta} variant="panel" />
           </div>
           <SectionItemsEditor doc={doc} sectionKey={sectionKey} />
@@ -406,11 +409,12 @@ function SectionCard({
  *  (lib/sections emptySectionsShown). Kept in this browser, not the resume:
  *  it changes what you see while editing, never what prints. */
 function EmptySectionsChoice() {
+  const L = useLabel()
   const pref = useEditorStore((s) => s.emptySections)
   const setPref = useEditorStore((s) => s.setEmptySections)
   return (
     <div className="space-y-1.5 border-t border-border pt-3">
-      <label className="label">Empty sections on the page</label>
+      <label className="label">{L('Empty sections on the page')}</label>
       <Segmented<EmptySectionsPref>
         value={pref}
         options={[
@@ -422,10 +426,10 @@ function EmptySectionsChoice() {
       />
       <p className="text-[11px] leading-snug text-muted-foreground">
         {pref === 'auto'
-          ? 'Shown while your resume is mostly empty, then left out so the page reads like the PDF. Empty sections never print.'
+          ? L('Shown while your resume is mostly empty, then left out so the page reads like the PDF. Empty sections never print.')
           : pref === 'show'
-            ? 'Every section is on the page, empty or not. Empty ones never print.'
-            : 'Only sections with something in them are on the page, like the PDF. Find the rest here.'}
+            ? L('Every section is on the page, empty or not. Empty ones never print.')
+            : L('Only sections with something in them are on the page, like the PDF. Find the rest here.')}
       </p>
     </div>
   )

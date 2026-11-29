@@ -15,6 +15,7 @@ import { SAMPLE_CONTENT } from '@/data/sample'
 import { useLazyMount } from '@/components/preview/lazyMount'
 import { ThumbSkeleton } from '@/components/preview/ThumbSkeleton'
 import { usePhoneLayout } from '@/lib/layoutMode'
+import { label, useLabel, verbatim } from '@/i18n/labels'
 import { PAGE_DIMENSIONS } from '@/types/metadata'
 // The public gallery's own filtering, kept pure so both walls narrow the
 // same way and a design found in one is found in the other.
@@ -23,9 +24,14 @@ import {
   filterTemplates,
   isFilterActive,
   tagChoices,
+  type TagWords,
   type TemplateFilter,
 } from '@/lib/templateFilter'
 import type { TemplateTag } from '@/types/template'
+import { T } from '@/i18n/T'
+import { useT } from '@/i18n'
+import '@/i18n/enApp'
+import { fill } from '@/i18n/fill'
 
 /** Derived once from the registry - a new tag on a new design gets a chip. */
 const TAG_CHOICES = tagChoices(TEMPLATES)
@@ -33,10 +39,11 @@ const TAG_CHOICES = tagChoices(TEMPLATES)
 /** 'two-column' reads as a slug; the chip says it in words. */
 const tagLabel = (tag: TemplateTag) => {
   const words = tag.replace(/-/g, ' ')
-  return words.charAt(0).toUpperCase() + words.slice(1)
+  return (words.charAt(0).toUpperCase() + words.slice(1)) as TagWords<TemplateTag>
 }
 
 export function TemplateGallery({ doc }: { doc: ResumeDocument }) {
+  const t = useT()
   const applyTemplate = useResumeStore((s) => s.applyTemplate)
   const toast = useAppStore((s) => s.toast)
   const current = doc.metadata.template
@@ -58,6 +65,7 @@ export function TemplateGallery({ doc }: { doc: ResumeDocument }) {
   // A phone cannot hover: the full-size look opens as a sheet from a
   // Preview button on the card instead.
   const phone = usePhoneLayout()
+  const L = useLabel()
   const [previewing, setPreviewing] = useState<(typeof TEMPLATES)[number] | null>(null)
   // Local, not in the URL: this is a panel inside a document being edited, and
   // the address bar belongs to the resume rather than to what the panel is
@@ -75,20 +83,19 @@ export function TemplateGallery({ doc }: { doc: ResumeDocument }) {
   return (
     <div className="space-y-3">
       <p className="text-sm text-muted-foreground">
-        {TEMPLATES.length} templates — every one ATS-friendly.{' '}
-        {isBlank
-          ? 'Pick one to start; you can switch any time. Previews show example content until you add yours.'
-          : 'Your content flows into every one — switch any time.'}{' '}
-        {phone ? 'Tap Preview on a card for a full-size look.' : 'Hover a card for a full-size look.'}
+        {TEMPLATES.length}{' '}
+        <T text="templates — every one ATS-friendly." />{' '}
+        <T text={isBlank ? 'Pick one to start; you can switch any time. Previews show example content until you add yours.' : 'Your content flows into every one — switch any time.'} />{' '}
+        <T text={phone ? 'Tap Preview on a card for a full-size look.' : 'Hover a card for a full-size look.'} />
       </p>
       <label className="relative block">
-        <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
+        <Search className="pointer-events-none absolute start-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
         <input
           type="search"
           value={filter.query}
           onChange={(e) => setFilter((f) => ({ ...f, query: e.target.value }))}
-          placeholder="Search designs"
-          aria-label="Search designs"
+          placeholder={L('Search designs')}
+          aria-label={L('Search designs')}
           className="input h-8 w-full ps-8 pe-2 text-xs"
         />
       </label>
@@ -100,7 +107,7 @@ export function TemplateGallery({ doc }: { doc: ResumeDocument }) {
       >
         <span className="inline-flex items-center gap-1.5">
           <SlidersHorizontal className="h-3.5 w-3.5" />
-          Filters
+          {L('Filters')}
           {filter.tags.length + (filter.atsOnly ? 1 : 0) > 0 && (
             <span className="rounded-full bg-primary/10 px-1.5 text-[11px] font-semibold text-primary">
               {filter.tags.length + (filter.atsOnly ? 1 : 0)}
@@ -120,9 +127,9 @@ export function TemplateGallery({ doc }: { doc: ResumeDocument }) {
               ? 'border-primary bg-primary/10 text-primary'
               : 'border-border text-muted-foreground hover:border-primary/40 hover:text-foreground'
           )}
-          title="The plainest single-column layouts - the safest bet with an unusually literal parser"
+          title={t('gallery.strictestHint')}
         >
-          Strictest
+          {L('Strictest')}
         </button>
         {TAG_CHOICES.map((tag) => {
           const on = filter.tags.includes(tag)
@@ -139,30 +146,27 @@ export function TemplateGallery({ doc }: { doc: ResumeDocument }) {
                   : 'border-border text-muted-foreground hover:border-primary/40 hover:text-foreground'
               )}
             >
-              {tagLabel(tag)}
+              {L(tagLabel(tag))}
             </button>
           )
         })}
       </div>
       {narrowed && (
         <div className="flex items-center justify-between gap-2 text-[11px] text-muted-foreground">
-          <span aria-live="polite">
-            {shown.length} match{shown.length === 1 ? '' : 'es'}
-          </span>
+          <span aria-live="polite">{t(shown.length === 1 ? 'gallery.matchOne' : 'gallery.matches', { n: shown.length })}</span>
           <button className="transition hover:text-foreground" onClick={() => setFilter(EMPTY_FILTER)}>
-            Clear
+            {t('gallery.clear')}
           </button>
         </div>
       )}
       {shown.length === 0 ? (
         <div className="rounded-xl border border-dashed border-border px-4 py-10 text-center">
-          <p className="text-xs font-medium text-foreground">Nothing matches all of those</p>
+          <p className="text-xs font-medium text-foreground"><T text="Nothing matches all of those" /></p>
           <p className="mx-auto mt-1 max-w-[18rem] text-xs text-muted-foreground">
-            Every filter has to hold at once, and some tags never appear together - a design is single-column or
-            two-column, not both.
+            {t('gallery.allHold')}
           </p>
           <button className="btn-outline btn-xs mt-3" onClick={() => setFilter(EMPTY_FILTER)}>
-            Clear filters
+            {t('gallery.clearFilters')}
           </button>
         </div>
       ) : (
@@ -210,6 +214,7 @@ function PreviewSheet({
   onClose: () => void
   onUse: () => void
 }) {
+  const L = useLabel()
   const previewDoc = useMemo<ResumeDocument>(
     () => ({ ...doc, metadata: applyTemplateToMetadata(doc.metadata, tpl.defaults) }),
     [doc, tpl.defaults]
@@ -217,12 +222,12 @@ function PreviewSheet({
   const width = Math.min(typeof window !== 'undefined' ? window.innerWidth - 32 : 343, 380)
   const { w: pageW, h: pageH } = PAGE_DIMENSIONS[previewDoc.metadata.page.format]
   return (
-    <div className="fixed inset-0 z-[70] flex flex-col justify-end bg-black/40" role="dialog" aria-label={`${tpl.name} preview`}>
+    <div className="fixed inset-0 z-[70] flex flex-col justify-end bg-black/40" role="dialog" aria-label={fill(L('{name} preview'), { name: tpl.name })}>
       <div className="fixed inset-0" onClick={onClose} />
       <div className="relative flex max-h-[calc(100%-24px)] flex-col rounded-t-2xl border border-border bg-surface shadow-float">
         <div className="flex h-12 shrink-0 items-center justify-between border-b border-border ps-4 pe-2">
-          <span className="text-sm font-semibold">{tpl.name} — with your content</span>
-          <button className="btn-icon h-10 w-10" onClick={onClose} aria-label="Close preview" title="Close">
+          <span className="text-sm font-semibold">{fill(L('{name} — with your content'), { name: tpl.name })}</span>
+          <button className="btn-icon h-10 w-10" onClick={onClose} aria-label={L('Close preview')} title={L('Close')}>
             <X className="h-5 w-5" />
           </button>
         </div>
@@ -233,10 +238,10 @@ function PreviewSheet({
         </div>
         <div className="flex shrink-0 gap-2 border-t border-border p-3">
           <button className="btn-outline h-11 flex-1" onClick={onClose}>
-            Close
+            {L('Close')}
           </button>
           <button className="btn-primary h-11 flex-1" onClick={onUse}>
-            Use this design
+            {L('Use this design')}
           </button>
         </div>
       </div>
@@ -280,6 +285,7 @@ function TemplateCard({
   /** A phone's route to the full-size look; absent where hover does it. */
   onPreview?: () => void
 }) {
+  const L = useLabel()
   // Render the thumbnail with the user's content but this template's look.
   const [thumbRef, seen] = useLazyMount<HTMLDivElement>()
   const previewDoc = useMemo<ResumeDocument>(
@@ -288,15 +294,15 @@ function TemplateCard({
   )
 
   return (
-    <HoverZoom doc={previewDoc} label={`${tpl.name} — with your content`}>
+    <HoverZoom doc={previewDoc} label={L('{name} — with your content', { name: tpl.name })}>
       <div className="relative">
       {onPreview && (
         <button
-          className="absolute bottom-10 right-1.5 z-10 flex h-10 items-center gap-1 rounded-full border border-border bg-surface/95 px-2.5 text-xs font-medium shadow-soft backdrop-blur"
+          className="absolute bottom-10 end-1.5 z-10 flex h-10 items-center gap-1 rounded-full border border-border bg-surface/95 px-2.5 text-xs font-medium shadow-soft backdrop-blur"
           onClick={onPreview}
-          aria-label={`Preview ${tpl.name} full size`}
+          aria-label={L('Preview {name} full size', { name: tpl.name })}
         >
-          <ZoomIn className="h-4 w-4" /> Preview
+          <ZoomIn className="h-4 w-4" /> {L('Preview')}
         </button>
       )}
       <button
@@ -322,7 +328,7 @@ function TemplateCard({
             <ThumbSkeleton accent={(tpl.defaults as { theme?: { primary?: string } })?.theme?.primary} />
           )}
           {active && (
-            <div className="absolute right-1.5 top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-primary text-primary-foreground">
+            <div className="absolute end-1.5 top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-primary text-primary-foreground">
               <Check className="h-3.5 w-3.5" />
             </div>
           )}
@@ -332,7 +338,7 @@ function TemplateCard({
           {tpl.atsSafe && (
             <span
               className="inline-flex items-center gap-1 text-[11px] font-medium text-success"
-              title="Parses cleanly in ATS"
+              title={L('Parses cleanly in ATS')}
             >
               <ShieldCheck className="h-3 w-3" />
               ATS
@@ -359,9 +365,9 @@ export function switchTemplate(
   const before = useResumeStore.getState().doc?.metadata
   const snapshot = before ? structuredClone(before) : null
   applyTemplate(tpl.defaults)
-  toast(`Switched to ${tpl.name}`, 'success', snapshot
+  toast(label('Switched to {name}', { name: tpl.name }), 'success', snapshot
     ? {
-        label: 'Undo',
+        label: label('Undo'),
         run: () =>
           useResumeStore.getState().updateDoc((d) => {
             d.metadata = structuredClone(snapshot)

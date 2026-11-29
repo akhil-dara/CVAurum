@@ -23,8 +23,11 @@ interface Props {
 // Slash-command snippets live in a shared module so "/" works identically on
 // the canvas and in this panel editor.
 import { SLASH_COMMANDS, type Slash } from '@/lib/slashCommands'
+import { useLabel, type LabelText } from '@/i18n/labels'
+import { Sentence } from '@/i18n/Sentence'
 
 export function RichTextEditor({ value, onChange, placeholder, withLists = true, minHeight = 64, onPasteLines }: Props) {
+  const L = useLabel()
   // Slash menu state, mirrored into a ref so the ProseMirror keydown handler
   // (bound once at editor creation) always sees the latest values.
   const [menu, setMenu] = useState<{ open: boolean; items: Slash[]; index: number; top: number; left: number; from: number; to: number }>(
@@ -153,7 +156,7 @@ export function RichTextEditor({ value, onChange, placeholder, withLists = true,
             className="fixed z-[75] w-64 overflow-hidden rounded-lg border border-border bg-surface p-1 shadow-float"
             style={{ top: menu.top, left: menu.left }}
           >
-            <div className="px-2 py-1 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">Insert</div>
+            <div className="px-2 py-1 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">{L('Insert')}</div>
             {menu.items.map((c, i) => (
               <button
                 key={c.title}
@@ -184,13 +187,14 @@ function TBtn({
 }: {
   active?: boolean
   onClick: () => void
-  title: string
+  title: LabelText
   children: React.ReactNode
 }) {
+  const L = useLabel()
   return (
     <button
       type="button"
-      title={title}
+      title={L(title)}
       onMouseDown={(e) => {
         e.preventDefault()
         onClick()
@@ -206,6 +210,7 @@ function TBtn({
 }
 
 function Toolbar({ editor, withLists }: { editor: Editor; withLists: boolean }) {
+  const L = useLabel()
   const setLink = () => {
     const prev = editor.getAttributes('link').href as string | undefined
     const url = window.prompt('Link URL', prev ?? 'https://')
@@ -232,7 +237,9 @@ function Toolbar({ editor, withLists }: { editor: Editor; withLists: boolean }) 
       <TBtn title="Link" active={editor.isActive('link')} onClick={setLink}>
         <Link2 className="h-3.5 w-3.5" />
       </TBtn>
-      <span className="ms-auto pe-1 text-[11px] text-muted-foreground">Type <kbd className="rounded border border-border px-1">/</kbd> to insert</span>
+      <span className="ms-auto pe-1 text-[11px] text-muted-foreground">
+        <Sentence text={L('Type {slash} to insert')} values={{ slash: <kbd className="rounded border border-border px-1">/</kbd> }} />
+      </span>
     </div>
   )
 }

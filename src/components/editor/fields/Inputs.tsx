@@ -3,13 +3,18 @@ import { ChevronLeft, ChevronRight, X } from 'lucide-react'
 import { cn, monthNames } from '@/lib/utils'
 import { parseYM, pickMonthYear } from '@/lib/monthYear'
 import { useResumeStore } from '@/store/useResumeStore'
+import { useLabel, type Label } from '@/i18n/labels'
 
-export function Labeled({ label, hint, children, className }: { label?: string; hint?: string; children: ReactNode; className?: string }) {
+export function Labeled({ label, hint, children, className }: { label?: Label; hint?: Label; children: ReactNode; className?: string }) {
+  // One place translates every field's label and hint: a call site keeps
+  // saying label="Company", and the table in src/i18n/labels.ts decides what
+  // the Persian panel says (and leaves a name alone).
+  const L = useLabel()
   return (
     <div className={className}>
-      {label && <label className="label">{label}</label>}
+      {label && <label className="label">{L(label)}</label>}
       {children}
-      {hint && <p className="mt-1 text-[11px] text-muted-foreground">{hint}</p>}
+      {hint && <p className="mt-1 text-[11px] text-muted-foreground">{L(hint)}</p>}
     </div>
   )
 }
@@ -77,14 +82,17 @@ export function TextField({
   hint,
   type = 'text',
 }: {
-  label?: string
+  label?: Label
   value: string
   onChange: (v: string) => void
-  placeholder?: string
-  hint?: string
+  placeholder?: Label
+  hint?: Label
   type?: string
 }) {
   const t = useDebouncedText(value, onChange)
+  // A placeholder is a panel word too ("Region or state"); an example
+  // address is not in the table and comes back untouched.
+  const L = useLabel()
   return (
     <Labeled label={label} hint={hint}>
       {/* dir="auto": a Persian or Arabic value reads right to left as it is
@@ -94,7 +102,7 @@ export function TextField({
         type={type}
         dir="auto"
         value={t.draft}
-        placeholder={placeholder}
+        placeholder={placeholder === undefined ? undefined : L(placeholder)}
         onChange={(e) => t.set(e.target.value)}
         onFocus={t.onFocus}
         onBlur={t.onBlur}
@@ -110,13 +118,14 @@ export function TextAreaField({
   placeholder,
   rows = 3,
 }: {
-  label?: string
+  label?: Label
   value: string
   onChange: (v: string) => void
-  placeholder?: string
+  placeholder?: Label
   rows?: number
 }) {
   const t = useDebouncedText(value, onChange)
+  const L = useLabel()
   return (
     <Labeled label={label}>
       <textarea
@@ -124,7 +133,7 @@ export function TextAreaField({
         dir="auto"
         rows={rows}
         value={t.draft}
-        placeholder={placeholder}
+        placeholder={placeholder === undefined ? undefined : L(placeholder)}
         onChange={(e) => t.set(e.target.value)}
         onFocus={t.onFocus}
         onBlur={t.onBlur}
@@ -147,7 +156,7 @@ export function DateField({
   allowPresent,
   singleWith,
 }: {
-  label?: string
+  label?: Label
   value: string
   onChange: (v: string) => void
   allowPresent?: boolean
@@ -155,6 +164,7 @@ export function DateField({
    *  collapses the range by storing end === start (issue #7). */
   singleWith?: string
 }) {
+  const L = useLabel()
   const [pickMode, setPickMode] = useState(false)
   // The panel's picker names months the way the page prints them, from the
   // one shared list - the canvas picker reads the same document language,
@@ -193,9 +203,9 @@ export function DateField({
           value={present ? '' : m || pendingMonth}
           disabled={present}
           onChange={(e) => pick({ month: e.target.value })}
-          aria-label={`${label ?? 'Date'} month`}
+          aria-label={L('{label} month', { label: L(label ?? 'Date') })}
         >
-          <option value="">Month</option>
+          <option value="">{L('Month')}</option>
           {months.map((name, i) => (
             <option key={i} value={String(i + 1)}>
               {name}
@@ -207,9 +217,9 @@ export function DateField({
           value={present ? '' : y}
           disabled={present}
           onChange={(e) => pick({ year: e.target.value })}
-          aria-label={waitingForYear ? `${label ?? 'Date'} year — pick it to keep the month` : `${label ?? 'Date'} year`}
+          aria-label={L(waitingForYear ? '{label} year — pick it to keep the month' : '{label} year', { label: L(label ?? 'Date') })}
         >
-          <option value="">Year</option>
+          <option value="">{L('Year')}</option>
           {YEARS.map((yy) => (
             <option key={yy} value={String(yy)}>
               {yy}
@@ -230,7 +240,7 @@ export function DateField({
               onChange(e.target.checked ? singleWith.trim() || String(NOW_YEAR) : '')
             }}
           />
-          Single date (no range)
+          {L('Single date (no range)')}
         </label>
       )}
       {allowPresent && !single && (
@@ -249,7 +259,7 @@ export function DateField({
               }
             }}
           />
-          Currently here (Present)
+          {L('Currently here (Present)')}
         </label>
       )}
     </Labeled>
@@ -263,11 +273,12 @@ export function TagInput({
   onChange,
   placeholder,
 }: {
-  label?: string
+  label?: Label
   value: string[]
   onChange: (v: string[]) => void
-  placeholder?: string
+  placeholder?: Label
 }) {
+  const L = useLabel()
   const [draft, setDraft] = useState('')
   const commit = (raw: string) => {
     const parts = raw
@@ -299,7 +310,7 @@ export function TagInput({
                 ;[next[i - 1], next[i]] = [next[i], next[i - 1]]
                 onChange(next)
               }}
-              aria-label={`Move ${t} earlier`}
+              aria-label={L('Move {name} earlier', { name: t })}
             >
               <ChevronLeft className="h-3 w-3" />
             </button>
@@ -312,11 +323,11 @@ export function TagInput({
                 ;[next[i], next[i + 1]] = [next[i + 1], next[i]]
                 onChange(next)
               }}
-              aria-label={`Move ${t} later`}
+              aria-label={L('Move {name} later', { name: t })}
             >
               <ChevronRight className="h-3 w-3" />
             </button>
-            <button type="button" onClick={() => onChange(value.filter((_, j) => j !== i))} aria-label={`Remove ${t}`}>
+            <button type="button" onClick={() => onChange(value.filter((_, j) => j !== i))} aria-label={L('Remove {name}', { name: t })}>
               <X className="h-3 w-3" />
             </button>
           </span>
@@ -325,7 +336,7 @@ export function TagInput({
           className="min-w-[80px] flex-1 bg-transparent px-1 py-0.5 text-sm outline-none placeholder:text-muted-foreground/70"
           dir="auto"
           value={draft}
-          placeholder={value.length ? '' : (placeholder ?? 'Type and press Enter')}
+          placeholder={value.length ? '' : L(placeholder ?? 'Type and press Enter')}
           onChange={(e) => setDraft(e.target.value)}
           onKeyDown={(e) => {
             if (e.key === 'Enter' || e.key === ',') {
@@ -348,11 +359,12 @@ export function RatingField({
   onChange,
   max = 5,
 }: {
-  label?: string
+  label?: Label
   value?: number
   onChange: (v: number) => void
   max?: number
 }) {
+  const L = useLabel()
   return (
     <Labeled label={label}>
       <div className="flex items-center gap-1.5">
@@ -364,7 +376,7 @@ export function RatingField({
               type="button"
               onClick={() => onChange(i + 1 === value ? 0 : i + 1)}
               className={cn('h-4 w-4 rounded-full border transition-colors', filled ? 'border-primary bg-primary' : 'border-input bg-transparent hover:border-primary')}
-              aria-label={`Set rating ${i + 1}`}
+              aria-label={L('Set rating {n}', { n: i + 1 })}
             />
           )
         })}

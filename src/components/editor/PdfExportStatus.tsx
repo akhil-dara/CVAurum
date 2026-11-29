@@ -7,6 +7,7 @@
  */
 import { useEffect, useState } from 'react'
 import { useEditorStore } from '@/store/useEditorStore'
+import { useLabel } from '@/i18n/labels'
 
 export function PdfExportStatus() {
   const exporting = useEditorStore((s) => s.pdfExporting)
@@ -14,6 +15,7 @@ export function PdfExportStatus() {
 }
 
 function Pill() {
+  const L = useLabel()
   // Elapsed seconds, shown after a moment: a render that takes a while on a
   // slow phone still visibly moves, instead of looking stuck.
   const [seconds, setSeconds] = useState(0)
@@ -32,9 +34,9 @@ function Pill() {
     >
       <div className="card flex items-center gap-3 rounded-full py-2.5 ps-4 pe-5 shadow-float">
         <span aria-hidden className="h-4 w-4 shrink-0 animate-spin rounded-full border-2 border-muted border-t-primary" />
-        <span className="text-sm font-medium">Generating your PDF…</span>
+        <span className="text-sm font-medium">{L('Generating your PDF…')}</span>
         <span className="text-xs text-muted-foreground">
-          <span className="hidden sm:inline">vector text, every page</span>
+          <span className="hidden sm:inline">{L('vector text, every page')}</span>
           {seconds >= 2 && <span className="tabular-nums sm:ms-2">{seconds}s</span>}
         </span>
       </div>

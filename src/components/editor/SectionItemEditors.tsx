@@ -15,6 +15,8 @@ import { RichTextLazy as RichTextEditor } from './fields/RichTextLazy'
 import { BulletsEditor } from './fields/BulletsEditor'
 import { Segmented, Select, Toggle } from './fields/Controls'
 import { hasPagePin, togglePagePin } from '@/lib/pageBreakPins'
+import { useLabel, verbatim, type Label } from '@/i18n/labels'
+import { fill } from '@/i18n/fill'
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type AnyItem = Record<string, any>
@@ -47,32 +49,32 @@ const eduLevel = (level?: string): (typeof EDU_LEVELS)[EduLevel] =>
 
 const EDU_LEVEL_OPTIONS = (Object.keys(EDU_LEVELS) as EduLevel[]).map((value) => ({ value, label: EDU_LEVELS[value].label }))
 
-function itemTitle(sectionKey: string, it: AnyItem): string {
+function itemTitle(sectionKey: string, it: AnyItem, L: (text: Label) => string): string {
   switch (sectionKey) {
     case 'work':
-      return it.position || it.name || 'New experience'
+      return it.position || it.name || L('New experience')
     case 'education':
-      return [it.studyType, it.area].filter(Boolean).join(' ') || it.institution || 'New education'
+      return [it.studyType, it.area].filter(Boolean).join(' ') || it.institution || L('New education')
     case 'projects':
-      return it.name || 'New project'
+      return it.name || L('New project')
     case 'skills':
-      return it.name || 'New skill group'
+      return it.name || L('New skill group')
     case 'languages':
-      return it.language || 'New language'
+      return it.language || L('New language')
     case 'certificates':
-      return it.name || 'New certificate'
+      return it.name || L('New certificate')
     case 'awards':
-      return it.title || 'New award'
+      return it.title || L('New award')
     case 'publications':
-      return it.name || 'New publication'
+      return it.name || L('New publication')
     case 'volunteer':
-      return it.position || it.organization || 'New role'
+      return it.position || it.organization || L('New role')
     case 'interests':
-      return it.name || 'New interest'
+      return it.name || L('New interest')
     case 'references':
-      return it.name || 'New reference'
+      return it.name || L('New reference')
     default:
-      return it.name || 'New entry'
+      return it.name || L('New entry')
   }
 }
 
@@ -103,6 +105,7 @@ function getItems(content: ResumeContent, sectionKey: string): AnyItem[] {
 }
 
 export function SectionItemsEditor({ doc, sectionKey }: { doc: ResumeDocument; sectionKey: string }) {
+  const L = useLabel()
   const update = useResumeStore((s) => s.updateContent)
   const [expanded, setExpanded] = useState<Set<string>>(new Set())
 
@@ -159,7 +162,7 @@ export function SectionItemsEditor({ doc, sectionKey }: { doc: ResumeDocument; s
                     className="cursor-grab text-muted-foreground/50 hover:text-muted-foreground active:cursor-grabbing"
                     {...h.attributes}
                     {...h.listeners}
-                    aria-label="Drag to reorder"
+                    aria-label={L('Drag to reorder')}
                   >
                     <GripVertical className="h-4 w-4" />
                   </button>
@@ -181,7 +184,7 @@ export function SectionItemsEditor({ doc, sectionKey }: { doc: ResumeDocument; s
                       )}
                     />
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate text-sm font-medium">{itemTitle(sectionKey, it)}</span>
+                      <span className="block truncate text-sm font-medium">{itemTitle(sectionKey, it, L)}</span>
                       {itemSubtitle(sectionKey, it) && (
                         <span className="block truncate text-xs text-muted-foreground">
                           {itemSubtitle(sectionKey, it)}
@@ -198,8 +201,8 @@ export function SectionItemsEditor({ doc, sectionKey }: { doc: ResumeDocument; s
                         duplicateItem(c, sectionKey, id)
                       })
                     }
-                    aria-label="Duplicate item"
-                    title="Duplicate"
+                    aria-label={L('Duplicate item')}
+                    title={L('Duplicate')}
                   >
                     <CopyPlus className="h-4 w-4" />
                   </button>
@@ -207,7 +210,7 @@ export function SectionItemsEditor({ doc, sectionKey }: { doc: ResumeDocument; s
                     type="button"
                     className="flex h-7 w-7 items-center justify-center rounded text-muted-foreground/60 hover:bg-danger/10 hover:text-danger"
                     onClick={() => removeById(id)}
-                    aria-label="Delete item"
+                    aria-label={L('Delete item')}
                   >
                     <Trash2 className="h-4 w-4" />
                   </button>
@@ -224,7 +227,7 @@ export function SectionItemsEditor({ doc, sectionKey }: { doc: ResumeDocument; s
         />
       )}
       <button type="button" className="btn-outline btn-sm w-full" onClick={add}>
-        <Plus className="h-4 w-4" /> Add {ADD_LABEL[sectionKey] ?? 'item'}
+        <Plus className="h-4 w-4" /> {fill(L('Add {label}'), { label: L(ADD_LABEL[sectionKey] ?? 'item') })}
       </button>
     </div>
   )
@@ -262,6 +265,7 @@ function BadgeRow({
   item: AnyItem
   patch: (fn: (it: AnyItem) => void) => void
 }) {
+  const L = useLabel()
   const doc = useResumeStore((s) => s.doc)
   const updateMetadata = useResumeStore((s) => s.updateMetadata)
   if (!doc) return null
@@ -283,7 +287,7 @@ function BadgeRow({
     patch((it) => {
       it.badge = m === 'auto' ? undefined : m === 'show'
     })
-  const seg = (m: 'auto' | 'show' | 'hide', label: string) => (
+  const seg = (m: 'auto' | 'show' | 'hide', label: Label) => (
     <button
       type="button"
       className={cn(
@@ -293,7 +297,7 @@ function BadgeRow({
       aria-pressed={mode === m}
       onClick={() => setMode(m)}
     >
-      {label}
+      {L(label)}
     </button>
   )
   return (
@@ -315,10 +319,10 @@ function BadgeRow({
         </div>
         <span className="min-w-0 text-[11px] leading-tight text-muted-foreground">
           {hasLogo ? (
-            'Logo shows; the initial appears only without one.'
+            L('Logo shows; the initial appears only without one.')
           ) : mode === 'auto' && !sectionOn ? (
             <>
-              Section badges are off.{' '}
+              {L('Section badges are off.')}{' '}
               <button
                 type="button"
                 className="underline decoration-dotted underline-offset-2 hover:text-foreground"
@@ -332,13 +336,13 @@ function BadgeRow({
                   })
                 }
               >
-                Turn on for this section
+                {L('Turn on for this section')}
               </button>
             </>
           ) : monogramOn ? (
-            'Shows the initial beside this entry.'
+            L('Shows the initial beside this entry.')
           ) : (
-            'Hidden for this entry.'
+            L('Hidden for this entry.')
           )}
         </span>
       </div>
@@ -354,6 +358,7 @@ function BadgeRow({
  * pagination, exactly as the section style sheet does.
  */
 function PageBreakRow({ sectionKey, itemId }: { sectionKey: string; itemId: string }) {
+  const L = useLabel()
   const autoFitOn = useResumeStore((s) => s.doc?.metadata.page.autoFit ?? true)
   const pinned = useResumeStore((s) => (s.doc ? hasPagePin(s.doc.metadata.page.breaks, sectionKey, itemId) : false))
   const updateMetadata = useResumeStore((s) => s.updateMetadata)
@@ -361,9 +366,9 @@ function PageBreakRow({ sectionKey, itemId }: { sectionKey: string; itemId: stri
     <div className="border-t border-border pt-3">
       {autoFitOn ? (
         <div className="flex items-center justify-between gap-3">
-          <span className="text-sm text-foreground">Start on new page</span>
+          <span className="text-sm text-foreground">{L('Start on new page')}</span>
           <span className="text-end text-[11px] leading-tight text-muted-foreground">
-            Turn off “Magic fit” (Design) to pin page breaks.
+            {L('Turn off “Magic fit” (Design) to pin page breaks.')}
           </span>
         </div>
       ) : (
@@ -407,13 +412,14 @@ function RailFields({
   item: AnyItem
   patch: (fn: (it: AnyItem) => void) => void
 }) {
+  const L = useLabel()
   const key = railSectionOf(sectionKey)
   if (!RAIL_SECTIONS.has(key)) return null
   if (metaColumnOn(doc.metadata, doc.content) !== 'gutter') return null
   const railDefault = railLabel(key, { ...item, rail: undefined }, currentYearMonth())
   return (
     <details className="mt-1">
-      <summary className="cursor-pointer text-xs text-muted-foreground">Rail label</summary>
+      <summary className="cursor-pointer text-xs text-muted-foreground">{L('Rail label')}</summary>
       <Row>
         <TextField
           label="Rail year"
@@ -423,7 +429,7 @@ function RailFields({
               it.rail = { ...(it.rail ?? {}), year: v }
             })
           }
-          placeholder={railDefault?.year ?? 'automatic'}
+          placeholder={railDefault?.year ? verbatim(railDefault.year) : 'automatic'}
         />
         <TextField
           label="Rail word"
@@ -433,7 +439,7 @@ function RailFields({
               it.rail = { ...(it.rail ?? {}), word: v }
             })
           }
-          placeholder={railDefault?.word || 'automatic'}
+          placeholder={railDefault?.word ? verbatim(railDefault.word) : 'automatic'}
         />
       </Row>
     </details>
@@ -451,6 +457,7 @@ function ItemFields({
   item: AnyItem
   patch: (fn: (it: AnyItem) => void) => void
 }) {
+  const L = useLabel()
   const set = (key: string) => (v: any) =>
     patch((it) => {
       it[key] = v
@@ -467,7 +474,7 @@ function ItemFields({
               onChange={set('position')}
               placeholder="Senior Engineer"
             />
-            <TextField label="Company" value={item.name} onChange={set('name')} placeholder="Vertex Labs" />
+            <TextField label="Company" value={item.name} onChange={set('name')} placeholder={verbatim('Vertex Labs')} />
           </Row>
           {/* The entry's link. It could be set from the canvas chain button
               alone, and the panel is where every other field of this entry
@@ -479,7 +486,7 @@ function ItemFields({
             label="Link"
             value={item.url ?? ''}
             onChange={set('url')}
-            placeholder="https://vertexlabs.io"
+            placeholder={verbatim('https://vertexlabs.io')}
           />
 
           {/* Location used to sit beside a nested pair of date fields, which
@@ -535,7 +542,7 @@ function ItemFields({
             label="Institution"
             value={item.institution}
             onChange={set('institution')}
-            placeholder="UC Berkeley"
+            placeholder={verbatim('UC Berkeley')}
           />
           {/* The entry's link. It could be set from the canvas chain button
               alone, and the panel is where every other field of this entry
@@ -547,7 +554,7 @@ function ItemFields({
             label="Link"
             value={item.url ?? ''}
             onChange={set('url')}
-            placeholder="https://berkeley.edu"
+            placeholder={verbatim('https://berkeley.edu')}
           />
 
           <Select
@@ -564,8 +571,8 @@ function ItemFields({
             }
           />
           <Row>
-            <TextField label={names.study} value={item.studyType} onChange={set('studyType')} placeholder={names.studyHint} />
-            <TextField label={names.area} value={item.area} onChange={set('area')} placeholder={names.areaHint} />
+            <TextField label={names.study} value={item.studyType} onChange={set('studyType')} placeholder={verbatim(names.studyHint)} />
+            <TextField label={names.area} value={item.area} onChange={set('area')} placeholder={verbatim(names.areaHint)} />
           </Row>
           <Row>
             <DateField label="Start" value={item.startDate} onChange={set('startDate')} />
@@ -596,8 +603,8 @@ function ItemFields({
             />
           </Labeled>
           <Row>
-            <TextField label="Location" value={item.location} onChange={set('location')} placeholder="Berkeley, CA" />
-            <TextField label="Grade / GPA" value={item.score} onChange={set('score')} placeholder={names.scoreHint} />
+            <TextField label="Location" value={item.location} onChange={set('location')} placeholder={verbatim('Berkeley, CA')} />
+            <TextField label="Grade / GPA" value={item.score} onChange={set('score')} placeholder={verbatim(names.scoreHint)} />
           </Row>
           <TagInput label="Relevant courses" value={item.courses ?? []} onChange={set('courses')} />
           <LogosPicker
@@ -620,9 +627,9 @@ function ItemFields({
             label="Project name"
             value={item.name}
             onChange={set('name')}
-            placeholder="Pulse — Observability"
+            placeholder={verbatim('Pulse — Observability')}
           />
-          <TextField label="Link" value={item.url} onChange={set('url')} placeholder="https://github.com/…" />
+          <TextField label="Link" value={item.url} onChange={set('url')} placeholder={verbatim('https://github.com/…')} />
           {/* A project usually has more than one place to point at - the
               repository, a demo, a write-up - and printing three bare
               addresses reads far worse than three short names. Each row is a
@@ -634,8 +641,8 @@ function ItemFields({
                   <input
                     className="input w-32 shrink-0"
                     value={lnk.label ?? ''}
-                    placeholder="Shown as"
-                    aria-label="Link name"
+                    placeholder={L('Shown as')}
+                    aria-label={L('Link name')}
                     onChange={(e) =>
                       set('links')(((item.links ?? []) as NamedLink[]).map((x: NamedLink, xi: number) => (xi === li ? { ...x, label: e.target.value } : x)))
                     }
@@ -643,8 +650,8 @@ function ItemFields({
                   <input
                     className="input min-w-0 flex-1"
                     value={lnk.url ?? ''}
-                    placeholder="https://…"
-                    aria-label="Link address"
+                    placeholder={verbatim('https://…')}
+                    aria-label={L('Link address')}
                     onChange={(e) =>
                       set('links')(((item.links ?? []) as NamedLink[]).map((x: NamedLink, xi: number) => (xi === li ? { ...x, url: e.target.value } : x)))
                     }
@@ -652,7 +659,7 @@ function ItemFields({
                   <button
                     type="button"
                     className="flex h-8 w-8 items-center justify-center rounded text-muted-foreground/60 hover:bg-danger/10 hover:text-danger"
-                    aria-label="Remove link"
+                    aria-label={L('Remove link')}
                     onClick={() => set('links')(((item.links ?? []) as NamedLink[]).filter((_: NamedLink, xi: number) => xi !== li))}
                   >
                     <Trash2 className="h-4 w-4" />
@@ -664,7 +671,7 @@ function ItemFields({
                 className="text-[13px] font-medium text-primary"
                 onClick={() => set('links')([...((item.links ?? []) as NamedLink[]), { id: uid(), label: '', url: '' }])}
               >
-                + Add link
+                {L('+ Add link')}
               </button>
             </div>
           </Labeled>
@@ -719,7 +726,7 @@ function ItemFields({
             <TextField label="Language" value={item.language} onChange={set('language')} placeholder="Spanish" />
             <Labeled label="Fluency">
               <select className="input" value={item.fluency || ''} onChange={(e) => set('fluency')(e.target.value)}>
-                <option value="">Select level…</option>
+                <option value="">{L('Select level…')}</option>
                 {FLUENCY_LEVELS.map((l) => (
                   <option key={l} value={l}>
                     {l}
@@ -749,14 +756,14 @@ function ItemFields({
             label="Certificate"
             value={item.name}
             onChange={set('name')}
-            placeholder="AWS Solutions Architect"
+            placeholder={verbatim('AWS Solutions Architect')}
           />
           <Row>
-            <TextField label="Issuer" value={item.issuer} onChange={set('issuer')} placeholder="Amazon Web Services" />
+            <TextField label="Issuer" value={item.issuer} onChange={set('issuer')} placeholder={verbatim('Amazon Web Services')} />
             <DateField label="Date" value={item.date} onChange={set('date')} />
           </Row>
           <Row>
-            <TextField label="Link" value={item.url} onChange={set('url')} placeholder="https://…" />
+            <TextField label="Link" value={item.url} onChange={set('url')} placeholder={verbatim('https://…')} />
             {/* Name it and the word is printed after the issuer, the way a
                 credential line usually ends. Leave it empty and the
                 certificate's own title carries the link instead. */}
@@ -764,7 +771,7 @@ function ItemFields({
               label="Link shown as"
               value={item.urlLabel ?? ''}
               onChange={set('urlLabel')}
-              placeholder="Verify"
+              placeholder={verbatim('Verify')}
             />
           </Row>
           <LogoPicker label="Issuer logo" value={item.logo} onChange={set('logo')} />
@@ -780,11 +787,11 @@ function ItemFields({
             placeholder="Engineering Excellence Award"
           />
           <Row>
-            <TextField label="Awarder" value={item.awarder} onChange={set('awarder')} placeholder="Vertex Labs" />
+            <TextField label="Awarder" value={item.awarder} onChange={set('awarder')} placeholder={verbatim('Vertex Labs')} />
             <DateField label="Date" value={item.date} onChange={set('date')} />
           </Row>
           <Row>
-            <TextField label="Link" value={item.url ?? ''} onChange={set('url')} placeholder="https://…" />
+            <TextField label="Link" value={item.url ?? ''} onChange={set('url')} placeholder={verbatim('https://…')} />
             {/* Name it and the word prints after the awarder, the way a
                 credential line ends. Leave it empty and the award's own title
                 carries the link. */}
@@ -792,7 +799,7 @@ function ItemFields({
               label="Link shown as"
               value={item.urlLabel ?? ''}
               onChange={set('urlLabel')}
-              placeholder="Verify"
+              placeholder={verbatim('Verify')}
             />
           </Row>
           <Labeled label="Summary">
@@ -813,7 +820,7 @@ function ItemFields({
             <TextField label="Publisher" value={item.publisher} onChange={set('publisher')} />
             <DateField label="Date" value={item.releaseDate} onChange={set('releaseDate')} />
           </Row>
-          <TextField label="Link" value={item.url} onChange={set('url')} placeholder="https://…" />
+          <TextField label="Link" value={item.url} onChange={set('url')} placeholder={verbatim('https://…')} />
           <Labeled label="Summary">
             <RichTextEditor value={item.summary ?? ''} onChange={set('summary')} minHeight={48} />
           </Labeled>
@@ -828,7 +835,7 @@ function ItemFields({
           </Row>
           {/* Same gap as work and education: the canvas chain button was the
               only way in. */}
-          <TextField label="Link" value={item.url ?? ''} onChange={set('url')} placeholder="https://example.org" />
+          <TextField label="Link" value={item.url ?? ''} onChange={set('url')} placeholder={verbatim('https://example.org')} />
           <Row>
             <DateField label="Start" value={item.startDate} onChange={set('startDate')} />
             <DateField
@@ -858,7 +865,7 @@ function ItemFields({
     case 'references':
       return (
         <>
-          <TextField label="Name" value={item.name} onChange={set('name')} placeholder="Jane Doe — Manager at …" />
+          <TextField label="Name" value={item.name} onChange={set('name')} placeholder={verbatim('Jane Doe — Manager at …')} />
           <TextAreaField
             label="Reference"
             value={item.reference}
@@ -880,7 +887,7 @@ function ItemFields({
             <TextField label="Location" value={item.location} onChange={set('location')} />
           </Row>
           <RailFields doc={doc} sectionKey={sectionKey} item={item} patch={patch} />
-          <TextField label="Link" value={item.url} onChange={set('url')} placeholder="https://…" />
+          <TextField label="Link" value={item.url} onChange={set('url')} placeholder={verbatim('https://…')} />
           <Labeled label="Description">
             <RichTextEditor value={item.summary ?? ''} onChange={set('summary')} minHeight={48} />
           </Labeled>

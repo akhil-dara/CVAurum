@@ -22,6 +22,7 @@ import { RichText } from './atoms'
 import { keywordChunks } from '@/lib/keywordChunks'
 import { splitPastedLines } from '@/lib/pasteLines'
 import { fieldName } from './fieldName'
+import { useLabel, type Label } from '@/i18n/labels'
 
 export type EditFn = (recipe: (c: ResumeContent) => void) => void
 /** Mutate document metadata (layout/typography/theme) from the canvas. */
@@ -39,7 +40,7 @@ interface EditableProps {
   onEnter?: () => void
   as?: Tag
   className?: string
-  placeholder?: string
+  placeholder?: Label
   /** Off for short tag/keyword fields (skills, tech tags, interests) — the browser's
    *  spellchecker flags most tech terms and proper nouns, drawing a squiggly underline
    *  under nearly every chip. On (default) everywhere else, prose benefits from it. */
@@ -103,6 +104,10 @@ function Editable({ value, onChange, rich, multiline, onEnter, as = 'span', clas
   const [menu, setMenu] = useState<SlashMenu | null>(null)
   const menuRef = useRef<SlashMenu | null>(null)
   menuRef.current = menu
+  // The hint an empty field shows is the interface's, so it reads in the
+  // reader's language; the spoken name below is built from the English one.
+  const L = useLabel()
+  const shown = placeholder ? L(placeholder) : undefined
 
   // The field's spoken name carries its entry and section (see fieldName).
   // Read from the page after every render: a heading renamed or an entry
@@ -118,7 +123,7 @@ function Editable({ value, onChange, rich, multiline, onEnter, as = 'span', clas
     // its kind = the same placeholder, counted inside the entry it belongs to,
     // or across the section for an entry's own first field
     const scope = first && first !== el ? entryEl : sectionEl
-    const kin = scope ? [...scope.querySelectorAll('[role="textbox"]')].filter((f) => f.getAttribute('data-placeholder') === (placeholder ?? null)) : []
+    const kin = scope ? [...scope.querySelectorAll('[role="textbox"]')].filter((f) => f.getAttribute('data-placeholder') === (shown ?? null)) : []
     const position = kin.length > 1 ? { n: kin.indexOf(el) + 1, of: kin.length } : undefined
     const name = fieldName({ placeholder: label ?? placeholder, fallback: el.closest('li') ? 'Bullet' : undefined, section, entry, position })
     if (el.getAttribute('aria-label') !== name) el.setAttribute('aria-label', name)
@@ -285,10 +290,10 @@ function Editable({ value, onChange, rich, multiline, onEnter, as = 'span', clas
         spellCheck={spellCheck}
         role="textbox"
         tabIndex={0}
-        aria-label={placeholder || 'Editable field'}
-        aria-placeholder={placeholder}
+        aria-label={shown || L('Editable field')}
+        aria-placeholder={shown}
         aria-multiline={rich && multiline ? true : undefined}
-        data-placeholder={placeholder}
+        data-placeholder={shown}
         data-optional={optional ? '' : undefined}
         onInput={onInput}
         onBlur={onBlur}
@@ -312,7 +317,7 @@ function Editable({ value, onChange, rich, multiline, onEnter, as = 'span', clas
             className="fixed z-[70] w-64 overflow-hidden rounded-lg border border-border bg-surface p-1 text-foreground shadow-float"
             style={{ top: menu.top, left: menu.left }}
             role="listbox"
-            aria-label="Quick inserts"
+            aria-label={L('Quick inserts')}
           >
             {menu.items.map((it, i) => (
               <button
@@ -361,7 +366,7 @@ export function Ed({
   onEnter?: () => void
   as?: Tag
   className?: string
-  placeholder?: string
+  placeholder?: Label
   spellCheck?: boolean
   /** Render the value in break-safe pieces when not editing (keywordChunks). */
   chunk?: boolean
@@ -442,7 +447,7 @@ export function EdMeta({
   apply: (m: Metadata, v: string) => void
   as?: Tag
   className?: string
-  placeholder?: string
+  placeholder?: Label
 }) {
   if (!editMeta) {
     const T = as ?? 'span'

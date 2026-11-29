@@ -8,12 +8,13 @@ import { DEFAULT_ASIDE_ORDER, DEFAULT_MAIN_ORDER, DEFAULT_TWO_COL_MAIN } from '@
 import type { ResumeContent, ResumeDocument } from '@/types/document'
 import { currentYearMonth, htmlToText, uid } from '@/lib/utils'
 import { hasRailYear } from '@/lib/rail'
+import type { LabelText } from '@/i18n/labelTable'
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type AnyItem = Record<string, any>
 
 /** Singular, lowercase label for "+ Add <label>" affordances. */
-export const ADD_LABEL: Record<string, string> = {
+export const ADD_LABEL: Record<string, LabelText> = {
   work: 'experience',
   education: 'education',
   projects: 'project',

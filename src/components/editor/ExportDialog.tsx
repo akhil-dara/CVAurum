@@ -7,6 +7,7 @@ import { useAppStore } from '@/store/useAppStore'
 import { useEditorStore } from '@/store/useEditorStore'
 import { resumeFileBase } from '@/lib/utils'
 import { exportDocumentJson } from '@/lib/io'
+import { useLabel } from '@/i18n/labels'
 
 /** Formats that download silently (PDF uses the browser's Save-as-PDF directly). */
 export type ExportFormat = 'docx' | 'json'
@@ -22,6 +23,7 @@ const META: Record<ExportFormat, { label: string; ext: string; hint: string }> =
  * confirm — so exports never just fire without a chance to name the file.
  */
 export function ExportDialog({ fmt, doc, onClose }: { fmt: ExportFormat; doc: ResumeDocument; onClose: () => void }) {
+  const L = useLabel()
   const toast = useAppStore((s) => s.toast)
   const [name, setName] = useState(resumeFileBase(doc.content.basics.name, doc.title))
   const [busy, setBusy] = useState(false)
@@ -41,10 +43,10 @@ export function ExportDialog({ fmt, doc, onClose }: { fmt: ExportFormat; doc: Re
         const scale = d.metadata.page.autoFit ? useEditorStore.getState().onePageScale : 1
         await exportDocumentDocx(d, fileName, scale)
       }
-      toast(`Downloaded ${fileName}`, 'success')
+      toast(L('Downloaded {file}', { file: fileName }), 'success')
       onClose()
     } catch {
-      toast('Could not export — please try again.', 'error')
+      toast(L('Could not export — please try again.'), 'error')
     } finally {
       setBusy(false)
     }
@@ -56,14 +58,14 @@ export function ExportDialog({ fmt, doc, onClose }: { fmt: ExportFormat; doc: Re
       <div className="relative z-10 w-full max-w-md rounded-2xl border border-border bg-surface p-5 shadow-float">
         <div className="mb-1 flex items-center justify-between">
           <h2 className="text-base font-semibold">{meta.label}</h2>
-          <button className="btn-icon" onClick={onClose} disabled={busy} aria-label="Close">
+          <button className="btn-icon" onClick={onClose} disabled={busy} aria-label={L('Close')}>
             <X className="h-5 w-5" />
           </button>
         </div>
         <p className="mb-4 text-xs leading-relaxed text-muted-foreground">{meta.hint}</p>
 
         <label className="label" htmlFor="export-filename">
-          File name
+          {L('File name')}
         </label>
         <div className="flex items-stretch overflow-hidden rounded-lg border border-input focus-within:ring-2 focus-within:ring-ring/40">
           <input
@@ -77,14 +79,14 @@ export function ExportDialog({ fmt, doc, onClose }: { fmt: ExportFormat; doc: Re
           />
           <span className="flex select-none items-center bg-muted px-2.5 text-sm text-muted-foreground">.{meta.ext}</span>
         </div>
-        <p className="mt-2 text-[11px] text-muted-foreground">Saves to your browser's Downloads folder.</p>
+        <p className="mt-2 text-[11px] text-muted-foreground">{L('Saves to your browser\'s Downloads folder.')}</p>
 
         <div className="mt-5 flex justify-end gap-2">
           <button className="btn-outline btn-sm" onClick={onClose} disabled={busy}>
-            Cancel
+            {L('Cancel')}
           </button>
           <button className="btn-primary btn-sm" onClick={download} disabled={busy}>
-            <Download className="h-4 w-4" /> {busy ? 'Preparing…' : 'Download'}
+            <Download className="h-4 w-4" /> {busy ? L('Preparing…') : L('Download')}
           </button>
         </div>
       </div>

@@ -7,6 +7,7 @@ import type { MetaEditFn } from './Editable'
 import { usePopoverA11y } from './popoverA11y'
 import { wantsSheet } from './HeaderGear'
 import { FootFields } from './PageWordsFields'
+import { useLabel } from '@/i18n/labels'
 
 /** The event a copy of the foot on an earlier page (PageChrome.tsx) sends,
  *  so every page's foot opens the one popover. */
@@ -26,6 +27,7 @@ export const OPEN_PAGE_FOOT = 'cvaurum:open-page-foot'
  * reader the whole time.
  */
 export function FootGear({ doc, editMeta }: { doc: ResumeDocument; editMeta: MetaEditFn }) {
+  const L = useLabel()
   const [open, setOpen] = useState(false)
   const [sheet, setSheet] = useState(false)
   const [top, setTop] = useState(0)
@@ -56,12 +58,12 @@ export function FootGear({ doc, editMeta }: { doc: ResumeDocument; editMeta: Met
         contentEditable={false}
         onMouseDown={(e) => e.preventDefault()}
         onClick={(e) => openAt((e.currentTarget as HTMLElement).getBoundingClientRect().top)}
-        aria-label="Page foot settings"
-        title="Page foot: words, page number, place"
+        aria-label={L('Page foot settings')}
+        title={L('Page foot: words, page number, place')}
       >
-        {numberComing ? <span className="rm-foot-edit-note">Page number from page 2</span> : null}
+        {numberComing ? <span className="rm-foot-edit-note">{L('Page number from page 2')}</span> : null}
         <span className="rm-foot-edit-pill">
-          <Settings2 /> Foot
+          <Settings2 /> {L('Foot')}
         </span>
       </button>
       {open &&
@@ -73,7 +75,7 @@ export function FootGear({ doc, editMeta }: { doc: ResumeDocument; editMeta: Met
               role="dialog"
               aria-modal="true"
               tabIndex={-1}
-              aria-label="Page foot"
+              aria-label={L('Page foot')}
               className={
                 sheet
                   ? 'fixed inset-x-0 bottom-0 z-[61] overflow-y-auto overscroll-contain rounded-t-2xl border-t border-border bg-surface p-3 pb-5 text-foreground shadow-float'
@@ -86,7 +88,7 @@ export function FootGear({ doc, editMeta }: { doc: ResumeDocument; editMeta: Met
               }
             >
               <div className="pb-2 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
-                Page foot <span className="font-normal normal-case">— on every page</span>
+                {L('Page foot')} <span className="font-normal normal-case">{L('— on every page')}</span>
               </div>
               <FootFields
                 doc={doc}

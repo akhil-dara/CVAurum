@@ -33,6 +33,8 @@ import { LinkButton } from './LinkButton'
 import { CanvasDate, type RailValue } from './CanvasDate'
 import { usePopoverA11y } from './popoverA11y'
 import { dateAlignOf, entryMetaOf, entryOrderOf, linkStyleOf, LOCATION_DATE_SEPARATOR } from './sectionClasses'
+import { useLabel, type Label, type LabelText } from '@/i18n/labels'
+import { useT } from '@/i18n'
 import { keywordChunks } from '@/lib/keywordChunks'
 
 /**
@@ -404,6 +406,7 @@ function Bullets({
   onInsertLines?: (bi: number, lines: string[], replaceCurrent: boolean) => void
   onPruneEmpty?: () => void
 }) {
+  const L = useLabel()
   const ulRef = useRef<HTMLUListElement>(null)
   const pendingFocus = useRef<number | null>(null)
   const deleting = useRef(false)
@@ -487,8 +490,8 @@ function Bullets({
                 onMouseDown={stop}
                 onClick={() => move(bi, -1)}
                 disabled={bi === 0}
-                aria-label="Move bullet up"
-                title="Move up (Alt+Shift+↑)"
+                aria-label={L('Move bullet up')}
+                title={L('Move up (Alt+Shift+↑)')}
               >
                 <ChevronUp aria-hidden />
               </button>
@@ -498,8 +501,8 @@ function Bullets({
                 onMouseDown={stop}
                 onClick={() => move(bi, 1)}
                 disabled={bi === items.length - 1}
-                aria-label="Move bullet down"
-                title="Move down (Alt+Shift+↓)"
+                aria-label={L('Move bullet down')}
+                title={L('Move down (Alt+Shift+↓)')}
               >
                 <ChevronDown aria-hidden />
               </button>
@@ -517,8 +520,8 @@ function Bullets({
                   onRemove(bi)
                   deleting.current = false
                 }}
-                aria-label="Remove bullet"
-                title="Remove bullet"
+                aria-label={L('Remove bullet')}
+                title={L('Remove bullet')}
               >
                 <X aria-hidden />
               </button>
@@ -574,9 +577,9 @@ function Bullets({
               pendingFocus.current = items.length
               onAdd()
             }}
-            title="Add a bullet"
+            title={L('Add a bullet')}
           >
-            + bullet
+            {L('+ bullet')}
           </button>
         </li>
       )}
@@ -684,6 +687,7 @@ function CanvasLogo({
   /** Whose logo it is - the entry's title - for the button's name */
   who?: string
 }) {
+  const L = useLabel()
   const inputRef = useRef<HTMLInputElement>(null)
   const [menu, setMenu] = useState<{ top: number; left: number; anchor: { top: number; bottom: number; left: number } } | null>(null)
   const [cropSrc, setCropSrc] = useState<string | null>(null)
@@ -746,8 +750,8 @@ function CanvasLogo({
         contentEditable={false}
         onMouseDown={(e) => e.preventDefault()}
         onClick={onClick}
-        title={logo ? 'Change or remove this logo' : 'Add a small logo (company / institution mark)'}
-        aria-label={logo ? logoButtonLabel(who, more?.n ?? 1, more?.of ?? 1) : 'Add logo'}
+        title={logo ? L('Change or remove this logo') : L('Add a small logo (company / institution mark)')}
+        aria-label={logo ? logoButtonLabel(who, more?.n ?? 1, more?.of ?? 1) : L('Add logo')}
       >
         {logo ? (
           <img className="rm-item-logo" src={logo} alt="" aria-hidden />
@@ -757,7 +761,7 @@ function CanvasLogo({
           </span>
         ) : (
           <span className="rm-logo-add" aria-hidden>
-            + Logo
+            {L('+ Logo')}
           </span>
         )}
       </button>
@@ -766,7 +770,7 @@ function CanvasLogo({
         type="file"
         accept="image/*"
         className="hidden"
-        aria-label="Logo image"
+        aria-label={L('Logo image')}
         onChange={(e) => {
           pick(e.target.files?.[0] ?? undefined)
           e.target.value = ''
@@ -779,7 +783,7 @@ function CanvasLogo({
             <div
               ref={menuRef}
               role="menu"
-              aria-label="Logo options"
+              aria-label={L('Logo options')}
               tabIndex={-1}
               className="fixed z-[61] w-56 rounded-lg border border-border bg-surface p-1 text-foreground shadow-float"
               style={{ top: menu.top, left: menu.left }}
@@ -794,7 +798,7 @@ function CanvasLogo({
                   inputRef.current?.click()
                 }}
               >
-                {logo ? 'Replace logo' : 'Add logo'}
+                {logo ? L('Replace logo') : L('Add logo')}
               </button>
               {logo && more?.onAdd ? (
                 <button
@@ -807,7 +811,7 @@ function CanvasLogo({
                     inputRef.current?.click()
                   }}
                 >
-                  Add another logo
+                  {L('Add another logo')}
                   {more.addHint ? <span className="text-[11px] text-muted-foreground">{more.addHint}</span> : null}
                 </button>
               ) : null}
@@ -821,7 +825,7 @@ function CanvasLogo({
                     more.onMove?.(-1)
                   }}
                 >
-                  Move left
+                  {L('Move left')}
                 </button>
               ) : null}
               {logo && more?.onMove && more.canRight ? (
@@ -834,7 +838,7 @@ function CanvasLogo({
                     more.onMove?.(1)
                   }}
                 >
-                  Move right
+                  {L('Move right')}
                 </button>
               ) : null}
               {logo ? (
@@ -847,7 +851,7 @@ function CanvasLogo({
                     onChange('')
                   }}
                 >
-                  Remove logo
+                  {L('Remove logo')}
                 </button>
               ) : null}
               {/* Size and shape live here because this is where the author is
@@ -864,7 +868,7 @@ function CanvasLogo({
                     onPick={(v) => setBadge('badgeShape', v)}
                   />
                   <p className="px-2 pb-1 pt-0.5 text-[10px] leading-snug text-muted-foreground">
-                    Applies to every entry in this section.
+                    {L('Applies to every entry in this section.')}
                   </p>
                 </>
               ) : null}
@@ -1123,17 +1127,20 @@ function ItemHead({
  * fights text selection, and two buttons are reachable from the keyboard for
  * free.
  */
-function ItemMove({ edit, sectionKey, id, label }: { edit?: EditFn; sectionKey: string; id?: string; label: string }) {
+function ItemMove({ edit, sectionKey, id, label }: { edit?: EditFn; sectionKey: string; id?: string; label: LabelText }) {
+  const L = useLabel()
+  const t = useT()
   if (!edit || !id) return null
   const move = (delta: number) => edit((c) => moveItem(c, sectionKey, id, delta))
+  const what = L(label)
   return (
     <span className="rm-item-move no-print" contentEditable={false}>
       <button
         type="button"
         onMouseDown={(e) => e.preventDefault()}
         onClick={() => move(-1)}
-        aria-label={`Move ${label} earlier`}
-        title={`Move ${label} up`}
+        aria-label={t('canvas.moveEarlier', { label: what })}
+        title={t('canvas.moveUp', { label: what })}
       >
         <ChevronUp />
       </button>
@@ -1141,8 +1148,8 @@ function ItemMove({ edit, sectionKey, id, label }: { edit?: EditFn; sectionKey: 
         type="button"
         onMouseDown={(e) => e.preventDefault()}
         onClick={() => move(1)}
-        aria-label={`Move ${label} later`}
-        title={`Move ${label} down`}
+        aria-label={t('canvas.moveLater', { label: what })}
+        title={t('canvas.moveDown', { label: what })}
       >
         <ChevronDown />
       </button>
@@ -1159,8 +1166,10 @@ function ItemDelete({
   edit?: EditFn
   sectionKey: string
   id?: string
-  label: string
+  label: LabelText
 }) {
+  const L = useLabel()
+  const t = useT()
   if (!edit || !id) return null
   return (
     <button
@@ -1171,8 +1180,8 @@ function ItemDelete({
       // In the editor: says what went, with an Undo right there
       // (itemActions.ts, store/deleteItem.ts).
       onClick={() => runItemDelete(edit, sectionKey, id)}
-      aria-label={`Remove ${label}`}
-      title={`Remove ${label}`}
+      aria-label={t('canvas.removeEntry', { label: L(label) })}
+      title={t('canvas.removeEntry', { label: L(label) })}
     >
       <Trash2 />
     </button>
@@ -1223,8 +1232,8 @@ function EditableChips({
   onAdd?: () => void
   onRemove?: (ki: number) => void
   onPruneEmpty?: () => void
-  addLabel?: string
-  placeholder?: string
+  addLabel?: Label
+  placeholder?: Label
   /** Match the style the document actually uses, so the canvas shows what the
    *  export will show. 'inline' renders the keywords as running text with the
    *  same separator the preview uses. */
@@ -1249,6 +1258,7 @@ function EditableChips({
    *  `toIndex` in this one. The source list removes it itself. */
   onAdopt?: (fromId: string, fromIndex: number, text: string, toIndex: number) => void
 }) {
+  const L = useLabel()
   const wrapRef = useRef<HTMLDivElement>(null)
   const pendingFocus = useRef<number | null>(null)
   const deleting = useRef(false)
@@ -1375,8 +1385,8 @@ function EditableChips({
       <button
         type="button"
         className="rm-kw-grip no-print"
-        aria-label={`Reorder ${k || placeholder}. Hold Alt and Shift and press the left or right arrow key to move it.`}
-        title="Drag to reorder (or Alt + Shift + arrow keys)"
+        aria-label={L('Reorder {name}. Hold Alt and Shift and press the left or right arrow key to move it.', { name: k || placeholder })}
+        title={L('Drag to reorder (or Alt + Shift + arrow keys)')}
         onMouseDown={() => setGrabbed(ki)}
         onMouseUp={() => setGrabbed(null)}
         onClick={() => {
@@ -1430,7 +1440,7 @@ function EditableChips({
               <button
                 type="button"
                 className="rm-kw-x no-print"
-                aria-label={`Remove ${k || placeholder}`}
+                aria-label={L('Remove {name}', { name: k || placeholder })}
                 onMouseDown={(e) => {
                   deleting.current = true
                   stop(e)
@@ -1460,7 +1470,7 @@ function EditableChips({
               onAdd()
             }}
           >
-            {addLabel}
+            {L(addLabel)}
           </button>
         )}
       </span>
@@ -1509,8 +1519,8 @@ function EditableChips({
                 onRemove(ki)
                 deleting.current = false
               }}
-              aria-label="Remove"
-              title="Remove"
+              aria-label={L('Remove')}
+              title={L('Remove')}
             >
               ×
             </button>
@@ -1527,9 +1537,9 @@ function EditableChips({
             pendingFocus.current = items.length
             onAdd()
           }}
-          title="Add a skill"
+          title={L('Add a skill')}
         >
-          {addLabel}
+          {L(addLabel)}
         </button>
       )}
     </div>
@@ -1914,6 +1924,7 @@ function Education({ doc, edit, opts }: { doc: ResumeDocument; edit?: EditFn; op
 }
 
 function Projects({ doc, edit, opts }: { doc: ResumeDocument; edit?: EditFn; opts?: SecOpts }) {
+  const L = useLabel()
   // One reading of "now" for every entry in this section, so a render can
   // never word one entry against a different today than the next.
   const today = currentYearMonth()
@@ -1965,7 +1976,7 @@ function Projects({ doc, edit, opts }: { doc: ResumeDocument; edit?: EditFn; opt
                       })
                     }
                   >
-                    + Add another link
+                    {L('+ Add another link')}
                   </button>
                 ) : undefined
               }
@@ -2033,7 +2044,7 @@ function Projects({ doc, edit, opts }: { doc: ResumeDocument; edit?: EditFn; opt
                         href={safeHref(p.url)}
                         role="button"
                         tabIndex={0}
-                        title={`Edit this link: ${p.url}`}
+                        title={L('Edit this link: {url}', { url: p.url })}
                         onKeyDown={(e) => {
                           if (e.key === 'Enter' || e.key === ' ') {
                             e.preventDefault()
@@ -2127,7 +2138,7 @@ function Projects({ doc, edit, opts }: { doc: ResumeDocument; edit?: EditFn; opt
                                 // Enter, which a bare anchor never does.
                                 role="button"
                                 tabIndex={0}
-                                title={`Edit this link${l.url ? `: ${l.url}` : ''}`}
+                                title={l.url ? L('Edit this link: {url}', { url: l.url }) : L('Edit this link')}
                                 onKeyDown={(e) => {
                                   if (e.key === 'Enter' || e.key === ' ') {
                                     e.preventDefault()
@@ -2719,6 +2730,7 @@ function Languages({
 }
 
 function Certificates({ doc, edit, opts }: { doc: ResumeDocument; edit?: EditFn; opts?: SecOpts }) {
+  const L = useLabel()
   return (
     <>
       {doc.content.certificates.map((cert, i) => {
@@ -2904,7 +2916,7 @@ function Certificates({ doc, edit, opts }: { doc: ResumeDocument; edit?: EditFn;
                         href={safeHref(cert.url)}
                         role="button"
                         tabIndex={0}
-                        title={`Edit this link: ${cert.url}`}
+                        title={L('Edit this link: {url}', { url: cert.url })}
                         onKeyDown={(e) => {
                           if (e.key === 'Enter' || e.key === ' ') {
                             e.preventDefault()
@@ -2954,6 +2966,7 @@ function Certificates({ doc, edit, opts }: { doc: ResumeDocument; edit?: EditFn;
 }
 
 function Awards({ doc, edit, opts }: { doc: ResumeDocument; edit?: EditFn; opts?: SecOpts }) {
+  const L = useLabel()
   return (
     <>
       {doc.content.awards.map((a, i) => {
@@ -3098,7 +3111,7 @@ function Awards({ doc, edit, opts }: { doc: ResumeDocument; edit?: EditFn; opts?
                         href={safeHref(a.url)}
                         role="button"
                         tabIndex={0}
-                        title={`Edit this link: ${a.url}`}
+                        title={L('Edit this link: {url}', { url: String(a.url) })}
                         onKeyDown={(e) => {
                           if (e.key === 'Enter' || e.key === ' ') {
                             e.preventDefault()
@@ -3722,7 +3735,11 @@ function Custom({
  *  empty heading, which told a first-timer what would NOT happen three times
  *  over and never what to do. That fact moved to its tooltip. */
 function AddEntry({ sectionKey, edit, first }: { sectionKey: string; edit: EditFn; first?: boolean }) {
-  const label = ADD_LABEL[sectionKey] ?? 'entry'
+  const L = useLabel()
+  const t = useT()
+  // The noun in the reader's language, then one whole sentence around it:
+  // "+ Add {label}" reads "+ افزودن {label}" in Persian, not two glued pieces.
+  const label = L(ADD_LABEL[sectionKey] ?? 'entry')
   return (
     <div className={`rm-add-entry-row no-print${first ? ' is-first' : ''}`} contentEditable={false}>
       <button
@@ -3730,9 +3747,9 @@ function AddEntry({ sectionKey, edit, first }: { sectionKey: string; edit: EditF
         className="rm-add-btn"
         onMouseDown={(e) => e.preventDefault()}
         onClick={() => edit((c) => pushNewItem(c, sectionKey))}
-        title={first ? `Add ${label}. An empty section is left out of the PDF.` : `Add ${label}`}
+        title={t(first ? 'canvas.addEntryFirst' : 'canvas.addEntryTitle', { label })}
       >
-        + Add {label}
+        {t('canvas.addEntry', { label })}
       </button>
     </div>
   )

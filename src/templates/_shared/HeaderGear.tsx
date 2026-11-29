@@ -18,6 +18,8 @@ import { documentScript } from '@/lib/script'
 import { canvasDateLanguages, offeredFonts, setDatesLanguage } from '@/lib/rtlSetup'
 import { usePopoverA11y } from './popoverA11y'
 import { usePhotoPicker } from '@/components/editor/usePhotoPicker'
+import { useLabel, verbatim, type Label, type LabelText } from '@/i18n/labels'
+import { Sentence } from '@/i18n/Sentence'
 
 /** Curated accent palette — enough range for any industry, all print-safe. */
 const ACCENTS = [
@@ -42,26 +44,27 @@ const ACCENTS = [
  * get it. These are presentation choices, not template identity.
  */
 function ContactLinePicker({ doc, editMeta }: { doc: ResumeDocument; editMeta: MetaEditFn }) {
+  const L = useLabel()
   const { contactStyle, contactSeparator, icons, contactPlacement, contactLinks, columns } = doc.metadata.layout
   const fullLinks = doc.metadata.links?.display === 'full'
   const strip = contactStyle === 'strip'
   const lined = contactStyle !== 'stacked' && contactStyle !== 'strip' && contactStyle !== 'pills'
   const row = <T extends string>(
-    name: string,
+    name: LabelText,
     value: T,
-    options: { v: T; label: string; title?: string }[],
+    options: { v: T; label: Label; title?: LabelText }[],
     set: (v: T) => void
   ) => (
     <div className="mb-1 flex items-center gap-1.5">
-      <span className="w-14 shrink-0 text-[11px] text-muted-foreground">{name}</span>
-      <div className="flex flex-1 gap-1" role="radiogroup" aria-label={name}>
+      <span className="w-14 shrink-0 text-[11px] text-muted-foreground">{L(name)}</span>
+      <div className="flex flex-1 gap-1" role="radiogroup" aria-label={L(name)}>
         {options.map((o) => (
           <button
             key={o.v}
             type="button"
             role="radio"
             aria-checked={value === o.v}
-            title={o.title || o.label}
+            title={L(o.title || o.label)}
             onClick={() => set(o.v)}
             // min-w-fit, not min-w-0 + truncate: the row shares its width
             // equally, and at the popover's width "Space" (41px) got 37px
@@ -73,7 +76,7 @@ function ContactLinePicker({ doc, editMeta }: { doc: ResumeDocument; editMeta: M
                 : 'border-border text-muted-foreground hover:border-primary/50'
             }`}
           >
-            {o.label}
+            {L(o.label)}
           </button>
         ))}
       </div>
@@ -103,7 +106,7 @@ function ContactLinePicker({ doc, editMeta }: { doc: ResumeDocument; editMeta: M
           { v: 'beside', label: 'Beside', title: 'A column to the right of the name' },
           { v: 'above', label: 'Above', title: 'A line over the name, like a letterhead' },
           ...(columns === 2
-            ? [{ v: 'sidebar' as const, label: 'Sidebar', title: 'At the top of the sidebar, one detail per row' }]
+            ? [{ v: 'sidebar' as const, label: 'Sidebar' as const, title: 'At the top of the sidebar, one detail per row' as const }]
             : []),
         ],
         (v) =>
@@ -117,12 +120,12 @@ function ContactLinePicker({ doc, editMeta }: { doc: ResumeDocument; editMeta: M
             contactSeparator ?? 'none',
             [
               { v: 'none', label: 'Space', title: 'Spacing only' },
-              { v: 'node', label: '●', title: 'A small dot in the accent colour' },
-              { v: 'dot', label: '·', title: 'Middle dot' },
-              { v: 'pipe', label: '|', title: 'Vertical bar' },
-              { v: 'slash', label: '/', title: 'Slash' },
-              { v: 'dash', label: '–', title: 'En dash' },
-              { v: 'chevron', label: '>', title: 'Chevron' },
+              { v: 'node', label: verbatim('●'), title: 'A small dot in the accent colour' },
+              { v: 'dot', label: verbatim('·'), title: 'Middle dot' },
+              { v: 'pipe', label: verbatim('|'), title: 'Vertical bar' },
+              { v: 'slash', label: verbatim('/'), title: 'Slash' },
+              { v: 'dash', label: verbatim('–'), title: 'En dash' },
+              { v: 'chevron', label: verbatim('>'), title: 'Chevron' },
             ],
             (v) =>
               editMeta((m) => {
@@ -159,7 +162,7 @@ function ContactLinePicker({ doc, editMeta }: { doc: ResumeDocument; editMeta: M
       )}
       {!lined ? (
         <p className="mt-0.5 text-[11px] leading-snug text-muted-foreground">
-          {strip ? 'The strip’s rules do the separating.' : contactStyle === 'pills' ? 'Each pill is its own separator.' : 'Stacked rows never take a separator.'}
+          {strip ? L('The strip’s rules do the separating.') : contactStyle === 'pills' ? L('Each pill is its own separator.') : L('Stacked rows never take a separator.')}
         </p>
       ) : null}
     </div>
@@ -168,6 +171,7 @@ function ContactLinePicker({ doc, editMeta }: { doc: ResumeDocument; editMeta: M
 
 /** Identity mark: exactly ONE of none / monogram / photo — never a placeholder. */
 function IdentityMarkPicker({ doc, editMeta }: { doc: ResumeDocument; editMeta: MetaEditFn }) {
+  const L = useLabel()
   const { monogram, showPhoto } = doc.metadata.layout
   const hasImage = !!doc.content.basics.image
   const current: 'none' | 'monogram' | 'photo' =
@@ -177,14 +181,14 @@ function IdentityMarkPicker({ doc, editMeta }: { doc: ResumeDocument; editMeta: 
       m.layout.monogram = v === 'monogram'
       m.layout.showPhoto = v === 'photo'
     })
-  const OPTIONS: { v: 'none' | 'monogram' | 'photo'; label: string }[] = [
+  const OPTIONS: { v: 'none' | 'monogram' | 'photo'; label: LabelText }[] = [
     { v: 'none', label: 'None' },
     { v: 'monogram', label: 'Monogram' },
     { v: 'photo', label: 'Photo' },
   ]
   return (
     <div className="px-2 pb-1.5">
-      <div className="flex gap-1" role="radiogroup" aria-label="Identity mark">
+      <div className="flex gap-1" role="radiogroup" aria-label={L('Identity mark')}>
         {OPTIONS.map((o) => (
           <button
             key={o.v}
@@ -194,13 +198,16 @@ function IdentityMarkPicker({ doc, editMeta }: { doc: ResumeDocument; editMeta: 
             onClick={() => pick(o.v)}
             className={`flex-1 rounded-md border px-1.5 py-1 text-[11px] font-medium transition ${current === o.v ? 'border-primary bg-primary/10 text-primary' : 'border-border text-muted-foreground hover:border-primary/50'}`}
           >
-            {o.label}
+            {L(o.label)}
           </button>
         ))}
       </div>
       {current === 'photo' && !hasImage && (
         <p className="mt-1 text-[11px] leading-snug text-amber-700 dark:text-amber-300">
-          No photo yet — use <strong>Add photo…</strong> just below. Nothing prints until you do (no placeholder, ever).
+          <Sentence
+            text={L('No photo yet — use {add} just below. Nothing prints until you do (no placeholder, ever).')}
+            values={{ add: <strong>{L('Add photo…')}</strong> }}
+          />
         </p>
       )}
     </div>
@@ -218,6 +225,7 @@ function IdentityMarkPicker({ doc, editMeta }: { doc: ResumeDocument; editMeta: 
  * image with `showPhoto` still on leaves the header silently empty).
  */
 function PhotoRow({ doc }: { doc: ResumeDocument }) {
+  const L = useLabel()
   const picker = usePhotoPicker()
   const hasImage = !!doc.content.basics.image
   return (
@@ -228,7 +236,7 @@ function PhotoRow({ doc }: { doc: ResumeDocument }) {
           onClick={picker.open}
           className="flex-1 rounded-md border border-border px-1.5 py-1 text-[11px] font-medium text-muted-foreground transition hover:border-primary/50 hover:text-foreground"
         >
-          {hasImage ? 'Change photo…' : 'Add photo…'}
+          {hasImage ? L('Change photo…') : L('Add photo…')}
         </button>
         {hasImage ? (
           <button
@@ -236,7 +244,7 @@ function PhotoRow({ doc }: { doc: ResumeDocument }) {
             onClick={picker.remove}
             className="flex-1 rounded-md border border-border px-1.5 py-1 text-[11px] font-medium text-danger transition hover:border-danger/60 hover:bg-danger/10"
           >
-            Remove photo
+            {L('Remove photo')}
           </button>
         ) : null}
       </div>
@@ -261,6 +269,9 @@ export function wantsSheet() {
 }
 
 export function HeaderGear({ doc, editMeta, variant }: { doc: ResumeDocument; editMeta: MetaEditFn; variant?: string }) {
+  // The pill on the canvas says "Style" in the reader's language; the
+  // popover it opens keeps its own words for now.
+  const L = useLabel()
   const [open, setOpen] = useState(false)
   const [top, setTop] = useState(0)
   // The room left under `top`. The panel used to cap its height at the whole
@@ -324,10 +335,10 @@ export function HeaderGear({ doc, editMeta, variant }: { doc: ResumeDocument; ed
         contentEditable={false}
         onMouseDown={(e) => e.preventDefault()}
         onClick={openPopover}
-        title="Header style"
-        aria-label="Header style"
+        title={L('Header style')}
+        aria-label={L('Header style')}
       >
-        <Settings2 /> Style
+        <Settings2 /> {L('Style')}
       </button>
       {open &&
         createPortal(
@@ -338,7 +349,7 @@ export function HeaderGear({ doc, editMeta, variant }: { doc: ResumeDocument; ed
               role="dialog"
               aria-modal="true"
               tabIndex={-1}
-              aria-label="Header style and layout"
+              aria-label={L('Header style and layout')}
               className={
                 sheet
                   ? 'fixed inset-x-0 bottom-0 z-[61] overflow-y-auto overflow-x-hidden overscroll-contain rounded-t-2xl border-t border-border bg-surface p-1.5 pb-4 text-foreground shadow-float'
@@ -351,7 +362,7 @@ export function HeaderGear({ doc, editMeta, variant }: { doc: ResumeDocument; ed
               }
             >
               <div className="px-2 py-1 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
-                Header <span className="font-normal normal-case">— layout</span>
+                {L('Header')} <span className="font-normal normal-case">{L('— layout')}</span>
               </div>
               <div className="flex flex-wrap gap-1.5 px-2 pb-1.5 pt-0.5">
                 {HEADER_STYLES.map((h) => {
@@ -360,7 +371,7 @@ export function HeaderGear({ doc, editMeta, variant }: { doc: ResumeDocument; ed
                     <button
                       key={h.value || 'auto'}
                       type="button"
-                      title={h.label}
+                      title={L(h.label)}
                       onClick={() => pick(h.value)}
                       className={`flex w-[64px] flex-col items-center gap-1 rounded-lg border p-1.5 transition ${on ? 'border-primary bg-primary/10 ring-1 ring-primary' : 'border-border bg-surface hover:border-primary/50'}`}
                     >
@@ -370,7 +381,7 @@ export function HeaderGear({ doc, editMeta, variant }: { doc: ResumeDocument; ed
                       <span
                         className={`text-center text-[11px] font-medium leading-tight ${on ? 'text-primary' : 'text-muted-foreground'}`}
                       >
-                        {h.label}
+                        {L(h.label)}
                       </span>
                     </button>
                   )
@@ -382,7 +393,7 @@ export function HeaderGear({ doc, editMeta, variant }: { doc: ResumeDocument; ed
                 <>
                   <div className="mx-2 my-1 border-t border-border" />
                   <div className="px-2 py-1 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
-                    Above the name <span className="font-normal normal-case">— your own words</span>
+                    {L('Above the name')} <span className="font-normal normal-case">{L('— your own words')}</span>
                   </div>
                   <KickerFields doc={doc} editMeta={editMeta} compact />
                 </>
@@ -392,12 +403,12 @@ export function HeaderGear({ doc, editMeta, variant }: { doc: ResumeDocument; ed
                 id="hg-numbers"
                 className="px-2 py-1 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground"
               >
-                Numbers <span className="font-normal normal-case">— the band of figures</span>
+                {L('Numbers')} <span className="font-normal normal-case">{L('— the band of figures')}</span>
               </div>
               <StatTilesEditor doc={doc} editMeta={editMeta} />
               <div className="mx-2 my-1 border-t border-border" />
               <div className="px-2 py-1 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
-                Art <span className="font-normal normal-case">— behind the header</span>
+                {L('Art')} <span className="font-normal normal-case">{L('— behind the header')}</span>
               </div>
               <div className="px-2 pb-1.5">
                 <ArtBandRow
@@ -411,23 +422,23 @@ export function HeaderGear({ doc, editMeta, variant }: { doc: ResumeDocument; ed
               </div>
               <div className="mx-2 my-1 border-t border-border" />
               <div className="px-2 py-1 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
-                Identity mark
+                {L('Identity mark')}
               </div>
               <IdentityMarkPicker doc={doc} editMeta={editMeta} />
               <div className="px-2 py-1 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
-                Photo <span className="font-normal normal-case">— the picture itself</span>
+                {L('Photo')} <span className="font-normal normal-case">{L('— the picture itself')}</span>
               </div>
               <PhotoRow doc={doc} />
               <div className="mx-2 my-1 border-t border-border" />
               <div className="px-2 py-1 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
-                Contact line
+                {L('Contact line')}
               </div>
               <ContactLinePicker doc={doc} editMeta={editMeta} />
               <div className="mx-2 my-1 border-t border-border" />
               <div className="px-2 py-1 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
-                Accent color
+                {L('Accent color')}
               </div>
-              <div className="flex flex-wrap gap-1.5 px-2 pb-1.5" role="radiogroup" aria-label="Accent color">
+              <div className="flex flex-wrap gap-1.5 px-2 pb-1.5" role="radiogroup" aria-label={L('Accent color')}>
                 {ACCENTS.map((c) => {
                   const on = doc.metadata.theme.primary.toLowerCase() === c.toLowerCase()
                   return (
@@ -449,7 +460,7 @@ export function HeaderGear({ doc, editMeta, variant }: { doc: ResumeDocument; ed
                 })}
               </div>
               <div className="flex items-center gap-2 px-2 pb-1.5">
-                <span className="w-11 shrink-0 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">Font</span>
+                <span className="w-11 shrink-0 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">{L('Font')}</span>
                 <select
                   className="input h-7 min-w-0 flex-1 px-1.5 text-xs"
                   value={doc.metadata.typography.fontFamily}
@@ -458,7 +469,7 @@ export function HeaderGear({ doc, editMeta, variant }: { doc: ResumeDocument; ed
                       m.typography.fontFamily = e.target.value
                     })
                   }
-                  aria-label="Body font"
+                  aria-label={L('Body font')}
                 >
                   {offeredFonts(
                     FONTS.filter((f) => f.category === 'sans' || f.category === 'serif'),
@@ -480,7 +491,7 @@ export function HeaderGear({ doc, editMeta, variant }: { doc: ResumeDocument; ed
                 if (!options.length) return null
                 return (
                   <div className="flex items-center gap-2 px-2 pb-1.5">
-                    <span className="w-11 shrink-0 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">Dates</span>
+                    <span className="w-11 shrink-0 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">{L('Dates')}</span>
                     <select
                       className="input h-7 min-w-0 flex-1 px-1.5 text-xs"
                       value={current}
@@ -489,11 +500,11 @@ export function HeaderGear({ doc, editMeta, variant }: { doc: ResumeDocument; ed
                           setDatesLanguage(m, e.target.value)
                         })
                       }
-                      aria-label="Language of the dates"
+                      aria-label={L('Language of the dates')}
                     >
                       {options.map((o) => (
                         <option key={o.value} value={o.value}>
-                          {o.label}
+                          {L(o.label)}
                         </option>
                       ))}
                     </select>
@@ -501,7 +512,7 @@ export function HeaderGear({ doc, editMeta, variant }: { doc: ResumeDocument; ed
                 )
               })()}
               <p className="px-2 pb-1 text-[11px] leading-snug text-muted-foreground">
-                Changes apply live — Auto uses the template's own header. Full controls live in the Design panel.
+                {L('Changes apply live — Auto uses the template\'s own header. Full controls live in the Design panel.')}
               </p>
             </div>
           </>,

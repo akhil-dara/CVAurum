@@ -1,4 +1,6 @@
 import { createContext, useContext, useEffect, useRef, useState } from 'react'
+import { useLabel, verbatim, type Label } from '@/i18n/labels'
+import { useT } from '@/i18n'
 import { createPortal } from 'react-dom'
 import { Eye,
   Settings2,
@@ -25,6 +27,7 @@ import { SECTION_NUMBER_STYLES } from './sectionNumeral'
 import { ICON_KINDS, sectionIconKind, suggestedIcons } from './sectionIconChoice'
 import { iconForKind } from '@/components/icons/sectionIcons'
 import type { MetaEditFn } from './Editable'
+import { Sentence } from '@/i18n/Sentence'
 
 type ToggleField =
   | 'showBullets'
@@ -39,19 +42,19 @@ const OPT_IN = new Set<ToggleField>(['showBadges', 'showDuration'])
 
 /** An entry's two head fields. The section says which leads and which is
  *  bold; unset is the title on both rows, the page as it always was. */
-const ENTRY_FIELDS: { label: string; value: 'title' | 'org'; title: string }[] = [
+const ENTRY_FIELDS: { label: Label; value: 'title' | 'org'; title: Label }[] = [
   { label: 'Title', value: 'title', title: 'The position or degree' },
   { label: 'Organization', value: 'org', title: 'The company, school or organization (a custom entry: its subtitle)' },
 ]
 
 /** Where an entry's location prints ('' = the sub-line, the classic look). */
-const LOCATION_PLACEMENTS: { label: string; value: string; title: string }[] = [
+const LOCATION_PLACEMENTS: { label: Label; value: string; title: Label }[] = [
   { label: 'Sub-line', value: '', title: 'Under the title, with the rest of the entry detail' },
   { label: 'With date', value: 'with-date', title: 'Beside the date, on the title row' },
 ]
 
 /** Which edge of the title row the date sits on ('' = the right, as always). */
-const DATE_ALIGNS: { label: string; value: string; title: string }[] = [
+const DATE_ALIGNS: { label: Label; value: string; title: Label }[] = [
   { label: 'Right', value: 'right', title: 'At the right edge of the title row' },
   { label: 'Left', value: 'left', title: 'Ahead of the title, in a column of its own' },
   { label: 'After title', value: 'title', title: 'Straight after the title, on the same row' },
@@ -60,7 +63,7 @@ const DATE_ALIGNS: { label: string; value: string; title: string }[] = [
 
 /** What the line under the title is called in each section, so the in-line
  *  choice names the line it moves the date to. */
-const SUB_LINE: Record<string, string> = {
+const SUB_LINE: Record<string, Label> = {
   certificates: 'Issuer line',
   awards: 'Awarder line',
   publications: 'Publisher line',
@@ -70,14 +73,14 @@ const SUB_LINE: Record<string, string> = {
 
 /** Whether a page break may fall inside one of this section's entries.
  *  undefined = Auto, the document's own switch (page.keepEntriesWhole). */
-const KEEP_ENTRIES: { label: string; value?: boolean; title: string }[] = [
+const KEEP_ENTRIES: { label: Label; value?: boolean; title: Label }[] = [
   { label: 'Auto', value: undefined, title: 'Follow the document (Design panel)' },
   { label: 'On', value: true, title: 'Move a whole entry to the next page rather than break it' },
   { label: 'Off', value: false, title: 'Let a page break fall inside an entry' },
 ]
 
 /** Per-section heading treatments ('' = the template's own default). */
-const HEADING_STYLES: { label: string; value: string }[] = [
+const HEADING_STYLES: { label: Label; value: string }[] = [
   { label: 'Auto', value: '' },
   { label: 'Underline', value: 'underline' },
   { label: 'Rule', value: 'rule-after' },
@@ -90,28 +93,28 @@ const HEADING_STYLES: { label: string; value: string }[] = [
 ]
 
 /** Per-section heading alignment ('' = the template's own). */
-const HEADING_ALIGNS: { label: string; value: string; title: string }[] = [
+const HEADING_ALIGNS: { label: Label; value: string; title: Label }[] = [
   { label: 'Auto', value: '', title: "The template's own alignment" },
   { label: 'Left', value: 'left', title: 'Flush left' },
   { label: 'Center', value: 'center', title: 'Centred over the section' },
 ]
 
 /** Education score placements ('' = inline, the classic look). */
-const SCORE_STYLES: { label: string; value: string }[] = [
+const SCORE_STYLES: { label: Label; value: string }[] = [
   { label: 'Inline', value: '' },
   { label: 'Right', value: 'right' },
   { label: 'Pill', value: 'pill' },
 ]
 
 /** How much room a skill pill takes around its text. */
-const CHIP_SIZES: { label: string; value: string }[] = [
+const CHIP_SIZES: { label: Label; value: string }[] = [
   { label: 'Auto', value: '' },
   { label: 'Compact', value: 's' },
   { label: 'Roomy', value: 'l' },
 ]
 
 /** Skills display styles ('' = the template's own default). */
-const SKILL_STYLES: { label: string; value: string }[] = [
+const SKILL_STYLES: { label: Label; value: string }[] = [
   { label: 'Auto', value: '' },
   { label: 'Pills', value: 'chips' },
   { label: 'Tags', value: 'tags' },
@@ -126,7 +129,7 @@ const SKILL_STYLES: { label: string; value: string }[] = [
  *  a project's tag row can be made to read exactly like a skills row - the
  *  reduced vocabulary was the complaint. Rings alone is left out: a ring
  *  draws a proficiency level, and a project keyword has none to draw. */
-const TAG_STYLES: { label: string; value: string }[] = [
+const TAG_STYLES: { label: Label; value: string }[] = [
   { label: 'Auto', value: '' },
   { label: 'Pills', value: 'chips' },
   { label: 'Tags', value: 'tags' },
@@ -140,7 +143,7 @@ const TAG_STYLES: { label: string; value: string }[] = [
  *  contacts; the address printed under a project title answered nothing at
  *  all until this row. Shown by default, and it stays that way: an address a
  *  portfolio resume prints is a real signal to lose silently. */
-const LINK_STYLES: { label: string; value: string; title: string }[] = [
+const LINK_STYLES: { label: Label; value: string; title: Label }[] = [
   { label: 'Auto', value: '', title: "Follow the document's link style (Design panel)" },
   { label: 'Tag', value: 'tag', title: 'The same small paper tag a named link wears' },
   { label: 'Plain', value: 'plain', title: 'The address as ordinary text' },
@@ -148,7 +151,7 @@ const LINK_STYLES: { label: string; value: string; title: string }[] = [
 ]
 
 /** Entry-flow layouts ('' = the template's own default). */
-const ENTRY_LAYOUTS: { label: string; value: string }[] = [
+const ENTRY_LAYOUTS: { label: Label; value: string }[] = [
   { label: 'Auto', value: '' },
   { label: 'Timeline', value: 'timeline' },
   { label: 'Cards', value: 'cards' },
@@ -158,7 +161,7 @@ const ENTRY_LAYOUTS: { label: string; value: string }[] = [
 
 /** Section badge treatments - one choice for the whole document, so the row
  *  that offers them says so. Folio first: it is the default. */
-const ICON_STYLES: { label: string; value: Metadata['layout']['sectionIconStyle'] }[] = [
+const ICON_STYLES: { label: Label; value: Metadata['layout']['sectionIconStyle'] }[] = [
   { label: 'Folio', value: 'folio' },
   { label: 'Chip', value: 'chip' },
   { label: 'Plain', value: 'plain' },
@@ -169,10 +172,10 @@ const ICON_STYLES: { label: string; value: Metadata['layout']['sectionIconStyle'
 ]
 
 /** Section badge sizes, document-wide as well. */
-const ICON_SIZES: { label: string; value: Metadata['layout']['sectionIconSize']; title: string }[] = [
-  { label: 'S', value: 's', title: 'Small badges' },
-  { label: 'M', value: 'm', title: 'Medium badges' },
-  { label: 'L', value: 'l', title: 'Large badges' },
+const ICON_SIZES: { label: Label; value: Metadata['layout']['sectionIconSize']; title: Label }[] = [
+  { label: verbatim('S'), value: 's', title: 'Small badges' },
+  { label: verbatim('M'), value: 'm', title: 'Medium badges' },
+  { label: verbatim('L'), value: 'l', title: 'Large badges' },
 ]
 
 /* Tiny visual mock of each style so users SEE what they're picking. */
@@ -456,25 +459,25 @@ const HAS_SUMMARY = new Set(['work'])
 const HAS_ORG = HAS_ENTRY_ORG
 
 /** Per-section bullet markers (glyph chips — the marker itself is the preview). */
-const BULLET_CHOICES: { v: string; label: string; title: string }[] = [
+const BULLET_CHOICES: { v: string; label: Label; title: Label }[] = [
   { v: '', label: 'Auto', title: 'Use the resume-wide bullet style (Design panel)' },
-  { v: 'disc', label: '•', title: 'Disc' },
-  { v: 'circle', label: '○', title: 'Circle' },
-  { v: 'square', label: '▪', title: 'Square' },
-  { v: 'dash', label: '–', title: 'Dash' },
-  { v: 'arrow', label: '›', title: 'Arrow' },
-  { v: 'check', label: '✓', title: 'Check' },
-  { v: 'diamond', label: '◆', title: 'Diamond' },
-  { v: 'chevron', label: '>', title: 'Chevron' },
+  { v: 'disc', label: verbatim('•'), title: 'Disc' },
+  { v: 'circle', label: verbatim('○'), title: 'Circle' },
+  { v: 'square', label: verbatim('▪'), title: 'Square' },
+  { v: 'dash', label: verbatim('–'), title: 'Dash' },
+  { v: 'arrow', label: verbatim('›'), title: 'Arrow' },
+  { v: 'check', label: verbatim('✓'), title: 'Check' },
+  { v: 'diamond', label: verbatim('◆'), title: 'Diamond' },
+  { v: 'chevron', label: verbatim('>'), title: 'Chevron' },
   { v: 'none', label: 'None', title: 'No bullet markers' },
 ]
 
 /** Per-section proficiency meters (skills & languages). */
-const METER_CHOICES: { v: string; label: string; title: string }[] = [
+const METER_CHOICES: { v: string; label: Label; title: Label }[] = [
   { v: '', label: 'Auto', title: 'Use the resume-wide meter style (Design panel)' },
-  { v: 'dots', label: '●●●○○', title: 'Dots' },
-  { v: 'bars', label: '▰▰▰▱▱', title: 'Bars' },
-  { v: 'stars', label: '★★★☆☆', title: 'Stars' },
+  { v: 'dots', label: verbatim('●●●○○'), title: 'Dots' },
+  { v: 'bars', label: verbatim('▰▰▰▱▱'), title: 'Bars' },
+  { v: 'stars', label: verbatim('★★★☆☆'), title: 'Stars' },
   { v: 'text', label: 'Text', title: 'Written level (e.g. Native, Professional)' },
   { v: 'none', label: 'None', title: 'Hide proficiency' },
 ]
@@ -510,6 +513,10 @@ export function SectionGear({
   // sheet=true → phone bottom-sheet; otherwise a clamped floating panel.
   // dock=true → laid over the editor's side panel as an inspector (desktop).
   const [pos, setPos] = useState({ top: 0, left: 0, maxH: 600, sheet: false, dock: false, width: 0 })
+  // This popover is the interface, not the resume: its words follow the
+  // interface's language like the panels do.
+  const L = useLabel()
+  const t = useT()
   // The less-used groups (see Group's `more`), remembered across sections.
   const [moreOpen, setMoreOpen] = useState(() => {
     try {
@@ -764,7 +771,14 @@ export function SectionGear({
       // room for the inspector and a page still worth reading beside it
       if (cr && cr.width - width >= 480) {
         window.dispatchEvent(new CustomEvent('cvaurum:style-dock', { detail: sectionKey }))
-        setPos({ top: cr.top, left: vw - width, maxH: vh - cr.top, sheet: false, dock: true, width })
+        // Which edge is free: the one the editor's own panel is NOT on. The
+        // Content panel sits at the left in an English interface and at the
+        // right in a Persian one, so a fixed right edge docked the inspector
+        // straight ON TOP of the Persian sidebar instead of beside the page
+        // (reported 2026-11-17). Me-aside (the canvas's `desk:me-`) already
+        // follows the same start/end logic, so only the edge has to flip.
+        const rtl = getComputedStyle(document.documentElement).direction === 'rtl'
+        setPos({ top: cr.top, left: rtl ? 0 : vw - width, maxH: vh - cr.top, sheet: false, dock: true, width })
         setOpen(true)
         return
       }
@@ -778,12 +792,19 @@ export function SectionGear({
     // cannot hold the whole panel, rather than sliding back OVER the control
     // that opened it (the old clamp did exactly that on a gear near the right
     // edge).
-    const left =
-      r.right + 12 + POP_W <= vw - 8
-        ? r.right + 12
-        : r.left - 12 - POP_W >= 8
-          ? r.left - 12 - POP_W
-          : Math.max(8, Math.min(r.right + 12, vw - POP_W - 8))
+    // The preferred side follows the reading direction: forward of the gear
+    // is to its right in English and to its left in Persian, so the panel
+    // never opens over the control it came from.
+    const rtl = getComputedStyle(document.documentElement).direction === 'rtl'
+    const after = rtl ? r.left - 12 - POP_W : r.right + 12
+    const afterFits = rtl ? after >= 8 : after + POP_W <= vw - 8
+    const before = rtl ? r.right + 12 : r.left - 12 - POP_W
+    const beforeFits = rtl ? before + POP_W <= vw - 8 : before >= 8
+    const left = afterFits
+      ? after
+      : beforeFits
+        ? before
+        : Math.max(8, Math.min(after, vw - POP_W - 8))
     // ANCHORED to the gear by one of its own edges, never floated to a fixed
     // line. The old rule asked for a 620px panel and then clamped its top to
     // `vh - maxH - 8`, so every gear below that line - two thirds of the
@@ -819,7 +840,7 @@ export function SectionGear({
     setOpen(true)
   }
 
-  const rows: { label: string; field: ToggleField }[] = []
+  const rows: { label: Label; field: ToggleField }[] = []
   if (HAS_BULLETS.has(base)) rows.push({ label: 'Bullet points', field: 'showBullets' })
   if (HAS_DATES.has(base)) rows.push({ label: 'Dates', field: 'showDates' })
   // A span rides on the dates, so the row goes with them.
@@ -842,8 +863,8 @@ export function SectionGear({
           contentEditable={false}
           data-canvas-drag="section"
           style={{ touchAction: 'none' }}
-          title="Drag to reorder section (or use the arrows)"
-          aria-label="Drag to reorder section"
+          title={L('Drag to reorder section (or use the arrows)')}
+          aria-label={L('Drag to reorder section')}
         >
           <GripVertical />
         </button>
@@ -863,10 +884,10 @@ export function SectionGear({
           // repeats it. (It also ends a real accessibility defect: a
           // twelve-section page carried twelve buttons whose accessible name
           // was the identical "Section style and settings".)
-          title={`Style & settings — ${sectionLabel(sectionKey, doc)}`}
-          aria-label={`${sectionLabel(sectionKey, doc)} style and settings`}
+          title={`${L('Style & settings')} — ${sectionLabel(sectionKey, doc)}`}
+          aria-label={t('gear.aria', { section: sectionLabel(sectionKey, doc) })}
         >
-          <Settings2 /> Style
+          <Settings2 /> {L('Style')}
         </button>
         {variant === 'canvas' && (
         <button
@@ -876,8 +897,8 @@ export function SectionGear({
           disabled={atTop}
           onMouseDown={(e) => e.preventDefault()}
           onClick={() => moveStep(-1)}
-          title="Move section up"
-          aria-label="Move section up"
+          title={L('Move section up')}
+          aria-label={L('Move section up')}
         >
           <ArrowUp />
         </button>
@@ -890,8 +911,8 @@ export function SectionGear({
           disabled={atBottom}
           onMouseDown={(e) => e.preventDefault()}
           onClick={() => moveStep(1)}
-          title="Move section down"
-          aria-label="Move section down"
+          title={L('Move section down')}
+          aria-label={L('Move section down')}
         >
           <ArrowDown />
         </button>
@@ -903,8 +924,8 @@ export function SectionGear({
             contentEditable={false}
             onMouseDown={(e) => e.preventDefault()}
             onClick={move}
-            title={inAside ? 'Move to the main column' : 'Move to the side column'}
-            aria-label={inAside ? 'Move section to the main column' : 'Move section to the side column'}
+            title={inAside ? L('Move to the main column') : L('Move to the side column')}
+            aria-label={inAside ? L('Move section to the main column') : L('Move section to the side column')}
           >
             <ArrowLeftRight />
           </button>
@@ -916,8 +937,8 @@ export function SectionGear({
           contentEditable={false}
           onMouseDown={(e) => e.preventDefault()}
           onClick={hide}
-          title="Hide section (restore from Sections panel)"
-          aria-label="Hide section"
+          title={L('Hide section (restore from Sections panel)')}
+          aria-label={L('Hide section')}
         >
           <EyeOff />
         </button>
@@ -929,10 +950,10 @@ export function SectionGear({
             contentEditable={false}
             onMouseDown={(e) => e.preventDefault()}
             onClick={togglePin}
-            title="Starts on a new page — click to unpin"
-            aria-label="Unpin page break"
+            title={L('Starts on a new page — click to unpin')}
+            aria-label={L('Unpin page break')}
           >
-            <ArrowDownToLine /> New page
+            <ArrowDownToLine /> {L('New page')}
           </button>
         )}
       </div>
@@ -948,12 +969,12 @@ export function SectionGear({
               role="dialog"
               aria-modal={pos.dock ? undefined : 'true'}
               tabIndex={-1}
-              aria-label={`${sectionLabel(sectionKey, doc)} style and settings`}
+              aria-label={t('gear.aria', { section: sectionLabel(sectionKey, doc) })}
               className={
                 pos.sheet
                   ? 'fixed inset-x-0 bottom-0 z-[61] flex flex-col rounded-t-2xl border-t border-border bg-surface text-foreground shadow-float'
                   : pos.dock
-                    ? 'fixed z-[61] flex flex-col border-l border-border bg-surface text-foreground shadow-float focus:outline-none'
+                    ? 'fixed z-[61] flex flex-col border-s border-border bg-surface text-foreground shadow-float focus:outline-none'
                     : 'fixed z-[61] flex w-[308px] flex-col rounded-xl border border-border bg-surface text-foreground shadow-float'
               }
               style={
@@ -969,10 +990,10 @@ export function SectionGear({
                 <div className="min-w-0">
                   <div className="truncate text-sm font-semibold leading-tight">{sectionLabel(sectionKey, doc)}</div>
                   <div className="text-[10.5px] uppercase tracking-wide text-muted-foreground">
-                    Style &amp; settings
+                    {L('Style & settings')}
                   </div>
                 </div>
-                <button className="btn-icon h-7 w-7 shrink-0" onClick={() => setOpen(false)} aria-label="Close">
+                <button className="btn-icon h-7 w-7 shrink-0" onClick={() => setOpen(false)} aria-label={L('Close')}>
                   <X className="h-4 w-4" />
                 </button>
               </div>
@@ -1018,8 +1039,7 @@ export function SectionGear({
                       ))}
                     </div>
                     <p className="mt-1 text-[10px] leading-tight text-muted-foreground">
-                      Auto follows the document (Design panel). Hidden drops the address from the page, the Word file
-                      and the plain-text copy; the title keeps its link.
+                      {t('gear.linkLineNote')}
                     </p>
                   </Group>
                 )}
@@ -1066,7 +1086,7 @@ export function SectionGear({
                 <Group label="Page" more>
                   {autoFitOn ? (
                     <p className="px-2 py-1 text-[11px] leading-snug text-muted-foreground">
-                      Turn off “Magic fit” (Design panel) to pin page breaks.
+                      {L('Turn off “Magic fit” (Design panel) to pin page breaks.')}
                     </p>
                   ) : (
                     <ToggleRow label="Start on new page" on={pinned} onClick={togglePin} />
@@ -1078,7 +1098,7 @@ export function SectionGear({
                     <>
                       <div className="px-1 pt-1">
                         <div className="mb-1 px-1 text-[10px] font-medium uppercase tracking-wide text-muted-foreground">
-                          Keep entries together
+                          {L('Keep entries together')}
                         </div>
                         <div className="grid grid-cols-3 gap-1">
                           {KEEP_ENTRIES.map((k) => (
@@ -1093,8 +1113,11 @@ export function SectionGear({
                         </div>
                       </div>
                       <p className="px-2 py-1 text-[11px] leading-snug text-muted-foreground">
-                        Moves a whole entry to the next page instead of breaking one across it. Auto follows the
-                        document, which is {autoKeepsEntries ? 'on' : 'off'} right now.
+                        {L(
+                          autoKeepsEntries
+                            ? 'Moves a whole entry to the next page instead of breaking one across it. Auto follows the document, which is on right now.'
+                            : 'Moves a whole entry to the next page instead of breaking one across it. Auto follows the document, which is off right now.'
+                        )}
                       </p>
                     </>
                   )}
@@ -1134,7 +1157,7 @@ export function SectionGear({
                     </div>
                     {!skillsHaveRatedGroup && (
                       <p className="mt-1 text-[11px] leading-snug text-muted-foreground">
-                        Set a level on a skill group (side panel) to show meters
+                        {L('Set a level on a skill group (side panel) to show meters')}
                       </p>
                     )}
                   </Group>
@@ -1147,12 +1170,14 @@ export function SectionGear({
                   <>
                     <Group label="Logo & badge size" more>
                       <div className="grid grid-cols-4 gap-1">
-                        {[
-                          { v: '', label: 'Auto' },
-                          { v: 's', label: 'S' },
-                          { v: 'm', label: 'M' },
-                          { v: 'l', label: 'L' },
-                        ].map((b) => (
+                        {(
+                          [
+                            { v: '', label: 'Auto' },
+                            { v: 's', label: verbatim('S') },
+                            { v: 'm', label: verbatim('M') },
+                            { v: 'l', label: verbatim('L') },
+                          ] satisfies { v: string; label: Label }[]
+                        ).map((b) => (
                           <ChipBtn
                             key={b.v || 'auto'}
                             label={b.label}
@@ -1162,19 +1187,22 @@ export function SectionGear({
                         ))}
                       </div>
                       <p className="mt-1 text-[11px] leading-snug text-muted-foreground">
-                        To add a company / school mark: hover an entry on the page and click the{' '}
-                        <span className="font-medium text-primary">+ Logo</span> chip beside its title (or use the
-                        entry&apos;s form in the Content panel).
+                        <Sentence
+                          text={L("To add a company / school mark: hover an entry on the page and click the {chip} chip beside its title (or use the entry's form in the Content panel).")}
+                          values={{ chip: <span className="font-medium text-primary">{L('+ Logo')}</span> }}
+                        />
                       </p>
                     </Group>
                     <Group label="Logo & badge shape" more>
                       <div className="grid grid-cols-4 gap-1">
-                        {[
-                          { v: '', label: 'Auto', title: 'Template default shape' },
-                          { v: 'rounded', label: '▢', title: 'Rounded corners' },
-                          { v: 'circle', label: '◯', title: 'Circle' },
-                          { v: 'square', label: '□', title: 'Square' },
-                        ].map((b) => (
+                        {(
+                          [
+                            { v: '', label: 'Auto', title: 'Template default shape' },
+                            { v: 'rounded', label: verbatim('▢'), title: 'Rounded corners' },
+                            { v: 'circle', label: verbatim('◯'), title: 'Circle' },
+                            { v: 'square', label: verbatim('□'), title: 'Square' },
+                          ] satisfies { v: string; label: Label; title: Label }[]
+                        ).map((b) => (
                           <ChipBtn
                             key={b.v || 'auto'}
                             label={b.label}
@@ -1227,7 +1255,7 @@ export function SectionGear({
                   </div>
                   {headsSide && (
                     <p className="mt-1 text-[10px] leading-tight text-muted-foreground">
-                      Headings sit beside the content, so titles keep to the right edge of their own column.
+                      {L('Headings sit beside the content, so titles keep to the right edge of their own column.')}
                     </p>
                   )}
                 </Group>
@@ -1257,7 +1285,7 @@ export function SectionGear({
                     ))}
                   </div>
                   <p className="mt-1 text-[10px] leading-tight text-muted-foreground">
-                    Counts every section in the main column — decoration only, never in the text a parser reads.
+                    {L('Counts every section in the main column — decoration only, never in the text a parser reads.')}
                   </p>
                 </Group>
 
@@ -1417,8 +1445,7 @@ export function SectionGear({
                     rows that choose a style say so rather than doing nothing. */}
                 {HAS_METER.has(base) && inFooter && (
                   <p className="px-2 pb-2 pt-1 text-[11px] leading-snug text-muted-foreground">
-                    In the footer strip this section prints as one line per group. Move it to the main flow to choose a
-                    style or a meter.
+                    {t('gear.footerMeterNote')}
                   </p>
                 )}
 
@@ -1440,21 +1467,21 @@ export function SectionGear({
                             on={(opts.skillsStyle ?? '') === s.value}
                             onClick={() => setStyle('skillsStyle', s.value || undefined)}
                             disabled={noLevel}
-                            reason={noLevel ? 'Rings need a skill with a level' : undefined}
+                            reason={noLevel ? t('gear.ringsNeedLevel') : undefined}
                           />
                         )
                       })}
                     </div>
                     {!doc.content.skills.some((g) => typeof g.rating === 'number') && (
                       <p className="mt-1 text-[10px] leading-tight text-muted-foreground">
-                        Rings need a level on at least one skill.
+                        {t('gear.ringsNeedLevelLong')}
                       </p>
                     )}
                     {/* Only the pill-shaped styles have a pill to size. */}
                     {['chips', 'tags', ''].includes(opts.skillsStyle ?? '') && (
                       <div className="mt-1.5">
                         <div className="mb-1 text-[10px] font-medium uppercase tracking-wide text-muted-foreground">
-                          Pill size
+                          {L('Pill size')}
                         </div>
                         <div className="grid grid-cols-3 gap-1">
                           {CHIP_SIZES.map((z) => (
@@ -1487,35 +1514,33 @@ export function SectionGear({
                     })
                   }}
                 >
-                  {moreOpen ? 'Fewer options' : 'More options'}
+                  {moreOpen ? L('Fewer options') : L('More options')}
                 </button>
                 <div className="my-1.5 h-px bg-border" />
                 <div className="px-2 pb-1 pt-0.5">
                   <div className="mb-0.5 text-[10.5px] font-semibold uppercase tracking-wide text-muted-foreground">
-                    Style painter
+                    {L('Style painter')}
                   </div>
                   <p className="text-[11px] leading-snug text-muted-foreground">
-                    {copiedStyle
-                      ? 'Style copied — Paste it here, or paint it onto All sections at once.'
-                      : 'Copy this section’s look (heading, layout, bullets…), then open another section’s Style panel and Paste it there.'}
+                    {copiedStyle ? t('gear.painterCopied') : t('gear.painterCopy')}
                   </p>
                 </div>
                 <div className="flex items-center gap-1 px-1 pb-1">
                   <button
                     className="flex flex-1 items-center justify-center gap-1.5 rounded-md border border-border px-2 py-1.5 text-xs font-medium hover:border-primary/50 hover:text-primary"
                     onClick={copyStyle}
-                    title="Copy this section's style"
+                    title={t('gear.copyStyleTitle')}
                   >
-                    <Copy className="h-3.5 w-3.5" /> Copy style
+                    <Copy className="h-3.5 w-3.5" /> {L('Copy style')}
                   </button>
                   {copiedStyle && (
                     <>
                       <button
                         className="flex flex-1 items-center justify-center gap-1.5 rounded-md border border-border px-2 py-1.5 text-xs font-medium hover:border-primary/50 hover:text-primary"
                         onClick={pasteStyle}
-                        title="Paste the copied style onto this section"
+                        title={t('gear.pasteTitle')}
                       >
-                        <ClipboardPaste className="h-3.5 w-3.5" /> Paste
+                        <ClipboardPaste className="h-3.5 w-3.5" /> {L('Paste')}
                       </button>
                       <button
                         className="flex items-center justify-center gap-1.5 rounded-md border border-primary/40 bg-primary/10 px-2 py-1.5 text-xs font-medium text-primary hover:bg-primary/15"
@@ -1523,9 +1548,9 @@ export function SectionGear({
                           paintAll()
                           setOpen(false)
                         }}
-                        title="Paint the copied style onto every section"
+                        title={t('gear.allTitle')}
                       >
-                        <Paintbrush className="h-3.5 w-3.5" /> All
+                        <Paintbrush className="h-3.5 w-3.5" /> {L('All')}
                       </button>
                     </>
                   )}
@@ -1539,7 +1564,8 @@ export function SectionGear({
                       setOpen(false)
                     }}
                   >
-                    <ArrowLeftRight className="h-4 w-4" /> Move to {inAside ? 'main column' : 'sidebar'}
+                    <ArrowLeftRight className="h-4 w-4" />{' '}
+                    {inAside ? L('Move to main column') : L('Move to sidebar')}
                   </button>
                 )}
                 {/* The footer strip: in from anywhere, out to the end of the
@@ -1552,7 +1578,7 @@ export function SectionGear({
                     setOpen(false)
                   }}
                 >
-                  <PanelBottom className="h-4 w-4" /> {inFooter ? 'Move to main' : 'Move to footer'}
+                  <PanelBottom className="h-4 w-4" /> {inFooter ? L('Move to main') : L('Move to footer')}
                 </button>
                 <button
                   className={`flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-sm ${isHidden ? 'text-foreground hover:bg-muted' : 'text-danger hover:bg-danger/10'}`}
@@ -1563,11 +1589,11 @@ export function SectionGear({
                 >
                   {isHidden ? (
                     <>
-                      <Eye className="h-4 w-4" /> Show section
+                      <Eye className="h-4 w-4" /> {L('Show section')}
                     </>
                   ) : (
                     <>
-                      <EyeOff className="h-4 w-4" /> Hide section
+                      <EyeOff className="h-4 w-4" /> {L('Hide section')}
                     </>
                   )}
                 </button>
@@ -1598,9 +1624,11 @@ function IconChoice({
   value?: string
   onPick: (v: string | undefined) => void
 }) {
+  const L = useLabel()
+  const t = useT()
   const current = sectionIconKind(sectionKey, title, value)
   const suggested = suggestedIcons(title, sectionKey)
-  const labelOf = (k: string) => ICON_KINDS.find((x) => x.kind === k)?.label ?? k
+  const labelOf = (k: string): Label => ICON_KINDS.find((x) => x.kind === k)?.label ?? verbatim(k)
   const cell = (k: string, big: boolean) => {
     const Icon = iconForKind(k)
     const on = value !== undefined && current === k
@@ -1609,15 +1637,15 @@ function IconChoice({
         key={k}
         type="button"
         aria-pressed={on}
-        title={labelOf(k)}
-        aria-label={`${labelOf(k)} icon`}
+        title={L(labelOf(k))}
+        aria-label={t('gear.iconAria', { name: L(labelOf(k)) })}
         onClick={() => onPick(k)}
         className={`flex flex-col items-center justify-center gap-1 rounded-md border transition ${
           big ? 'h-14 px-1' : 'h-9'
         } ${on ? 'border-primary bg-primary/10 text-primary' : 'border-border text-muted-foreground hover:border-primary/50'}`}
       >
         <Icon className={big ? 'h-4 w-4' : 'h-3.5 w-3.5'} aria-hidden />
-        {big ? <span className="text-[10px] leading-none">{labelOf(k)}</span> : null}
+        {big ? <span className="text-[10px] leading-none">{L(labelOf(k))}</span> : null}
       </button>
     )
   }
@@ -1626,7 +1654,7 @@ function IconChoice({
       {suggested.length ? (
         <>
           <p className="px-1 text-[10px] leading-tight text-muted-foreground">
-            {sectionKey.startsWith('custom-') ? `Suggested for “${title}”` : 'Suggested'}
+            {sectionKey.startsWith('custom-') ? L('Suggested for “{title}”', { title }) : L('Suggested')}
           </p>
           <div className="grid grid-cols-4 gap-1">{suggested.map((k) => cell(k, true))}</div>
         </>
@@ -1635,7 +1663,7 @@ function IconChoice({
       <div className="grid grid-cols-2 gap-1">
         <ChipBtn
           label="Auto"
-          title={`The glyph this section's title suggests (${labelOf(sectionIconKind(sectionKey, title))})`}
+          title={verbatim(t('gear.iconAutoTitle', { glyph: L(labelOf(sectionIconKind(sectionKey, title))) }))}
           on={value === undefined}
           onClick={() => onPick(undefined)}
         />
@@ -1652,12 +1680,13 @@ const MoreOpen = createContext(true)
  *  setting: it shows once the author asks for More options, so the popover
  *  opens on the five groups people restyle a section with (Show, heading,
  *  bullets or meter, skills, layout) instead of 22 in one scroll. */
-function Group({ label, more, children }: { label: string; more?: boolean; children: React.ReactNode }) {
+function Group({ label, more, children }: { label: Label; more?: boolean; children: React.ReactNode }) {
+  const L = useLabel()
   const moreOpen = useContext(MoreOpen)
   if (more && !moreOpen) return null
   return (
     <div className="px-1 pb-2 pt-1">
-      <div className="mb-1 px-1 text-[10.5px] font-semibold uppercase tracking-wide text-muted-foreground">{label}</div>
+      <div className="mb-1 px-1 text-[10.5px] font-semibold uppercase tracking-wide text-muted-foreground">{L(label)}</div>
       {children}
     </div>
   )
@@ -1672,8 +1701,8 @@ function ChipBtn({
   disabled,
   reason,
 }: {
-  label: string
-  title?: string
+  label: Label
+  title?: Label
   on: boolean
   onClick: () => void
   /** An option this section cannot take right now; `reason` says why in a
@@ -1681,14 +1710,16 @@ function ChipBtn({
   disabled?: boolean
   reason?: string
 }) {
+  const L = useLabel()
+  const word = L(label)
   // A one-character label is a mark to recognise (•, ○, ▪): drawn at a
   // size it can be told apart at, and named for a screen reader.
   const glyph = [...label].length === 1
   return (
     <button
       type="button"
-      title={disabled && reason ? reason : title || label}
-      aria-label={glyph ? title || label : undefined}
+      title={disabled && reason ? reason : L(title || label)}
+      aria-label={glyph ? L(title || label) : undefined}
       aria-pressed={on}
       disabled={disabled}
       onClick={onClick}
@@ -1698,7 +1729,7 @@ function ChipBtn({
           : 'border-border text-muted-foreground hover:border-primary/50 hover:text-foreground'
       }${disabled ? ' cursor-not-allowed opacity-45 hover:border-border hover:text-muted-foreground' : ''}`}
     >
-      {label}
+      {word}
     </button>
   )
 }
@@ -1713,7 +1744,7 @@ function StyleChip({
   reason,
   title,
 }: {
-  label: string
+  label: Label
   kind: string
   on: boolean
   onClick: () => void
@@ -1722,8 +1753,9 @@ function StyleChip({
   reason?: string
   /** A fuller sentence for the hover, where the chip's own word is short.
    *  Falls back to that word, which is what every other chip shows. */
-  title?: string
+  title?: Label
 }) {
+  const L = useLabel()
   return (
     <button
       type="button"
@@ -1741,13 +1773,14 @@ function StyleChip({
       <span
         className={`w-full truncate text-center text-[9px] font-medium leading-none ${on ? 'text-primary' : 'text-muted-foreground'}`}
       >
-        {label}
+        {L(label)}
       </span>
     </button>
   )
 }
 
-function ToggleRow({ label, on, onClick }: { label: string; on: boolean; onClick: () => void }) {
+function ToggleRow({ label, on, onClick }: { label: Label; on: boolean; onClick: () => void }) {
+  const L = useLabel()
   return (
     <button
       type="button"
@@ -1756,7 +1789,7 @@ function ToggleRow({ label, on, onClick }: { label: string; on: boolean; onClick
       onClick={onClick}
       className="flex w-full items-center justify-between rounded-md px-2 py-1.5 text-sm hover:bg-muted"
     >
-      <span className="truncate">{label}</span>
+      <span className="truncate">{L(label)}</span>
       <span
         className={`relative h-4 w-7 shrink-0 rounded-full transition-colors ${on ? 'bg-primary' : 'bg-muted-foreground/30'}`}
       >

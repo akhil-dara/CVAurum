@@ -9,6 +9,8 @@ import {
   type Ground,
   type MarkStats,
 } from '@/lib/image'
+import { useLabel, type LabelText } from '@/i18n/labels'
+import { Sentence } from '@/i18n/Sentence'
 
 /**
  * Two ways to square an image, because a photo and a company mark want
@@ -43,6 +45,7 @@ export function ImageCropper({
   /** A mark defaults to FIT, a portrait to CROP - the usual intent for each. */
   kind?: 'photo' | 'logo'
 }) {
+  const L = useLabel()
   const [mode, setMode] = useState<'fit' | 'crop'>(kind === 'logo' ? 'fit' : 'crop')
   const [round, setRound] = useState(kind !== 'logo')
   const [crop, setCrop] = useState({ x: 0, y: 0 })
@@ -107,13 +110,13 @@ export function ImageCropper({
     </button>
   )
 
-  const groundSwatch = (v: Ground, label: string, style: string) => (
+  const groundSwatch = (v: Ground, label: LabelText, style: string) => (
     <button
       key={v}
       type="button"
       role="radio"
       aria-checked={ground === v}
-      title={label}
+      title={L(label)}
       onClick={() => setGround(v)}
       className={`flex items-center gap-1 rounded-md border px-2 py-0.5 text-[11px] font-medium transition ${
         ground === v
@@ -122,7 +125,7 @@ export function ImageCropper({
       }`}
     >
       <span className={`h-3 w-3 rounded-sm border border-border ${style}`} />
-      {label}
+      {L(label)}
     </button>
   )
 
@@ -146,8 +149,8 @@ export function ImageCropper({
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between border-b border-border px-4 py-2.5">
-          <h2 className="text-sm font-semibold">{kind === 'logo' ? 'Add logo' : 'Crop photo'}</h2>
-          <button className="btn-icon" onClick={onCancel} aria-label="Close">
+          <h2 className="text-sm font-semibold">{kind === 'logo' ? L('Add logo') : L('Crop photo')}</h2>
+          <button className="btn-icon" onClick={onCancel} aria-label={L('Close')}>
             <X className="h-4 w-4" />
           </button>
         </div>
@@ -157,20 +160,22 @@ export function ImageCropper({
              draw one. Saying so beats saving a blank square in silence. */
           <div className="space-y-3 p-6 text-center">
             <AlertTriangle className="mx-auto h-8 w-8 text-amber-500" />
-            <p className="text-sm font-medium">This file isn&apos;t an image the browser can read.</p>
+            <p className="text-sm font-medium">{L('This file isn\'t an image the browser can read.')}</p>
             <p className="text-[12px] leading-snug text-muted-foreground">
-              Vector files like <code>.ai</code> and <code>.eps</code> are PDFs underneath, so they can&apos;t be drawn
-              here. Export the mark as <strong>PNG</strong> (or use SVG, JPG, WebP) and add that instead.
+              <Sentence
+                text={L("Vector files like {ai} and {eps} are PDFs underneath, so they can't be drawn here. Export the mark as {png} (or use SVG, JPG, WebP) and add that instead.")}
+                values={{ ai: <code>.ai</code>, eps: <code>.eps</code>, png: <strong>PNG</strong> }}
+              />
             </p>
             <div className="flex justify-center">
               <button className="btn-outline btn-sm" onClick={onCancel}>
-                Close
+                {L('Close')}
               </button>
             </div>
           </div>
         ) : (
           <>
-            <div className="flex gap-1.5 px-4 pt-3" role="tablist" aria-label="How to fit the image">
+            <div className="flex gap-1.5 px-4 pt-3" role="tablist" aria-label={L('How to fit the image')}>
               {tab('fit', 'Fit whole', Maximize2, 'Keep the entire image and pad the space around it')}
               {tab('crop', 'Crop', Scissors, 'Cut a square out of the image')}
             </div>
@@ -227,8 +232,8 @@ export function ImageCropper({
                     <button
                       className="btn-icon h-7 w-7"
                       onClick={() => nudge(-0.1)}
-                      aria-label="Zoom out"
-                      title="Zoom out"
+                      aria-label={L('Zoom out')}
+                      title={L('Zoom out')}
                     >
                       <Minus className="h-3.5 w-3.5" />
                     </button>
@@ -240,13 +245,13 @@ export function ImageCropper({
                       value={zoom}
                       onChange={(e) => setZoom(parseFloat(e.target.value))}
                       className="range-input flex-1"
-                      aria-label="Zoom"
+                      aria-label={L('Zoom')}
                     />
                     <button
                       className="btn-icon h-7 w-7"
                       onClick={() => nudge(0.1)}
-                      aria-label="Zoom in"
-                      title="Zoom in"
+                      aria-label={L('Zoom in')}
+                      title={L('Zoom in')}
                     >
                       <Plus className="h-3.5 w-3.5" />
                     </button>
@@ -257,11 +262,11 @@ export function ImageCropper({
                         setCrop({ x: 0, y: 0 })
                       }}
                     >
-                      Reset
+                      {L('Reset')}
                     </button>
                   </div>
                   <div className="flex items-center justify-center gap-1.5">
-                    <span className="text-[11px] text-muted-foreground">Shape</span>
+                    <span className="text-[11px] text-muted-foreground">{L('Shape')}</span>
                     {[
                       { v: true, label: 'Round' },
                       { v: false, label: 'Square' },
@@ -288,9 +293,9 @@ export function ImageCropper({
                 <div
                   className="flex flex-wrap items-center justify-center gap-1.5"
                   role="radiogroup"
-                  aria-label="Background"
+                  aria-label={L('Background')}
                 >
-                  <span className="text-[11px] text-muted-foreground">Background</span>
+                  <span className="text-[11px] text-muted-foreground">{L('Background')}</span>
                   {groundSwatch('auto', 'None', 'bg-transparent')}
                   {groundSwatch('white', 'White', 'bg-white')}
                   {groundSwatch('dark', 'Dark', 'bg-neutral-900')}
@@ -301,24 +306,26 @@ export function ImageCropper({
                 <p className="flex items-start gap-1.5 rounded-md border border-amber-500/40 bg-amber-500/10 px-2 py-1.5 text-[11px] leading-snug text-amber-700 dark:text-amber-400">
                   <AlertTriangle className="mt-px h-3.5 w-3.5 shrink-0" />
                   <span>
-                    This mark is almost entirely white, so it will be invisible on a light page. Choose the{' '}
-                    <strong>Dark</strong> background, or add the dark version of the logo instead.
+                    <Sentence
+                      text={L('This mark is almost entirely white, so it will be invisible on a light page. Choose the {dark} background, or add the dark version of the logo instead.')}
+                      values={{ dark: <strong>{L('Dark')}</strong> }}
+                    />
                   </span>
                 </p>
               ) : (
                 <p className="text-center text-[11px] text-muted-foreground">
                   {mode === 'fit'
-                    ? 'The whole image is kept and centred — nothing is cut off, and transparency is preserved.'
-                    : 'Drag to reposition · scroll or use the slider to zoom · zoom out past the frame to fit more in'}
+                    ? L('The whole image is kept and centred — nothing is cut off, and transparency is preserved.')
+                    : L('Drag to reposition · scroll or use the slider to zoom · zoom out past the frame to fit more in')}
                 </p>
               )}
 
               <div className="flex justify-end gap-2">
                 <button className="btn-outline btn-sm" onClick={onCancel}>
-                  Cancel
+                  {L('Cancel')}
                 </button>
                 <button className="btn-primary btn-sm" onClick={save} disabled={busy || (mode === 'crop' && !area)}>
-                  <Check className="h-4 w-4" /> {busy ? 'Saving…' : kind === 'logo' ? 'Use logo' : 'Use photo'}
+                  <Check className="h-4 w-4" /> {busy ? L('Saving…') : kind === 'logo' ? L('Use logo') : L('Use photo')}
                 </button>
               </div>
             </div>

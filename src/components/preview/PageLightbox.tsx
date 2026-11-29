@@ -25,6 +25,7 @@ import { Link } from 'react-router-dom'
 import { ChevronLeft, ChevronRight, Wand2, X } from 'lucide-react'
 import { PAGE_IMAGE_WIDTH } from '@/data/pageImages'
 import { cn } from '@/lib/utils'
+import { useLabel } from '@/i18n/labels'
 
 export interface LightboxItem {
   /** The page picture — the 1200px file, not a thumbnail of it. */
@@ -82,6 +83,7 @@ export function PageLightbox({
   onIndex: (next: number) => void
   onClose: () => void
 }) {
+  const L = useLabel()
   const panel = useRef<HTMLDivElement>(null)
   const restore = useRef<Element | null>(null)
   const touch = useRef<{ x: number; y: number } | null>(null)
@@ -160,7 +162,7 @@ export function PageLightbox({
       className="fixed inset-0 z-[80] flex items-center justify-center"
       role="dialog"
       aria-modal="true"
-      aria-label={`${item.title} — full page`}
+      aria-label={L('{title} — full page', { title: item.title })}
       onTouchStart={(e) => {
         const t = e.touches[0]
         touch.current = { x: t.clientX, y: t.clientY }
@@ -205,7 +207,7 @@ export function PageLightbox({
             <button
               type="button"
               onClick={onClose}
-              aria-label="Close"
+              aria-label={L('Close')}
               className="hidden h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-white/20 sm:inline-flex"
             >
               <X className="h-5 w-5" />
@@ -248,7 +250,7 @@ export function PageLightbox({
               <button
                 type="button"
                 onClick={() => step(-1)}
-                aria-label="Previous"
+                aria-label={L('Previous')}
                 className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-white/20 sm:hidden"
               >
                 <ChevronLeft className="h-6 w-6" />
@@ -266,7 +268,7 @@ export function PageLightbox({
               <button
                 type="button"
                 onClick={() => step(1)}
-                aria-label="Next"
+                aria-label={L('Next')}
                 className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-white/20 sm:hidden"
               >
                 <ChevronRight className="h-6 w-6" />
@@ -283,7 +285,7 @@ export function PageLightbox({
             <button
               type="button"
               onClick={onClose}
-              aria-label="Close"
+              aria-label={L('Close')}
               className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-white/20 sm:hidden"
             >
               <X className="h-6 w-6" />
@@ -299,12 +301,13 @@ export function PageLightbox({
 /** The desk's arrows: outside the page on a wide window, over its edge on a
  *  narrow one — never covering the middle of the resume being read. */
 function NavArrow({ side, onClick }: { side: 'left' | 'right'; onClick: () => void }) {
+  const L = useLabel()
   const Icon = side === 'left' ? ChevronLeft : ChevronRight
   return (
     <button
       type="button"
       onClick={onClick}
-      aria-label={side === 'left' ? 'Previous' : 'Next'}
+      aria-label={side === 'left' ? L('Previous') : L('Next')}
       className={cn(
         'absolute top-1/2 z-10 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-white/25 sm:inline-flex',
         side === 'left' ? 'left-0' : 'right-0'

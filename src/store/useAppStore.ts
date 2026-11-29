@@ -11,6 +11,8 @@ import {
   type AppSettings,
 } from '@/lib/storage'
 import type { ResumeDocument } from '@/types/document'
+import { asksForPersian } from '@/i18n/chip'
+import { loadLocale, translate, type Locale } from '@/i18n/core'
 
 type ToastKind = 'info' | 'success' | 'error'
 export interface Toast {
@@ -39,6 +41,16 @@ interface AppState {
 
 let toastSeq = 0
 
+/** The language saved on this device while the visit reads another one for
+ *  the visit only (a `?lang=fa` link); null when the visit reads the saved
+ *  one. A link is not the visitor's choice (any page can link here with
+ *  ?lang=fa), so only the chip, the footer link or a menu row saves one. */
+let savedLocale: Locale | null = null
+
+/** Each language switch asked for, numbered: a switch that finishes loading
+ *  after a later one was asked for is stale, and the later one wins. */
+let localeAsks = 0
+
 export const useAppStore = create<AppState>((set, get) => ({
   settings: { ...DEFAULT_SETTINGS },
   settingsLoaded: false,
@@ -53,9 +65,32 @@ export const useAppStore = create<AppState>((set, get) => ({
     // the landing page (needs zero documents) and the editor (loads its own
     // one by id). It fills in behind the first paint now, and the two
     // consumers (dashboard, landing) key on libraryLoaded.
-    const settings = await loadSettings()
+    let settings = await loadSettings()
+    let unavailable = false
+    // A link that asks for Persian (`?lang=fa`) switches the interface for
+    // this visit. The saved language stays what it was (savedLocale).
+    savedLocale = null
+    if (settings.locale !== 'fa' && typeof location !== 'undefined' && asksForPersian(location.search)) {
+      savedLocale = settings.locale
+      settings = { ...settings, locale: 'fa' }
+    }
+    // Persian is a chunk of its own (src/i18n/faPack.ts). A Persian session
+    // fetches it here, before the first paint, so it opens in Persian rather
+    // than flashing English; if the fetch fails this visit reads in English.
+    if (settings.locale !== 'en') {
+      try {
+        await loadLocale(settings.locale)
+      } catch {
+        // English for this visit only: the saved choice stays Persian (or
+        // what it was before a ?lang=fa link) for the next one.
+        savedLocale ??= settings.locale
+        settings = { ...settings, locale: 'en' }
+        unavailable = true
+      }
+    }
     set({ settings, settingsLoaded: true })
     get().applyAppearance()
+    if (unavailable) get().toast(translate('en', 'ui.persianUnavailable'), 'error')
     void loadAllDocs().then((library) => set({ library, libraryLoaded: true }))
   },
 
@@ -65,27 +100,57 @@ export const useAppStore = create<AppState>((set, get) => ({
   },
 
   updateSettings: async (patch) => {
+    // The words first, then the switch: the interface never shows a language
+    // whose dictionary is still on its way. A failed fetch leaves it as it
+    // was and says so, in English, the language that is here. A switch that
+    // a later one overtook while it loaded is dropped: the last choice wins.
+    if (patch.locale) {
+      const ask = ++localeAsks
+      try {
+        await loadLocale(patch.locale)
+      } catch {
+        if (ask === localeAsks) get().toast(translate('en', 'ui.persianUnavailable'), 'error')
+        return
+      }
+      if (ask !== localeAsks) {
+        const { locale: _stale, ...rest } = patch
+        if (!Object.keys(rest).length) return
+        patch = rest
+      } else {
+        // Chosen on purpose: this is the language to keep.
+        savedLocale = null
+      }
+    }
     const next: AppSettings = {
       ...get().settings,
       ...patch,
     }
     set({ settings: next })
     get().applyAppearance()
-    await saveSettings(next)
+    await saveSettings(savedLocale ? { ...next, locale: savedLocale } : next)
   },
 
-  /** Push the saved appearance onto the document: the dark class.
+  /** Push the saved appearance onto the document: the dark class, and the
+   *  interface's language with the direction that follows from it.
    *
-   *  The INTERFACE is left-to-right, always. Right-to-left is a property of a
-   *  RESUME (Design panel → Layout → Right-to-left), which mirrors that one
-   *  document's canvas and nothing else — see rtl-canvas.css. */
+   *  Persian is right-to-left, and `dir` on <html> is the ONLY switch this
+   *  needs: every logical utility in the codebase (ms/me, ps/pe, start/end,
+   *  text-start) and every flex row follows it. A RESUME's own direction stays
+   *  its own property (metadata.layout.rtl → the mirrored canvas), so a Persian
+   *  interface can still hold an English resume. */
   applyAppearance: () => {
     if (typeof document === 'undefined') return
-    const { theme } = get().settings
+    const { theme, locale } = get().settings
     const dark =
       theme === 'dark' ||
       (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches)
     document.documentElement.classList.toggle('dark', dark)
+    const language = locale === 'fa' ? 'fa' : 'en'
+    document.documentElement.lang = language
+    document.documentElement.dir = language === 'fa' ? 'rtl' : 'ltr'
+    // index.css keys the Persian face off this, so it must be set before the
+    // first paint of a Persian session (init() runs applyAppearance).
+    document.documentElement.dataset.locale = language
   },
 
   toast: (message, kind = 'info', action) => {

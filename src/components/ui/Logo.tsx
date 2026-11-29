@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { useLabel } from '@/i18n/labels'
 
 /** The CVAurum mark: an ink capital A whose corner folds over like a page,
  *  the fold catching gold. The ink is `currentColor`, so the same mark reads
@@ -24,8 +25,9 @@ export function LogoMark({ className = 'h-7 w-7' }: { className?: string }) {
 }
 
 export function Logo({ to = '/app', compact = false }: { to?: string; compact?: boolean }) {
+  const L = useLabel()
   return (
-    <Link to={to} className="flex items-center gap-2" aria-label="CVAurum home">
+    <Link to={to} className="flex items-center gap-2" aria-label={L('CVAurum home')}>
       <LogoMark className="h-7 w-7 shrink-0" />
       {!compact && (
         <span className="text-base font-semibold tracking-tight">

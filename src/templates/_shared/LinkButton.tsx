@@ -6,6 +6,7 @@ import { usePopoverA11y } from './popoverA11y'
 // any caller's. Threading a writer through ten call sites to avoid this line
 // bought nothing. The card only mounts in edit mode, so print never runs it.
 import { useResumeStore } from '@/store/useResumeStore'
+import { useLabel, verbatim, type Label } from '@/i18n/labels'
 
 /**
  * The link editor: a small chain button that opens a card naming the two
@@ -66,10 +67,11 @@ export function LinkButton({
   hint?: string
   /** Placeholder for the Shown as field, when the empty state has a specific
    *  meaning - a credential suggests Verify there. */
-  textPlaceholder?: string
+  textPlaceholder?: Label
   /** Whether links are live in the export (metadata.links.clickable). */
   clickable?: boolean
 }) {
+  const L = useLabel()
   const [at, setAt] = useState<{ top: number; left: number } | null>(null)
   const liveLinks = useResumeStore((s) => s.doc?.metadata.links?.clickable !== false)
   const setLiveLinks = (v: boolean) =>
@@ -102,14 +104,14 @@ export function LinkButton({
     setAt(null)
   }
 
-  const field = (name: string, value: string, set: (v: string) => void, placeholder: string, autoFocus = false) => (
+  const field = (name: Label, value: string, set: (v: string) => void, placeholder: Label, autoFocus = false) => (
     <label className="mb-1.5 block">
-      <span className="mb-0.5 block text-[11px] font-medium text-muted-foreground">{name}</span>
+      <span className="mb-0.5 block text-[11px] font-medium text-muted-foreground">{L(name)}</span>
       <input
         autoFocus={autoFocus}
         className="input h-7 w-full text-xs"
         value={value}
-        placeholder={placeholder}
+        placeholder={L(placeholder)}
         onChange={(e) => set(e.target.value)}
         // The text around this card is editable and handles its own keys, so
         // the field keeps them to itself - otherwise Enter here means "new
@@ -151,8 +153,8 @@ export function LinkButton({
           contentEditable={false}
           onMouseDown={stop}
           onClick={open}
-          aria-label={href ? `Edit the link on ${label}` : `Add a link to ${label}`}
-          title={href ? `Edit link: ${href}` : 'Add a link'}
+          aria-label={href ? L('Edit the link on {label}', { label }) : L('Add a link to {label}', { label })}
+          title={href ? L('Edit link: {href}', { href }) : L('Add a link')}
         >
           &#128279;
         </button>
@@ -164,7 +166,7 @@ export function LinkButton({
             <div
               ref={cardRef}
               role="dialog"
-              aria-label={`Link on ${label}`}
+              aria-label={L('Link on {label}', { label })}
               tabIndex={-1}
               className="fixed z-[61] w-64 rounded-lg border border-border bg-surface p-2 text-foreground shadow-float"
               style={{ top: at.top, left: at.left }}
@@ -173,13 +175,13 @@ export function LinkButton({
               {/* The two text fields stay together - they are the pair the
                   reader is comparing - and anything extra follows them. */}
               {onText ? field('Shown as', draftText, setDraftText, textPlaceholder ?? 'Words on the page', true) : null}
-              {field('Goes to', draft, setDraft, 'https://example.com', !onText)}
+              {field('Goes to', draft, setDraft, verbatim('https://example.com'), !onText)}
               {extra}
               <p className="mb-1.5 text-[10px] leading-snug text-muted-foreground">
                 {hint ??
                   (onText
-                    ? 'Leave "Shown as" empty to print the address itself.'
-                    : `Reads as "${text || label}" on the page.`)}
+                    ? L('Leave "Shown as" empty to print the address itself.')
+                    : L('Reads as "{text}" on the page.', { text: text || label }))}
               </p>
               {/* The clickable state lives HERE, where links are edited - it
                   used to exist only as a Design switch, so nothing at the link
@@ -194,14 +196,14 @@ export function LinkButton({
                   onChange={(e) => setLiveLinks(e.target.checked)}
                 />
                 <span>
-                  Clickable in the PDF and Word exports
-                  <span className="opacity-70"> - one setting for every link in this resume</span>
+                  {L('Clickable in the PDF and Word exports')}
+                  <span className="opacity-70"> {L('- one setting for every link in this resume')}</span>
                   {/* Only when a name is actually SET: keyed on the ability
                       to have one, this warned under an empty Shown as too. */}
                   {!liveLinks && draftText.trim() ? (
                     <span className="text-danger">
                       {'. '}
-                      With links off this name hides the address - clear "Shown as" to print the address itself.
+                      {L('With links off this name hides the address - clear "Shown as" to print the address itself.')}
                     </span>
                   ) : null}
                 </span>
@@ -213,7 +215,7 @@ export function LinkButton({
                   onMouseDown={stop}
                   onClick={commit}
                 >
-                  Apply
+                  {L('Apply')}
                 </button>
                 {/* Offered whenever removal MEANS something here, not only when a link
                     is currently set. A contact row keeps its display text after
@@ -227,7 +229,7 @@ export function LinkButton({
                     onMouseDown={stop}
                     onClick={remove}
                   >
-                    Remove
+                    {L('Remove')}
                   </button>
                 ) : null}
               </div>

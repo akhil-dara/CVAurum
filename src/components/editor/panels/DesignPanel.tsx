@@ -4,6 +4,7 @@ import type { HeadingStyle } from '@/types/metadata'
 import { useResumeStore } from '@/store/useResumeStore'
 import { cn, DATE_LANGUAGE_OPTIONS } from '@/lib/utils'
 import { Slider, Toggle, Segmented, Select, ColorField, FieldGroup } from '../fields/Controls'
+import { useLabel, verbatim, type Label, type LabelText } from '@/i18n/labels'
 import { TextField } from '../fields/Inputs'
 import { FontSelect } from '../fields/FontSelect'
 import { ArtBandRow, HEADER_STYLES, HeaderMini } from '@/templates/_shared/headerStyles'
@@ -22,6 +23,10 @@ import { justifiedBlocks } from '@/lib/pdf/looseLines'
 import { FootFields, KickerFields } from '@/templates/_shared/PageWordsFields'
 import { documentScript } from '@/lib/script'
 import { applyRtlSetup, setDatesLanguage, turnRtlOff, type PageScript } from '@/lib/rtlSetup'
+import { T } from '@/i18n/T'
+import { useT } from '@/i18n'
+import '@/i18n/enApp'
+import '@/i18n/enAts'
 
 /** Date languages written in Arabic script: offered only where the page is. */
 const ARABIC_SCRIPT_DATE_LANGUAGES = new Set(['fa', 'ar', 'ur'])
@@ -45,7 +50,7 @@ const BULLET_OPTIONS = [
  * no document default at all, which leaves every section on the template's
  * own - exactly what the gear's Auto means for one section.
  */
-const HEADING_STYLE_OPTIONS: { label: string; value: '' | HeadingStyle; title: string }[] = [
+const HEADING_STYLE_OPTIONS: { label: LabelText; value: '' | HeadingStyle; title: LabelText }[] = [
   { label: 'Auto', value: '', title: "The template's own heading style" },
   { label: 'Underline', value: 'underline', title: 'A rule under the title' },
   { label: 'Rule', value: 'rule-after', title: 'A rule running on after the words' },
@@ -62,7 +67,7 @@ const WEIGHT_LABELS = { bold: 'Bold', regular: 'Regular', light: 'Light' } as co
 
 /** The five element colours, each with the theme colour the base stylesheet
  *  derives it from while it is unset (a template may derive differently). */
-const ELEMENT_COLOR_ROWS: { key: ElementColorKey; label: string; from: 'primary' | 'text' | 'muted' }[] = [
+const ELEMENT_COLOR_ROWS: { key: ElementColorKey; label: LabelText; from: 'primary' | 'text' | 'muted' }[] = [
   { key: 'name', label: 'Name', from: 'text' },
   { key: 'headline', label: 'Headline', from: 'primary' },
   { key: 'headings', label: 'Section titles', from: 'primary' },
@@ -72,7 +77,7 @@ const ELEMENT_COLOR_ROWS: { key: ElementColorKey; label: string; from: 'primary'
 
 /** Where an entry's dates go: nowhere in particular, a left gutter of big
  *  years, or a right margin holding the date itself. */
-const META_COLUMNS: { label: string; value: 'none' | 'gutter' | 'margin' }[] = [
+const META_COLUMNS: { label: LabelText; value: 'none' | 'gutter' | 'margin' }[] = [
   { label: 'None', value: 'none' },
   { label: 'Gutter', value: 'gutter' },
   { label: 'Margin', value: 'margin' },
@@ -115,7 +120,7 @@ function MetaMini({ kind }: { kind: string }) {
 
 /** Where a section's title sits: over its content, or in a column of its
  *  own beside it. */
-const HEADING_PLACEMENTS: { label: string; value: 'above' | 'side' }[] = [
+const HEADING_PLACEMENTS: { label: Label; value: 'above' | 'side' }[] = [
   { label: 'Above', value: 'above' },
   { label: 'Beside', value: 'side' },
 ]
@@ -165,6 +170,7 @@ const PALETTES: { name: string; color: string }[] = [
 ]
 
 export function DesignPanel({ doc }: { doc: ResumeDocument }) {
+  const L = useLabel()
   const update = useResumeStore((s) => s.updateMetadata)
   const m = doc.metadata
   const twoCol = m.layout.columns === 2
@@ -328,9 +334,9 @@ note={notes[r.key]}
             }
           />
         ))}
-        <p className="-mt-1 text-[11px] text-muted-foreground">
-          Auto follows the template. A sidebar keeps its own text colour; a linked title keeps the title&apos;s.
-        </p>
+                  <p className="-mt-1 text-[11px] text-muted-foreground">
+            <T text="Auto follows the template. A sidebar keeps its own text colour; a linked title keeps the title's." />
+          </p>
       </FieldGroup>
 
       <FieldGroup title="Typography">
@@ -451,10 +457,10 @@ note={notes[r.key]}
               format={(v) => `${v.toFixed(2)}×`}
             />
           </div>
-          <p className="-mt-1 text-[11px] text-muted-foreground">Each as a multiple of the body size.</p>
+          <p className="-mt-1 text-[11px] text-muted-foreground"><T text="Each as a multiple of the body size." /></p>
         </div>
         <div>
-          <label className="label">Align</label>
+          <label className="label"><T text="Align" /></label>
           <Segmented
             value={m.typography.align ?? 'left'}
             options={[
@@ -468,13 +474,12 @@ note={notes[r.key]}
             }
           />
           <p className="-mt-1 text-[11px] text-muted-foreground">
-            Justified squares off the right edge of summaries and bullets. Headings, dates and the sidebar keep their
-            own edge.
+            <T text="Justified squares off the right edge of summaries and bullets. Headings, dates and the sidebar keep their own edge." />
           </p>
           {m.typography.align === 'justify' && <JustifyReport doc={doc} />}
         </div>
         <div>
-          <label className="label">Heading case</label>
+          <label className="label"><T text="Heading case" /></label>
           <Segmented
             value={m.typography.headingCase ?? 'auto'}
             options={[
@@ -497,10 +502,10 @@ note={notes[r.key]}
               })
             }
           />
-          <p className="-mt-1 text-[11px] text-muted-foreground">Auto follows the template.</p>
+          <p className="-mt-1 text-[11px] text-muted-foreground"><T text="Auto follows the template." /></p>
         </div>
         <div>
-          <label className="label">Name weight</label>
+          <label className="label"><T text="Name weight" /></label>
           <Segmented
             value={m.typography.nameWeight ?? 'auto'}
             options={[
@@ -517,7 +522,7 @@ note={notes[r.key]}
           />
         </div>
         <div>
-          <label className="label">Heading weight</label>
+          <label className="label"><T text="Heading weight" /></label>
           <Segmented
             value={m.typography.headingWeight ?? 'auto'}
             options={[
@@ -532,10 +537,12 @@ note={notes[r.key]}
               })
             }
           />
-          <p className="-mt-1 text-[11px] text-muted-foreground">Auto keeps the template's own weights.</p>
+          <p className="-mt-1 text-[11px] text-muted-foreground">
+            <T text="Auto keeps the template's own weights." />
+          </p>
         </div>
         <div>
-          <label className="label">Heading style</label>
+          <label className="label"><T text="Heading style" /></label>
           <div className="grid grid-cols-3 gap-1.5">
             {HEADING_STYLE_OPTIONS.map((s) => {
               const on = (m.typography.headingStyle ?? '') === s.value
@@ -543,7 +550,7 @@ note={notes[r.key]}
                 <button
                   key={s.value || 'auto'}
                   type="button"
-                  title={s.title}
+                  title={L(s.title)}
                   aria-pressed={on}
                   onClick={() =>
                     update((md) => {
@@ -562,14 +569,13 @@ note={notes[r.key]}
                       : 'border-border text-muted-foreground hover:border-primary/50 hover:text-foreground'
                   )}
                 >
-                  {s.label}
+                  {L(s.label)}
                 </button>
               )
             })}
           </div>
           <p className="-mt-1 text-[11px] text-muted-foreground">
-            How every section title is drawn, in one move. A section that picked its own in its Style sheet keeps it;
-            Auto hands them all back to the template.
+            <T text="How every section title is drawn, in one move. A section that picked its own in its Style sheet keeps it; Auto hands them all back to the template." />
           </p>
         </div>
         <Slider
@@ -584,7 +590,7 @@ note={notes[r.key]}
           format={(v) => `${v.toFixed(2)}×`}
         />
         <div>
-          <label className="label">Heading rule</label>
+          <label className="label"><T text="Heading rule" /></label>
           <Segmented
             value={m.typography.headingRuleWidth ? String(m.typography.headingRuleWidth) : 'auto'}
             options={[
@@ -600,11 +606,11 @@ note={notes[r.key]}
             }
           />
           <p className="-mt-1 text-[11px] text-muted-foreground">
-            The air under a section title, and the weight of its rule. Auto keeps the template's rule.
+            <T text="The air under a section title, and the weight of its rule. Auto keeps the template's rule." />
           </p>
         </div>
         <div>
-          <label className="label">Bullet style</label>
+          <label className="label"><T text="Bullet style" /></label>
           <div className="grid grid-cols-4 gap-1.5">
             {BULLET_OPTIONS.map(([val, glyph]) => (
               <button
@@ -665,11 +671,11 @@ note={notes[r.key]}
             />
           </div>
           <p className="-mt-1 text-[11px] text-muted-foreground">
-            How far bullets sit in, and the air between them.
+            <T text="How far bullets sit in, and the air between them." />
           </p>
         </div>
         <div>
-          <label className="label">Skill &amp; language level</label>
+          <label className="label"><T text="Skill & language level" /></label>
           <Segmented
             value={m.typography.proficiency}
             options={[
@@ -686,11 +692,11 @@ note={notes[r.key]}
             }
           />
           <p className="-mt-1 text-[11px] text-muted-foreground">
-            How the 0–5 rating on skills &amp; languages is shown.
+            <T text="How the 0–5 rating on skills & languages is shown." />
           </p>
         </div>
         <div>
-          <label className="label">Language level</label>
+          <label className="label"><T text="Language level" /></label>
           <Segmented
             value={m.layout.levelPlacement ?? 'end'}
             wrap
@@ -708,14 +714,14 @@ note={notes[r.key]}
             }
           />
           <p className="-mt-1 text-[11px] text-muted-foreground">
-            Where a language's level sits: in an aligned column, right after the language, as a small tag, all on one line, or each language as a card.
+            <T text="Where a language's level sits: in an aligned column, right after the language, as a small tag, all on one line, or each language as a card." />
           </p>
         </div>
       </FieldGroup>
 
       <FieldGroup title="Dates" defaultOpen={false}>
         <div>
-          <label className="label">Where dates sit</label>
+          <label className="label"><T text="Where dates sit" /></label>
           <Segmented
             wrap
             value={m.layout.dateAlign ?? 'right'}
@@ -732,17 +738,17 @@ note={notes[r.key]}
             }
           />
           <p className="-mt-0 text-[11px] text-muted-foreground">
-            For every section; a section's own Style sheet can still choose for itself. A date column in Layout takes precedence.
+            <T text="For every section; a section's own Style sheet can still choose for itself. A date column in Layout takes precedence." />
           </p>
         </div>
         <div>
-          <label className="label">Month</label>
+          <label className="label"><T text="Month" /></label>
           <Segmented
             value={m.dates?.month ?? 'short'}
             options={[
-              { value: 'short', label: 'Jan' },
-              { value: 'long', label: 'January' },
-              { value: 'numeric', label: '01' },
+              { value: 'short', label: verbatim('Jan') },
+              { value: 'long', label: verbatim('January') },
+              { value: 'numeric', label: verbatim('01') },
               { value: 'none', label: 'Year' },
             ]}
             onChange={(v) =>
@@ -752,18 +758,18 @@ note={notes[r.key]}
             }
           />
           <p className="-mt-0 text-[11px] text-muted-foreground">
-            How every date reads — on the page, in the PDF, in the Word file and in the ATS text.
+            <T text="How every date reads — on the page, in the PDF, in the Word file and in the ATS text." />
           </p>
         </div>
         <div>
-          <label className="label">Between dates</label>
+          <label className="label"><T text="Between dates" /></label>
           <Segmented
             value={m.dates?.separator ?? 'emdash'}
             options={[
-              { value: 'emdash', label: '—' },
-              { value: 'endash', label: '–' },
-              { value: 'hyphen', label: '-' },
-              { value: 'to', label: 'to' },
+              { value: 'emdash', label: verbatim('—') },
+              { value: 'endash', label: verbatim('–') },
+              { value: 'hyphen', label: verbatim('-') },
+              { value: 'to', label: verbatim('to') },
             ]}
             onChange={(v) =>
               update((md) => {
@@ -816,13 +822,13 @@ note={notes[r.key]}
           }
         />
         <p className="-mt-1 text-[11px] text-muted-foreground">
-          Month names and time-span words; the PDF declares this language too.
+          <T text="Month names and time-span words; the PDF declares this language too." />
         </p>
       </FieldGroup>
 
       <FieldGroup title="Layout">
         <div>
-          <label className="label">Header layout</label>
+          <label className="label"><T text="Header layout" /></label>
           <div className="flex flex-wrap gap-1.5">
             {HEADER_STYLES.map((h) => {
               const on = (m.layout.headerStyle ?? '') === h.value
@@ -830,7 +836,7 @@ note={notes[r.key]}
                 <button
                   key={h.value || 'auto'}
                   type="button"
-                  title={h.label}
+                  title={L(h.label)}
                   onClick={() =>
                     update((md) => {
                       md.layout.headerStyle = (h.value || undefined) as typeof md.layout.headerStyle
@@ -844,28 +850,28 @@ note={notes[r.key]}
                   <span
                     className={`text-[9px] font-medium leading-none ${on ? 'text-primary' : 'text-muted-foreground'}`}
                   >
-                    {h.label}
+                    {L(h.label)}
                   </span>
                 </button>
               )
             })}
           </div>
           <p className="-mt-0 text-[11px] text-muted-foreground">
-            How your name &amp; contacts compose — on top of any template.
+            <T text="How your name & contacts compose — on top of any template." />
           </p>
         </div>
         {(m.layout.headerStyle ?? getTemplate(m.template).header) === 'kicker' ? (
           <KickerFields doc={doc} editMeta={update} />
         ) : null}
         <div>
-          <label className="label">Numbers band</label>
+          <label className="label"><T text="Numbers band" /></label>
           <StatTilesEditor doc={doc} editMeta={update} />
           <p className="-mt-0 text-[11px] text-muted-foreground">
-            Which figures the band shows, in what order, with your own labels.
+            <T text="Which figures the band shows, in what order, with your own labels." />
           </p>
         </div>
         <div>
-          <label className="label">Art behind the header</label>
+          <label className="label"><T text="Art behind the header" /></label>
           <ArtBandRow
             value={m.theme.artBand ?? 'none'}
             onPick={(band) =>
@@ -875,12 +881,11 @@ note={notes[r.key]}
             }
           />
           <p className="-mt-0 text-[11px] text-muted-foreground">
-            A band of abstract art behind your name, washed in the page colour so the words still read. None is one tap
-            away.
+            <T text="A band of abstract art behind your name, washed in the page colour so the words still read. None is one tap away." />
           </p>
         </div>
         <div>
-          <label className="label">Meta column</label>
+          <label className="label"><T text="Meta column" /></label>
           <div className="flex flex-wrap gap-1.5">
             {META_COLUMNS.map((c) => {
               const on = (m.layout.metaColumn ?? 'none') === c.value
@@ -888,7 +893,7 @@ note={notes[r.key]}
                 <button
                   key={c.value}
                   type="button"
-                  title={c.label}
+                  title={L(c.label)}
                   onClick={() =>
                     update((md) => {
                       md.layout.metaColumn = c.value
@@ -902,18 +907,18 @@ note={notes[r.key]}
                   <span
                     className={`text-[9px] font-medium leading-none ${on ? 'text-primary' : 'text-muted-foreground'}`}
                   >
-                    {c.label}
+                    {L(c.label)}
                   </span>
                 </button>
               )
             })}
           </div>
           <p className="-mt-0 text-[11px] text-muted-foreground">
-            Give your dates a column: big years down the left, or the date itself out in the right margin.
+            <T text="Give your dates a column: big years down the left, or the date itself out in the right margin." />
           </p>
         </div>
         <div>
-          <label className="label">Headings</label>
+          <label className="label"><T text="Headings" /></label>
           <div className="flex flex-wrap gap-1.5">
             {HEADING_PLACEMENTS.map((h) => {
               const on = (m.layout.headingPlacement ?? 'above') === h.value
@@ -921,7 +926,7 @@ note={notes[r.key]}
                 <button
                   key={h.value}
                   type="button"
-                  title={h.label}
+                  title={L(h.label)}
                   onClick={() =>
                     update((md) => {
                       md.layout.headingPlacement = h.value
@@ -935,19 +940,19 @@ note={notes[r.key]}
                   <span
                     className={`text-[9px] font-medium leading-none ${on ? 'text-primary' : 'text-muted-foreground'}`}
                   >
-                    {h.label}
+                    {L(h.label)}
                   </span>
                 </button>
               )
             })}
           </div>
           <p className="-mt-0 text-[11px] text-muted-foreground">
-            Beside the content, a section title keeps to a column of its own on the left.
+            <T text="Beside the content, a section title keeps to a column of its own on the left." />
           </p>
         </div>
         {(m.layout.headingPlacement ?? 'above') === 'side' ? (
           <div>
-            <label className="label">Side heading style</label>
+            <label className="label"><T text="Side heading style" /></label>
             <Segmented
               value={m.layout.sideHeadingStyle ?? 'rail'}
               options={[
@@ -962,7 +967,7 @@ note={notes[r.key]}
               }
             />
             <p className="-mt-0 text-[11px] text-muted-foreground">
-              Rail runs a thin line between titles and content; Hanging hangs each title under a hairline; Tick marks it with a short accent stroke.
+              <T text="Rail runs a thin line between titles and content; Hanging hangs each title under a hairline; Tick marks it with a short accent stroke." />
             </p>
           </div>
         ) : null}
@@ -995,7 +1000,7 @@ note={notes[r.key]}
             }
           />
           <p className="mt-1 text-[11px] text-muted-foreground">
-            A running numeral before each section title — decoration only, never in the text a parser reads.
+            <T text="A running numeral before each section title — decoration only, never in the text a parser reads." />
           </p>
           {/* ...and in what figures. Not everyone who wants their sections
               counted wants the two-digit folio: the same switch now covers a
@@ -1004,7 +1009,7 @@ note={notes[r.key]}
               switch that is off would style nothing. */}
           {m.layout.sectionNumbers && (
             <div className="mt-2">
-              <label className="label">Numeral style</label>
+              <label className="label"><T text="Numeral style" /></label>
               {/* The styles and their figures come from the formatter that
                   draws them (sectionNumeral.ts), because the section Style
                   sheet offers the same four and two hand-written copies of
@@ -1051,11 +1056,11 @@ note={notes[r.key]}
             }
           />
           <p className="text-[11px] text-muted-foreground">
-            Drawn on every page of the PDF as decoration - never in the text a parser reads.
+            <T text="Drawn on every page of the PDF as decoration - never in the text a parser reads." />
           </p>
         </div>
         <div>
-          <label className="label">Columns</label>
+          <label className="label"><T text="Columns" /></label>
           <Segmented
             value={String(m.layout.columns) as '1' | '2'}
             options={[
@@ -1082,7 +1087,7 @@ note={notes[r.key]}
         {twoCol && (
           <>
             <div>
-              <label className="label">Sidebar position</label>
+              <label className="label"><T text="Sidebar position" /></label>
               <Segmented
                 value={m.layout.sidebar}
                 options={[
@@ -1143,7 +1148,7 @@ note={notes[r.key]}
           }
         />
         <div>
-          <label className="label">Contact line</label>
+          <label className="label"><T text="Contact line" /></label>
           <Segmented
             value={m.layout.contactStyle ?? 'inline'}
             options={[
@@ -1159,18 +1164,18 @@ note={notes[r.key]}
             }
           />
           <p className="-mt-0 text-[11px] text-muted-foreground">
-            Strip sets each detail under a small label (EMAIL, PHONE, LINKEDIN) in a ruled row; Pills gives each its own capsule.
+            <T text="Strip sets each detail under a small label (EMAIL, PHONE, LINKEDIN) in a ruled row; Pills gives each its own capsule." />
           </p>
         </div>
         <div>
-          <label className="label">Contact position</label>
+          <label className="label"><T text="Contact position" /></label>
           <Segmented
             value={m.layout.contactPlacement === 'sidebar' && !twoCol ? 'below' : (m.layout.contactPlacement ?? 'below')}
             options={[
               { value: 'below', label: 'Below name' },
               { value: 'beside', label: 'Beside' },
               { value: 'above', label: 'Above' },
-              ...(twoCol ? [{ value: 'sidebar' as const, label: 'Sidebar' }] : []),
+              ...(twoCol ? [{ value: 'sidebar' as const, label: 'Sidebar' as const }] : []),
             ]}
             onChange={(v) =>
               update((md) => {
@@ -1180,13 +1185,13 @@ note={notes[r.key]}
           />
           <p className="-mt-0 text-[11px] text-muted-foreground">
             {m.layout.contactPlacement === 'sidebar' && twoCol
-              ? 'At the top of the sidebar. The file reads the main column first, so parsers meet your contacts after it; Below name keeps them first.'
-              : 'Where your details sit around your name. The reading order stays name, headline, contacts.'}
+              ? L('At the top of the sidebar. The file reads the main column first, so parsers meet your contacts after it; Below name keeps them first.')
+              : L('Where your details sit around your name. The reading order stays name, headline, contacts.')}
           </p>
         </div>
         {m.layout.contactStyle === 'strip' && m.links?.display === 'full' ? (
           <div>
-            <label className="label">Whole links in the strip</label>
+            <label className="label"><T text="Whole links in the strip" /></label>
             <Segmented
               value={m.layout.contactLinks ?? 'ledger'}
               options={[
@@ -1202,22 +1207,22 @@ note={notes[r.key]}
             />
             <p className="-mt-0 text-[11px] text-muted-foreground">
               {m.layout.contactLinks === 'wrap'
-                ? 'Wrap breaks a long address at its slashes, and a parser reads a broken address as two pieces; Ledger and Two columns keep every address whole.'
-                : 'Ledger lists each link on its own row under the strip; Two columns gives each address room for one line.'}
+                ? L('Wrap breaks a long address at its slashes, and a parser reads a broken address as two pieces; Ledger and Two columns keep every address whole.')
+                : L('Ledger lists each link on its own row under the strip; Two columns gives each address room for one line.')}
             </p>
           </div>
         ) : null}
         <div>
-          <label className="label">Between contacts</label>
+          <label className="label"><T text="Between contacts" /></label>
           <Segmented
             value={m.layout.contactSeparator ?? 'none'}
             options={[
               { value: 'none', label: 'Space' },
-              { value: 'node', label: '●' },
-              { value: 'dot', label: '·' },
-              { value: 'pipe', label: '|' },
-              { value: 'slash', label: '/' },
-              { value: 'dash', label: '–' },
+              { value: 'node', label: verbatim('●') },
+              { value: 'dot', label: verbatim('·') },
+              { value: 'pipe', label: verbatim('|') },
+              { value: 'slash', label: verbatim('/') },
+              { value: 'dash', label: verbatim('–') },
             ]}
             onChange={(v) =>
               update((md) => {
@@ -1226,11 +1231,11 @@ note={notes[r.key]}
             }
           />
           <p className="-mt-0 text-[11px] text-muted-foreground">
-            What sits between inline contacts — on the page, in the PDF and in the Word file.
+            <T text="What sits between inline contacts — on the page, in the PDF and in the Word file." />
           </p>
         </div>
         <div>
-          <label className="label">Section icons</label>
+          <label className="label"><T text="Section icons" /></label>
           <Segmented
             wrap
             value={m.layout.sectionIconStyle ?? 'folio'}
@@ -1251,13 +1256,13 @@ note={notes[r.key]}
           />
         </div>
         <div>
-          <label className="label">Icon size</label>
+          <label className="label"><T text="Icon size" /></label>
           <Segmented
             value={m.layout.sectionIconSize ?? 'm'}
             options={[
-              { value: 's', label: 'S' },
-              { value: 'm', label: 'M' },
-              { value: 'l', label: 'L' },
+              { value: 's', label: verbatim('S') },
+              { value: 'm', label: verbatim('M') },
+              { value: 'l', label: verbatim('L') },
             ]}
             onChange={(v) =>
               update((md) => {
@@ -1278,7 +1283,7 @@ note={notes[r.key]}
         {(m.layout.showPhoto || m.layout.monogram) && (
           <>
             <div>
-              <label className="label">Photo shape</label>
+              <label className="label"><T text="Photo shape" /></label>
               <Segmented
                 value={m.layout.photoShape}
                 options={[
@@ -1294,11 +1299,11 @@ note={notes[r.key]}
                 }
               />
               <p className="-mt-0 text-[11px] text-muted-foreground">
-                Shape of the photo or monogram badge. Diamond turns the badge; a photo keeps square corners.
+                <T text="Shape of the photo or monogram badge. Diamond turns the badge; a photo keeps square corners." />
               </p>
             </div>
             <div>
-              <label className="label">Photo size</label>
+              <label className="label"><T text="Photo size" /></label>
               <Segmented
                 value={m.layout.photoSize}
                 options={[
@@ -1314,7 +1319,7 @@ note={notes[r.key]}
               />
             </div>
             <div>
-              <label className="label">Photo position</label>
+              <label className="label"><T text="Photo position" /></label>
               <Segmented
                 value={m.layout.photoAlign}
                 options={[
@@ -1340,12 +1345,12 @@ note={notes[r.key]}
 
       <FieldGroup title="Page">
         <div>
-          <label className="label">Page size</label>
+          <label className="label"><T text="Page size" /></label>
           <Segmented
             value={m.page.format}
             options={[
-              { value: 'A4', label: 'A4' },
-              { value: 'Letter', label: 'US Letter' },
+              { value: 'A4', label: verbatim('A4') },
+              { value: 'Letter', label: verbatim('US Letter') },
             ]}
             onChange={(v) =>
               update((md) => {
@@ -1376,14 +1381,13 @@ note={notes[r.key]}
           }
         />
         <p className="-mt-1 text-[11px] text-muted-foreground">
-          Moves a whole entry to the next page instead of breaking one across it; any section can decide for itself in
-          its Style sheet.
+          <T text="Moves a whole entry to the next page instead of breaking one across it; any section can decide for itself in its Style sheet." />
         </p>
       </FieldGroup>
 
       <FieldGroup title="Links" defaultOpen={false}>
         <div>
-          <label className="label">Link style</label>
+          <label className="label"><T text="Link style" /></label>
           <Segmented
             value={m.links?.style ?? 'tag'}
             options={[
@@ -1398,11 +1402,10 @@ note={notes[r.key]}
           />
         </div>
         <p className="-mt-1 text-[11px] text-muted-foreground">
-          Tag sets named links (a project&apos;s Portfolio, a credential&apos;s Verify) in a small paper tag; Plain
-          prints the bare word. Contact links are never tagged.
+          <T text="Tag sets named links (a project's Portfolio, a credential's Verify) in a small paper tag; Plain prints the bare word. Contact links are never tagged." />
         </p>
         <div>
-          <label className="label">Show URLs as</label>
+          <label className="label"><T text="Show URLs as" /></label>
           <Segmented
             value={m.links?.display ?? 'pretty'}
             options={[
@@ -1418,8 +1421,7 @@ note={notes[r.key]}
           />
         </div>
         <p className="-mt-1 text-[11px] text-muted-foreground">
-          Tidy drops https://, Full shows the address exactly as entered, Short keeps just the handle. How a link
-          reads is separate from whether it is clickable - the toggle below decides that.
+          <T text="Tidy drops https://, Full shows the address exactly as entered, Short keeps just the handle. How a link reads is separate from whether it is clickable - the toggle below decides that." />
         </p>
         <Toggle
           label="Clickable links (PDF and Word)"
@@ -1455,12 +1457,13 @@ note={notes[r.key]}
  * the faces and dates the author now has stay theirs.
  */
 function RtlSwitch({ doc, script }: { doc: ResumeDocument; script: PageScript }) {
+  const t = useT()
   const update = useResumeStore((s) => s.updateMetadata)
   if (!script.arabic && !doc.metadata.layout.rtl) return null
   return (
     <div>
       <Toggle
-        label="Right-to-left (RTL)"
+        label={verbatim(t('design.rtl'))}
         checked={doc.metadata.layout.rtl}
         onChange={(v) =>
           update((md) => {
@@ -1470,13 +1473,14 @@ function RtlSwitch({ doc, script }: { doc: ResumeDocument; script: PageScript })
         }
       />
       <p className="mt-1 text-[11px] leading-snug text-muted-foreground">
-        Mirrors the page for Persian and Arabic. Dates, columns and bullets follow.
+        {t('design.rtlNote')}
       </p>
     </div>
   )
 }
 
 function PrintedSizeNote({ doc }: { doc: ResumeDocument }) {
+  const t = useT()
   const result = useEditorStore((s) => s.fitResult)
   const updateDoc = useResumeStore((s) => s.updateDoc)
   if (!doc.metadata.page.autoFit || !result) return null
@@ -1486,7 +1490,10 @@ function PrintedSizeNote({ doc }: { doc: ResumeDocument }) {
   const p = (x: number) => `${Math.round(x * 10) / 10}pt`
   return (
     <p className="-mt-1 text-[11px] leading-snug text-muted-foreground" data-testid="printed-size-note">
-      Printing at {p(body)}: Magic fit {body < set ? 'shrank' : 'enlarged'} it to reach {result.pages} page{result.pages === 1 ? '' : 's'}.{' '}
+      {t(body < set ? 'design.printingShrank' : 'design.printingEnlarged', {
+        body: p(body),
+        pages: t(result.pages === 1 ? 'fit.pageOne' : 'fit.pagesMany', { n: result.pages }),
+      })}{' '}
       <button
         type="button"
         className="font-medium text-primary underline-offset-2 hover:underline"
@@ -1496,7 +1503,7 @@ function PrintedSizeNote({ doc }: { doc: ResumeDocument }) {
           })
         }
       >
-        Print at {p(set)}
+        {t('design.printAt', { pt: p(set) })}
       </button>
     </p>
   )
@@ -1507,6 +1514,7 @@ function PrintedSizeNote({ doc }: { doc: ResumeDocument }) {
  *  design's own values. The sliders below stay; a page tuned by hand reads
  *  as custom. */
 function DensityChoice() {
+  const L = useLabel()
   const m = useResumeStore((s) => s.doc?.metadata)
   const update = useResumeStore((s) => s.updateMetadata)
   if (!m) return null
@@ -1514,7 +1522,7 @@ function DensityChoice() {
   const level = densityOf(m, defaults)
   return (
     <div className="space-y-1.5">
-      <label className="label">Density</label>
+      <label className="label"><T text="Density" /></label>
       <Segmented<Density>
         value={level === 'custom' ? ('' as Density) : level}
         options={[
@@ -1525,9 +1533,7 @@ function DensityChoice() {
         onChange={(v) => update((md) => applyDensity(md, v, defaults))}
       />
       <p className="text-[11px] leading-snug text-muted-foreground">
-        {level === 'custom'
-          ? 'Custom: tuned by hand below. Pick one to set text size, line height, spacing and margins together.'
-          : 'Sets text size, line height, spacing and margins together, from this design’s own. Fine-tune any of them below.'}
+        {level === 'custom' ? L('Custom: tuned by hand below. Pick one to set text size, line height, spacing and margins together.') : L('Sets text size, line height, spacing and margins together, from this design’s own. Fine-tune any of them below.')}
       </p>
     </div>
   )
@@ -1541,6 +1547,7 @@ function DensityChoice() {
  * the canvas settles from an edit; nothing here changes the document.
  */
 function JustifyReport({ doc }: { doc: ResumeDocument }) {
+  const t = useT()
   const [state, setState] = useState<{ ragged: number; total: number; chars: number } | null>(null)
   useEffect(() => {
     const t = setTimeout(() => {
@@ -1573,15 +1580,14 @@ function JustifyReport({ doc }: { doc: ResumeDocument }) {
       {state.ragged > 0 && (
         <p>
           <span className="font-medium text-foreground">
-            {state.ragged} of {state.total} paragraphs set flush-left:
+            {t('design.justifyCount', { n: state.ragged, total: state.total })}
           </span>{' '}
-          justified, their spaces opened past twice a normal space. The page and the PDF match.
+          <T text="justified, their spaces opened past twice a normal space. The page and the PDF match." />
         </p>
       )}
       {long && (
         <p className={state.ragged ? 'mt-1' : undefined}>
-          Lines run about {state.chars} characters; justified text spaces evenly at 65–75. A larger text size or wider
-          margins shorten them.
+          {t('design.justifyLong', { chars: state.chars })}
         </p>
       )}
     </div>

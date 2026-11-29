@@ -58,6 +58,12 @@ export function isStrictLayout(t: TemplateConfig): boolean {
   return t.atsSafe && t.tags.includes(STRICT_TAG)
 }
 
+/** A tag's words as the chips write them ('two-column' → "Two column"), in
+ *  the type as well: so a chip that translates its tag is held to the label
+ *  table (src/i18n/labelTable.ts) at compile time, tag by tag. */
+type SpacedOut<S extends string> = S extends `${infer A}-${infer B}` ? `${A} ${SpacedOut<B>}` : S
+export type TagWords<S extends string> = Capitalize<SpacedOut<S>>
+
 /**
  * The chips to offer, derived from the registry rather than a hand-kept list -
  * a template added with a new tag gets a chip for free. Ordered by how many

@@ -111,6 +111,7 @@ const raf2 = () =>
  * overlay it covered the resume header and repainted badly while scrolling.
  */
 function BlankCanvasTip({ doc }: { doc: ResumeDocument }) {
+  const L = useLabel()
   const [dismissed, setDismissed] = useState(() => {
     try {
       return !!localStorage.getItem('cvaurum:canvas-tip')
@@ -152,11 +153,16 @@ function BlankCanvasTip({ doc }: { doc: ResumeDocument }) {
       <div className="flex w-full max-w-[210mm] items-start gap-2.5 rounded-xl border border-primary/25 bg-primary/5 px-3.5 py-2.5 text-xs leading-relaxed text-foreground">
         <PencilLine className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" aria-hidden />
         <span className="min-w-0">
-          Click any <strong>gray hint</strong> on the page to type there — only what you fill in prints. Type{' '}
-          <kbd className="rounded border border-border bg-muted px-1 font-mono text-[11px]">/</kbd> inside a bullet for
-          quick inserts, and hover a section for its <strong>Style</strong> button.
+          <Sentence
+            text={L('Click any {hint} on the page to type there — only what you fill in prints. Type {slash} inside a bullet for quick inserts, and hover a section for its {style} button.')}
+            values={{
+              hint: <strong>{L('gray hint')}</strong>,
+              slash: <kbd className="rounded border border-border bg-muted px-1 font-mono text-[11px]">/</kbd>,
+              style: <strong>{L('Style')}</strong>,
+            }}
+          />
         </span>
-        <button className="btn-icon h-6 w-6 shrink-0" onClick={close} aria-label="Dismiss tip" title="Got it">
+        <button className="btn-icon h-6 w-6 shrink-0" onClick={close} aria-label={L('Dismiss tip')} title={L('Got it')}>
           ✕
         </button>
       </div>
@@ -245,7 +251,12 @@ function pinLabel(doc: ResumeDocument, pin: PageBreakPin): string {
   return title ? htmlToText(title) : section
 }
 
+import { T } from '@/i18n/T'
+import { useLabel } from '@/i18n/labels'
+import { Sentence } from '@/i18n/Sentence'
+
 export function ResumePreview({ doc }: { doc: ResumeDocument }) {
+  const L = useLabel()
   const zoom = useEditorStore((s) => s.zoom)
   const fitToWidth = useEditorStore((s) => s.autoFit)
   const atsView = useEditorStore((s) => s.atsView)
@@ -1080,7 +1091,7 @@ export function ResumePreview({ doc }: { doc: ResumeDocument }) {
           <div data-tour="checks" className="flex justify-end px-3 pb-2 pt-3">
             <div
               role="group"
-              aria-label="Page checks"
+              aria-label={L('Page checks')}
               className="flex max-w-full items-stretch divide-x divide-border overflow-hidden rounded-full border border-border bg-surface/95 shadow-float backdrop-blur"
             >
               <ContrastChip />
@@ -1100,13 +1111,16 @@ export function ResumePreview({ doc }: { doc: ResumeDocument }) {
             <div className="pointer-events-auto flex items-center gap-2 rounded-full border border-primary/30 bg-surface/95 py-1 ps-3 pe-1 text-xs font-medium text-foreground shadow-float backdrop-blur">
               <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden />
               <span className="whitespace-nowrap">
-                Exact PDF preview<span className="hidden sm:inline"> — this is precisely what exports</span>
+                <T text="Exact PDF preview" />
+                <span className="hidden sm:inline">
+                  <T text=" — this is precisely what exports" />
+                </span>
               </span>
               <button
                 className="rounded-full bg-primary px-2.5 py-0.5 text-[11px] font-semibold text-primary-foreground transition hover:brightness-110"
                 onClick={() => useEditorStore.getState().setPreviewExact(false)}
               >
-                Back to editing
+                <T text="Back to editing" />
               </button>
             </div>
           </div>
@@ -1124,7 +1138,13 @@ export function ResumePreview({ doc }: { doc: ResumeDocument }) {
           ) : (
           <>
           {/* reserves scaled space */}
-          <div style={{ width: pageW * effectiveZoom, height: sheetH * effectiveZoom }}>
+          {/* The reserving box is laid out left-to-right whatever the interface
+              runs: its child is the FULL page width, scaled about its top-left
+              corner, so in a right-to-left interface the child started at the
+              box's right edge and spilled its whole unscaled width to the left -
+              the sheet sat 102px off and slid under the side panel (2026-11-16
+              report). The page inside keeps its own dir. */}
+          <div style={{ width: pageW * effectiveZoom, height: sheetH * effectiveZoom, direction: 'ltr' }}>
             <div
               className="relative rounded-[2px] bg-white shadow-page"
               style={{
@@ -1228,6 +1248,7 @@ export function ResumePreview({ doc }: { doc: ResumeDocument }) {
  * menu's Redo. Always visible rather than revealed on hover; 40px targets.
  */
 function CanvasZoom({ effectiveZoom, fitZoom }: { effectiveZoom: number; fitZoom: number }) {
+  const L = useLabel()
   const autoFit = useEditorStore((s) => s.autoFit)
   const setZoom = useEditorStore((s) => s.setZoom)
   const setAutoFit = useEditorStore((s) => s.setAutoFit)
@@ -1247,18 +1268,18 @@ function CanvasZoom({ effectiveZoom, fitZoom }: { effectiveZoom: number; fitZoom
         data-testid="canvas-zoom"
         className="pointer-events-auto flex items-center gap-0.5 rounded-full border border-border bg-surface/95 p-1 shadow-float backdrop-blur"
       >
-        <button className={btn} onClick={() => step(-1)} disabled={effectiveZoom <= 0.401} aria-label="Zoom out" title="Zoom out">
+        <button className={btn} onClick={() => step(-1)} disabled={effectiveZoom <= 0.401} aria-label={L('Zoom out')} title={L('Zoom out')}>
           <ZoomOut className="h-[18px] w-[18px]" />
         </button>
         <button
           className="flex h-10 min-w-[46px] items-center justify-center rounded-full px-1 text-xs font-semibold tabular-nums text-foreground transition active:bg-muted"
           onClick={() => setAutoFit(true)}
-          aria-label="Fit to width"
-          title="Fit to width"
+          aria-label={L('Fit to width')}
+          title={L('Fit to width')}
         >
           {fitted ? <Maximize className="h-[18px] w-[18px]" /> : `${Math.round(effectiveZoom * 100)}%`}
         </button>
-        <button className={btn} onClick={() => step(1)} disabled={effectiveZoom >= 2.999} aria-label="Zoom in" title="Zoom in">
+        <button className={btn} onClick={() => step(1)} disabled={effectiveZoom >= 2.999} aria-label={L('Zoom in')} title={L('Zoom in')}>
           <ZoomIn className="h-[18px] w-[18px]" />
         </button>
       </div>

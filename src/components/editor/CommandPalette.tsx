@@ -19,6 +19,10 @@ import { useResumeStore } from '@/store/useResumeStore'
 import { useEditorStore } from '@/store/useEditorStore'
 import { useAppStore } from '@/store/useAppStore'
 import { runPdfExport } from '@/lib/pdf/exportFlow'
+import { switchLanguage } from '@/components/ui/LanguageToggle'
+import { LOCALE_NAME, useLocale, useT, type Locale } from '@/i18n'
+import '@/i18n/enApp'
+import { useLabel } from '@/i18n/labels'
 
 interface Cmd {
   id: string
@@ -52,6 +56,20 @@ function readRecent(): string[] {
     return []
   }
 }
+/** The interface-language switch, named for the language it switches TO and
+ *  written in that language, as the footer link is. "persian" and "farsi"
+ *  find it through the hint. */
+export function languageCommand(locale: Locale): Cmd {
+  const next: Locale = locale === 'fa' ? 'en' : 'fa'
+  return {
+    id: 'language',
+    group: 'App',
+    label: `Language: ${LOCALE_NAME[next]}`,
+    hint: next === 'fa' ? 'switch the interface to Persian (Farsi)' : 'switch the interface to English',
+    run: () => void switchLanguage(),
+  }
+}
+
 function rememberRecent(id: string) {
   try {
     const next = [id, ...readRecent().filter((r) => r !== id)].slice(0, 5)
@@ -81,11 +99,14 @@ function reachSection(key: string, where: 'first' | 'last') {
 }
 
 export function CommandPalette({ doc }: { doc: ResumeDocument }) {
+  const L = useLabel()
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState('')
   const [sel, setSel] = useState(0)
   const inputRef = useRef<HTMLInputElement>(null)
   const listRef = useRef<HTMLDivElement>(null)
+  const locale = useLocale()
+  const tr = useT()
 
   // Global keybind (and a custom event so buttons can open it too).
   useEffect(() => {
@@ -254,8 +275,8 @@ export function CommandPalette({ doc }: { doc: ResumeDocument }) {
       cmds.push({
         id: 'rtl',
         group: 'View',
-        label: 'Right-to-left page',
-        hint: on ? 'on: turn off' : 'mirror the page right to left',
+        label: tr('palette.rtl'),
+        hint: tr(on ? 'palette.rtlOn' : 'palette.rtlOff'),
         run: () =>
           updateMetadata((m) => {
             if (on) turnRtlOff(m)
@@ -275,9 +296,10 @@ export function CommandPalette({ doc }: { doc: ResumeDocument }) {
         app.updateSettings({ theme: next })
       },
     })
+    cmds.push(languageCommand(locale))
 
     return cmds
-  }, [doc])
+  }, [doc, locale, tr])
 
   // Opens on what was used last and the actions people come here for; a
   // query ranks word-start matches first (src/lib/paletteRank.ts).
@@ -295,7 +317,7 @@ export function CommandPalette({ doc }: { doc: ResumeDocument }) {
 
   if (!open) return null
   return createPortal(
-    <div className="fixed inset-0 z-[85]" role="dialog" aria-modal="true" aria-label="Command palette">
+    <div className="fixed inset-0 z-[85]" role="dialog" aria-modal="true" aria-label={L('Command palette')}>
       <div className="absolute inset-0 bg-black/50" onClick={() => setOpen(false)} />
       <div className="absolute left-1/2 top-[12vh] w-[min(38rem,calc(100vw-2rem))] -translate-x-1/2 overflow-hidden rounded-2xl border border-border bg-surface shadow-float">
         <div className="flex items-center gap-2 border-b border-border px-4">
@@ -309,19 +331,19 @@ export function CommandPalette({ doc }: { doc: ResumeDocument }) {
               if (e.key === 'ArrowUp') { e.preventDefault(); setSel((s) => Math.max(s - 1, 0)) }
               if (e.key === 'Enter') { e.preventDefault(); runSel(sel) }
             }}
-            placeholder="Type a command or a section — template, font, accent, export…"
+            placeholder={L('Type a command or a section — template, font, accent, export…')}
             role="combobox"
             aria-expanded="true"
             aria-controls="palette-list"
             aria-activedescendant={results[sel] ? `palette-opt-${sel}` : undefined}
             aria-autocomplete="list"
             className="h-12 w-full bg-transparent text-sm outline-none placeholder:text-muted-foreground"
-            aria-label="Search commands"
+            aria-label={L('Search commands')}
           />
           <kbd className="rounded border border-border px-1.5 py-0.5 text-[11px] text-muted-foreground">Esc</kbd>
         </div>
-        <div ref={listRef} id="palette-list" role="listbox" aria-label="Commands" className="max-h-[46vh] overflow-y-auto overscroll-contain p-1.5">
-          {results.length === 0 && <div className="px-3 py-6 text-center text-sm text-muted-foreground">No matching command.</div>}
+        <div ref={listRef} id="palette-list" role="listbox" aria-label={L('Commands')} className="max-h-[46vh] overflow-y-auto overscroll-contain p-1.5">
+          {results.length === 0 && <div className="px-3 py-6 text-center text-sm text-muted-foreground">{L('No matching command.')}</div>}
           {results.map((c, i) => (
             <button
               key={c.id}

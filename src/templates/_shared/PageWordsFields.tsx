@@ -5,6 +5,9 @@ import { useState } from 'react'
 import { X } from 'lucide-react'
 import { Segmented, Toggle } from '@/components/editor/fields/Controls'
 import { pageFootText, type PageNumberStyle } from '@/lib/pageWords'
+import { translate, type Locale } from '@/i18n/core'
+import { useLocale, useT } from '@/i18n'
+import { verbatim, type Label, useLabel } from '@/i18n/labels'
 
 type EditMeta = (recipe: (m: Metadata) => void) => void
 
@@ -27,6 +30,8 @@ const FOOT_MAX = 60
  * defaults" puts the document's own words back.
  */
 export function KickerFields({ doc, editMeta, compact }: { doc: ResumeDocument; editMeta: EditMeta; compact?: boolean }) {
+  const L = useLabel()
+  const t = useT()
   const k = doc.metadata.layout.kicker
   const shown = k?.show !== false
   const defaults = kickerWords(undefined, doc.content.basics, furnitureYear(doc.updatedAt))
@@ -45,14 +50,14 @@ export function KickerFields({ doc, editMeta, compact }: { doc: ResumeDocument; 
         <>
           <div className="flex gap-1.5">
             <input
-              aria-label="Words on the left"
+              aria-label={L('Words on the left')}
               className={input}
               maxLength={KICKER_MAX}
               value={k?.left ?? defaults.left}
               onChange={(e) => set({ left: e.target.value })}
             />
             <input
-              aria-label="Words on the right"
+              aria-label={L('Words on the right')}
               className={input}
               maxLength={KICKER_MAX}
               value={k?.right ?? defaults.right}
@@ -69,22 +74,22 @@ export function KickerFields({ doc, editMeta, compact }: { doc: ResumeDocument; 
                 })
               }
             >
-              Use the defaults
+              {t('foot.useDefaults')}
             </button>
           ) : null}
         </>
       ) : null}
       <p className="text-[11px] text-muted-foreground">
-        Decoration only — your own words, never read by an ATS. Empty a side to leave it blank.
+        {t('foot.kickerNote')}
       </p>
     </div>
   )
 }
 
-const NUMBER_OPTIONS: { value: PageNumberStyle; label: string }[] = [
-  { value: 'slash', label: '1 / 2' },
-  { value: 'of', label: 'Page 1 of 2' },
-  { value: 'plain', label: '1' },
+const NUMBER_OPTIONS: { value: PageNumberStyle; label: Label }[] = [
+  { value: 'slash', label: verbatim('1 / 2') },
+  { value: 'of', label: verbatim('Page 1 of 2') },
+  { value: 'plain', label: verbatim('1') },
   { value: 'none', label: 'None' },
 ]
 
@@ -104,16 +109,18 @@ export function FootFields({
   pages?: number
   onRemove?: () => void
 }) {
+  const t = useT()
+  const locale = useLocale()
   const l = doc.metadata.layout
   const style = l.pageFootNumber ?? 'slash'
   return (
     <div className="flex flex-col gap-2">
       <div>
-        <label className="label">Words</label>
+        <label className="label">{t('foot.words')}</label>
         <FootLabelField doc={doc} editMeta={editMeta} />
       </div>
       <div>
-        <label className="label">Page number</label>
+        <label className="label">{t('foot.pageNumber')}</label>
         <Segmented
           value={style}
           options={NUMBER_OPTIONS}
@@ -126,11 +133,11 @@ export function FootFields({
           }
         />
         <p className="mt-1 text-[11px] text-muted-foreground" data-foot-number-status="">
-          {footNumberStatus(style, pages)}
+          {footNumberStatus(style, pages, locale)}
         </p>
       </div>
       <div>
-        <label className="label">Place</label>
+        <label className="label">{t('foot.place')}</label>
         <Segmented
           value={l.pageFootAlign ?? 'split'}
           options={[
@@ -153,10 +160,10 @@ export function FootFields({
           })
         }
       />
-      <p className="text-[11px] text-muted-foreground">Decoration only: an ATS never reads the foot.</p>
+      <p className="text-[11px] text-muted-foreground">{t('foot.decoration')}</p>
       {onRemove ? (
         <button type="button" className="btn-ghost h-9 justify-center text-danger phone:h-11" onClick={onRemove}>
-          Remove the foot
+          {t('foot.remove')}
         </button>
       ) : null}
     </div>
@@ -164,23 +171,29 @@ export function FootFields({
 }
 
 /** Whether - and how - this resume prints its page numbers, in words. */
-export function footNumberStatus(style: PageNumberStyle, pages?: number): string {
-  if (style === 'none') return 'No page number.'
-  if (!pages || pages < 2) return 'One page, so no number prints yet. It appears on every page once there is a second.'
-  return `Prints on all ${pages} pages: ${pageFootText(1, pages, style)} … ${pageFootText(pages, pages, style)}.`
+export function footNumberStatus(style: PageNumberStyle, pages?: number, locale: Locale = 'en'): string {
+  if (style === 'none') return translate(locale, 'foot.noneNumber')
+  if (!pages || pages < 2) return translate(locale, 'foot.onePage')
+  return translate(locale, 'foot.allPages', {
+    pages,
+    first: pageFootText(1, pages, style),
+    last: pageFootText(pages, pages, style),
+  })
 }
 
 /** The words at the left of the foot: the name until the author writes
  *  their own, and nothing at all once they remove them. */
 export function FootLabelField({ doc, editMeta }: { doc: ResumeDocument; editMeta: EditMeta }) {
+  const L = useLabel()
   const label = doc.metadata.layout.pageFootLabel
   // What is being typed: an emptied field is a word being retyped, not the
   // words removed - that happens on leaving it empty, or on the cross.
+  const t = useT()
   const [draft, setDraft] = useState<string | null>(null)
   if (label === '') {
     return (
       <div className="flex items-center justify-between gap-2">
-        <span className="text-sm text-muted-foreground">None - the number stands alone</span>
+        <span className="text-sm text-muted-foreground">{t('foot.noLabel')}</span>
         <button
           type="button"
           className="text-[11px] font-medium text-primary hover:underline"
@@ -190,7 +203,7 @@ export function FootLabelField({ doc, editMeta }: { doc: ResumeDocument; editMet
             })
           }
         >
-          Add your name
+          {t('foot.addName')}
         </button>
       </div>
     )
@@ -199,7 +212,7 @@ export function FootLabelField({ doc, editMeta }: { doc: ResumeDocument; editMet
     <div className="flex flex-col gap-1">
       <div className="flex items-center gap-1.5">
         <input
-          aria-label="Words at the foot of each page"
+          aria-label={L('Words at the foot of each page')}
           className="input min-w-0 flex-1 phone:h-10"
           maxLength={FOOT_MAX}
           value={draft ?? label ?? doc.content.basics.name ?? ''}
@@ -222,8 +235,8 @@ export function FootLabelField({ doc, editMeta }: { doc: ResumeDocument; editMet
         <button
           type="button"
           className="grid h-8 w-8 shrink-0 place-items-center rounded-md border border-border text-muted-foreground hover:text-danger phone:h-10 phone:w-10"
-          aria-label="Remove the words from the foot"
-          title="Remove the words from the foot"
+          aria-label={L('Remove the words from the foot')}
+          title={L('Remove the words from the foot')}
           onClick={() =>
             editMeta((m) => {
               m.layout.pageFootLabel = ''
@@ -243,7 +256,7 @@ export function FootLabelField({ doc, editMeta }: { doc: ResumeDocument; editMet
             })
           }
         >
-          Use your name
+          {t('foot.useYourName')}
         </button>
       ) : null}
     </div>

@@ -3,8 +3,10 @@
  * Design panel picker and the on-canvas header gear, so users always SEE what
  * each layout looks like before picking it.
  */
+import type { LabelText } from '@/i18n/labelTable'
+import { useLabel } from '@/i18n/labels'
 
-export const HEADER_STYLES: { label: string; value: string }[] = [
+export const HEADER_STYLES: { label: LabelText; value: string }[] = [
   { label: 'Auto', value: '' },
   { label: 'Classic', value: 'standard' },
   { label: 'Centered', value: 'centered' },
@@ -24,7 +26,7 @@ export const HEADER_STYLES: { label: string; value: string }[] = [
  * composed - the canvas gear and the Design panel both draw this list, so a
  * phone reaches every one of them.
  */
-export const ART_BANDS: { label: string; value: string }[] = [
+export const ART_BANDS: { label: LabelText; value: string }[] = [
   { label: 'None', value: 'none' },
   { label: 'Navy gold', value: 'navy-gold' },
   { label: 'Terracotta', value: 'terracotta' },
@@ -142,8 +144,9 @@ export function ArtMini({ kind }: { kind: string }) {
  * choice the canvas offers - there is no editable canvas on a phone.
  */
 export function ArtBandRow({ value, onPick }: { value: string; onPick: (band: string) => void }) {
+  const L = useLabel()
   return (
-    <div className="flex flex-wrap gap-1.5" role="radiogroup" aria-label="Art behind the header">
+    <div className="flex flex-wrap gap-1.5" role="radiogroup" aria-label={L('Art behind the header')}>
       {ART_BANDS.map((a) => {
         const on = (value || 'none') === a.value
         return (
@@ -152,7 +155,7 @@ export function ArtBandRow({ value, onPick }: { value: string; onPick: (band: st
             type="button"
             role="radio"
             aria-checked={on}
-            title={a.label}
+            title={L(a.label)}
             onClick={() => onPick(a.value)}
             className={`flex w-[64px] flex-col items-center gap-1 rounded-lg border p-1.5 transition ${on ? 'border-primary bg-primary/10 ring-1 ring-primary' : 'border-border bg-surface hover:border-primary/50'}`}
           >
@@ -160,7 +163,7 @@ export function ArtBandRow({ value, onPick }: { value: string; onPick: (band: st
               <ArtMini kind={a.value} />
             </span>
             <span className={`text-center text-[11px] font-medium leading-tight ${on ? 'text-primary' : 'text-muted-foreground'}`}>
-              {a.label}
+              {L(a.label)}
             </span>
           </button>
         )

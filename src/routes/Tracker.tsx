@@ -22,9 +22,15 @@ import { uid, debounce, cn, safeHref } from '@/lib/utils'
 import { Logo } from '@/components/ui/Logo'
 import { ThemeToggle } from '@/components/ui/ThemeToggle'
 import { useTitle } from '@/lib/useTitle'
+import { figure, useLocale, useT } from '@/i18n'
+import '@/i18n/enApp'
+import { useLabel, verbatim, type LabelText } from '@/i18n/labels'
+import { Sentence } from '@/i18n/Sentence'
 
 export function Tracker() {
-  useTitle('Job Application Tracker · CVAurum')
+  const t = useT()
+  const L = useLabel()
+  useTitle(t('tracker.docTitle'))
   const [apps, setApps] = useState<JobApplication[]>([])
   const [loaded, setLoaded] = useState(false)
   const [activeId, setActiveId] = useState<string | null>(null)
@@ -83,14 +89,14 @@ export function Tracker() {
   return (
     <div className="flex h-screen flex-col bg-background">
       <header className="flex h-14 shrink-0 items-center gap-3 border-b border-border bg-surface px-4">
-        <Link to="/app" className="btn-ghost btn-sm" title="Back to resumes">
-          <ArrowLeft className="h-4 w-4" /> Resumes
+        <Link to="/app" className="btn-ghost btn-sm" title={L('Back to resumes')}>
+          <ArrowLeft className="flip-rtl h-4 w-4" /> {L('Resumes')}
         </Link>
         <div className="mx-1 h-6 w-px bg-border" />
         <Logo compact />
-        <span className="text-sm font-semibold">Job Tracker</span>
+        <span className="text-sm font-semibold">{L('Job Tracker')}</span>
         <div className="ms-auto flex items-center gap-2">
-          <span className="text-xs text-muted-foreground">{apps.length} application{apps.length === 1 ? '' : 's'}</span>
+          <span className="text-xs text-muted-foreground">{L(apps.length === 1 ? '{n} application' : '{n} applications', { n: apps.length })}</span>
           <ThemeToggle />
         </div>
       </header>
@@ -114,10 +120,14 @@ export function Tracker() {
           {apps.length === 0 && (
             // A board of five empty columns explained nothing about itself.
             <div className="mx-auto max-w-md px-6 pb-10 text-center">
-              <p className="text-sm font-medium text-foreground">Nothing tracked yet</p>
+              <p className="text-sm font-medium text-foreground">{L('Nothing tracked yet')}</p>
               <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-                Add a job to any column with its <span className="font-medium text-foreground">+</span>, then drag it
-                across as you hear back. Like your resumes, it stays in this browser.
+                <Sentence
+                  text={L(
+                    'Add a job to any column with its {plus}, then drag it across as you hear back. Like your resumes, it stays in this browser.'
+                  )}
+                  values={{ plus: <span className="font-medium text-foreground">+</span> }}
+                />
               </p>
             </div>
           )}
@@ -138,20 +148,22 @@ function Column({
   onEdit,
 }: {
   status: JobStatus
-  label: string
+  label: LabelText
   color: string
   cards: JobApplication[]
   onAdd: () => void
   onEdit: (c: JobApplication) => void
 }) {
+  const L = useLabel()
+  const locale = useLocale()
   const { setNodeRef, isOver } = useDroppable({ id: `col:${status}` })
   return (
     <div className="flex w-72 shrink-0 flex-col">
       <div className="mb-2 flex items-center gap-2 px-1">
         <span className="h-2.5 w-2.5 rounded-full" style={{ background: color }} />
-        <span className="text-sm font-semibold">{label}</span>
-        <span className="rounded-full bg-muted px-1.5 text-xs text-muted-foreground">{cards.length}</span>
-        <button className="btn-icon ms-auto h-7 w-7" onClick={onAdd} aria-label={`Add to ${label}`}>
+        <span className="text-sm font-semibold">{L(label)}</span>
+        <span className="rounded-full bg-muted px-1.5 text-xs text-muted-foreground">{figure(locale, cards.length)}</span>
+        <button className="btn-icon ms-auto h-7 w-7" onClick={onAdd} aria-label={L('Add to {column}', { column: L(label) })}>
           <Plus className="h-4 w-4" />
         </button>
       </div>
@@ -173,7 +185,7 @@ function Column({
             <SortableCard key={c.id} card={c} onEdit={() => onEdit(c)} />
           ))}
         </SortableContext>
-        {cards.length === 0 && <p className="px-1 py-6 text-center text-xs text-muted-foreground/70">Drop here or click +</p>}
+        {cards.length === 0 && <p className="px-1 py-6 text-center text-xs text-muted-foreground/70">{L('Drop here or click +')}</p>}
       </div>
     </div>
   )
@@ -206,24 +218,25 @@ function Card({
   handle?: { attributes: Record<string, unknown>; listeners: Record<string, unknown> | undefined }
   overlay?: boolean
 }) {
+  const L = useLabel()
   return (
     <div className={cn('group rounded-lg border border-border bg-surface p-2.5 shadow-soft', overlay && 'shadow-float')}>
       <div className="flex items-start gap-1.5">
         {handle && (
-          <button className="mt-0.5 cursor-grab text-muted-foreground/40 hover:text-muted-foreground active:cursor-grabbing" {...(handle.attributes as object)} {...(handle.listeners as object)} aria-label="Drag">
+          <button className="mt-0.5 cursor-grab text-muted-foreground/40 hover:text-muted-foreground active:cursor-grabbing" {...(handle.attributes as object)} {...(handle.listeners as object)} aria-label={L('Drag')}>
             <GripVertical className="h-4 w-4" />
           </button>
         )}
         <button className="min-w-0 flex-1 text-start" onClick={onEdit}>
-          <p className="truncate text-sm font-semibold">{card.company || 'Untitled company'}</p>
-          <p className="truncate text-xs text-muted-foreground">{card.role || 'Role'}</p>
+          <p className="truncate text-sm font-semibold">{card.company || L('Untitled company')}</p>
+          <p className="truncate text-xs text-muted-foreground">{card.role || L('Role')}</p>
           <div className="mt-1 flex flex-wrap gap-x-3 gap-y-0.5 text-[11px] text-muted-foreground">
             {card.location && <span className="inline-flex items-center gap-1"><MapPin className="h-3 w-3" />{card.location}</span>}
             {card.salary && <span className="inline-flex items-center gap-1"><DollarSign className="h-3 w-3" />{card.salary}</span>}
           </div>
         </button>
         {safeHref(card.url) && (
-          <a href={safeHref(card.url)} target="_blank" rel="noopener noreferrer" className="btn-icon h-6 w-6" onClick={(e) => e.stopPropagation()} title="Open posting">
+          <a href={safeHref(card.url)} target="_blank" rel="noopener noreferrer" className="btn-icon h-6 w-6" onClick={(e) => e.stopPropagation()} title={L('Open posting')}>
             <ExternalLink className="h-3.5 w-3.5" />
           </a>
         )}
@@ -233,6 +246,7 @@ function Card({
 }
 
 function EditModal({ card, onSave, onDelete, onClose }: { card: JobApplication; onSave: (c: JobApplication) => void; onDelete: (id: string) => void; onClose: () => void }) {
+  const L = useLabel()
   const [draft, setDraft] = useState(card)
   const set = (k: keyof JobApplication) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
     setDraft((d) => ({ ...d, [k]: e.target.value }))
@@ -241,54 +255,54 @@ function EditModal({ card, onSave, onDelete, onClose }: { card: JobApplication; 
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" onClick={onClose}>
       <div className="card w-full max-w-md p-4 shadow-float" onClick={(e) => e.stopPropagation()}>
         <div className="mb-3 flex items-center justify-between">
-          <h2 className="text-base font-semibold">Application</h2>
+          <h2 className="text-base font-semibold">{L('Application')}</h2>
           <button className="btn-icon" onClick={onClose}><X className="h-4 w-4" /></button>
         </div>
         <div className="space-y-3">
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="label">Company</label>
+              <label className="label">{L('Company')}</label>
               <input className="input" value={draft.company} onChange={set('company')} autoFocus />
             </div>
             <div>
-              <label className="label">Role</label>
+              <label className="label">{L('Role')}</label>
               <input className="input" value={draft.role} onChange={set('role')} />
             </div>
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="label">Location</label>
+              <label className="label">{L('Location')}</label>
               <input className="input" value={draft.location ?? ''} onChange={set('location')} />
             </div>
             <div>
-              <label className="label">Salary</label>
+              <label className="label">{L('Salary')}</label>
               <input className="input" value={draft.salary ?? ''} onChange={set('salary')} />
             </div>
           </div>
           <div>
-            <label className="label">Posting URL</label>
-            <input className="input" value={draft.url ?? ''} onChange={set('url')} placeholder="https://…" />
+            <label className="label">{L('Posting URL')}</label>
+            <input className="input" value={draft.url ?? ''} onChange={set('url')} placeholder={verbatim('https://…')} />
           </div>
           <div>
-            <label className="label">Status</label>
+            <label className="label">{L('Status')}</label>
             <select className="input" value={draft.status} onChange={set('status')}>
               {JOB_STATUSES.map((s) => (
-                <option key={s.id} value={s.id}>{s.label}</option>
+                <option key={s.id} value={s.id}>{L(s.label)}</option>
               ))}
             </select>
           </div>
           <div>
-            <label className="label">Notes</label>
+            <label className="label">{L('Notes')}</label>
             <textarea className="textarea" value={draft.notes ?? ''} onChange={set('notes')} />
           </div>
         </div>
         <div className="mt-4 flex items-center justify-between">
           <button className="btn-ghost text-danger hover:bg-danger/10" onClick={() => onDelete(card.id)}>
-            <Trash2 className="h-4 w-4" /> Delete
+            <Trash2 className="h-4 w-4" /> {L('Delete')}
           </button>
           <div className="flex gap-2">
-            <button className="btn-outline" onClick={onClose}>Cancel</button>
-            <button className="btn-primary" onClick={() => onSave(draft)}>Save</button>
+            <button className="btn-outline" onClick={onClose}>{L('Cancel')}</button>
+            <button className="btn-primary" onClick={() => onSave(draft)}>{L('Save')}</button>
           </div>
         </div>
       </div>

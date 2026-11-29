@@ -6,6 +6,7 @@ import type { DateRangeOptions } from '@/lib/utils'
 import { railLabel } from '@/lib/rail'
 import { pickMonthYear } from '@/lib/monthYear'
 import type { EditFn } from './Editable'
+import { useLabel } from '@/i18n/labels'
 
 const NOW_YEAR = new Date().getFullYear()
 const YEARS = Array.from({ length: 75 }, (_, i) => NOW_YEAR + 2 - i)
@@ -72,6 +73,7 @@ function MonthYear({
   present?: boolean
   months: string[]
 }) {
+  const L = useLabel()
   const { y, m } = parseYM(value)
   // A month picked before its year is held until the year arrives
   // (lib/monthYear.ts); it used to be thrown away.
@@ -84,7 +86,7 @@ function MonthYear({
   return (
     <div className="flex gap-1.5">
       <select className="h-8 flex-1 rounded-md border border-input bg-surface px-1.5 text-sm disabled:opacity-50" value={present ? '' : m || pendingMonth} disabled={present} onChange={(e) => pick({ month: e.target.value })}>
-        <option value="">Month</option>
+        <option value="">{L('Month')}</option>
         {months.map((name, i) => (
           <option key={name} value={String(i + 1)}>
             {name}
@@ -92,7 +94,7 @@ function MonthYear({
         ))}
       </select>
       <select className={`h-8 flex-1 rounded-md border border-input bg-surface px-1.5 text-sm disabled:opacity-50${pendingMonth && !y ? ' ring-2 ring-primary' : ''}`} value={present ? '' : y} disabled={present} onChange={(e) => pick({ year: e.target.value })}>
-        <option value="">Year</option>
+        <option value="">{L('Year')}</option>
         {YEARS.map((yy) => (
           <option key={yy} value={String(yy)}>
             {yy}
@@ -150,6 +152,7 @@ export function CanvasDate({
   sectionKey?: string
   status?: string
 }) {
+  const L = useLabel()
   const [open, setOpen] = useState(false)
   const [pos, setPos] = useState({ top: 0, left: 0 })
   // The picker names months the way the page prints them.
@@ -196,7 +199,7 @@ export function CanvasDate({
 
   return (
     <>
-      <button type="button" className="rm-date-edit no-print" contentEditable={false} onMouseDown={(e) => e.preventDefault()} onClick={openAt} title="Edit date">
+      <button type="button" className="rm-date-edit no-print" contentEditable={false} onMouseDown={(e) => e.preventDefault()} onClick={openAt} title={L('Edit date')}>
         {label}
       </button>
       {open &&
@@ -209,7 +212,7 @@ export function CanvasDate({
               style={{ top: pos.top, left: pos.left }}
             >
               <div className="mb-1 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
-                {range ? (single ? 'Date' : 'Start') : 'Date'}
+                {range ? (single ? L('Date') : L('Start')) : L('Date')}
               </div>
               <MonthYear
                 value={start}
@@ -233,20 +236,20 @@ export function CanvasDate({
                       checked={single}
                       onChange={(e) => edit((c) => applyEnd(c, e.target.checked ? start || `${NOW_YEAR}` : ''))}
                     />
-                    Single date (no range)
+                    {L('Single date (no range)')}
                   </label>
                   {!single && (
                     <>
                       <div className="mb-1 mt-3 flex items-center justify-between">
-                        <span className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">End</span>
+                        <span className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">{L('End')}</span>
                         <label className="flex cursor-pointer items-center gap-1 text-xs text-muted-foreground">
                           <input type="checkbox" className="h-3.5 w-3.5 accent-primary" checked={present} onChange={(e) => edit((c) => applyEnd(c, e.target.checked ? '' : nextRangeEnd(start)))} />
-                          Present
+                          {L('Present')}
                         </label>
                       </div>
                       <MonthYear value={end || ''} months={months} present={present} onChange={(v) => edit((c) => applyEnd(c, v))} />
                       {endBeforeStart && (
-                        <p className="mt-1.5 text-[11px] font-medium text-danger">End date is before the start date.</p>
+                        <p className="mt-1.5 text-[11px] font-medium text-danger">{L('End date is before the start date.')}</p>
                       )}
                     </>
                   )}
@@ -254,29 +257,29 @@ export function CanvasDate({
               )}
               {railOn && applyRail && (
                 <>
-                  <div className="mb-1 mt-3 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">Rail</div>
+                  <div className="mb-1 mt-3 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">{L('Rail')}</div>
                   <div className="flex gap-1">
                     <input
                       className="input h-7 w-16 px-1.5 text-xs"
-                      aria-label="Rail year"
-                      placeholder={railDefault?.year ?? 'year'}
+                      aria-label={L('Rail year')}
+                      placeholder={railDefault?.year ?? L('year')}
                       value={rail?.year ?? ''}
                       onChange={(e) => edit((c) => applyRail(c, { ...rail, year: e.target.value }))}
                     />
                     <input
                       className="input h-7 min-w-0 flex-1 px-1.5 text-xs"
-                      aria-label="Rail word"
-                      placeholder={railDefault?.word || 'word'}
+                      aria-label={L('Rail word')}
+                      placeholder={railDefault?.word || L('word')}
                       value={rail?.word ?? ''}
                       onChange={(e) => edit((c) => applyRail(c, { ...rail, word: e.target.value }))}
                     />
                   </div>
-                  <p className="mt-1 text-[10px] text-muted-foreground">The big year and the word under it. Leave blank for the automatic one.</p>
+                  <p className="mt-1 text-[10px] text-muted-foreground">{L('The big year and the word under it. Leave blank for the automatic one.')}</p>
                 </>
               )}
               <div className="mt-3 flex justify-end">
                 <button className="btn-primary btn-sm" onClick={() => setOpen(false)}>
-                  Done
+                  {L('Done')}
                 </button>
               </div>
             </div>
