@@ -17,9 +17,30 @@ import { Logo } from '@/components/ui/Logo'
 import { usePopoverA11y } from '@/templates/_shared/popoverA11y'
 import { onMenuKeyDown } from '@/lib/menuKeys'
 import { ThemeToggle } from '@/components/ui/ThemeToggle'
-import { HeaderLanguageChip } from '@/components/ui/LanguageToggle'
+import { LanguageToggle, useLanguageChip } from '@/components/ui/LanguageToggle'
 import { useT } from '@/i18n'
 import '@/i18n/enApp'
+
+/** The theme toggle at lg and up, with the language chip beside it for a
+ *  visitor who gets one (src/i18n/chip.ts). Without the chip the wrapper is
+ *  main's block exactly: a flex row with a gap would shift the toggle, and
+ *  the More button after it, by a few pixels for every English visitor. */
+export function BarToggles() {
+  const chip = useLanguageChip()
+  if (!chip) {
+    return (
+      <div className="hidden lg:block">
+        <ThemeToggle />
+      </div>
+    )
+  }
+  return (
+    <div className="hidden items-center gap-1 lg:flex">
+      <LanguageToggle />
+      <ThemeToggle />
+    </div>
+  )
+}
 
 export function EditorTopBar({ doc }: { doc: ResumeDocument }) {
   const setTitle = useResumeStore((s) => s.setTitle)
@@ -92,7 +113,7 @@ export function EditorTopBar({ doc }: { doc: ResumeDocument }) {
       ta.select()
       const ok = document.execCommand('copy')
       ta.remove()
-      toast(ok ? t('top.copied') : t('top.clipboardBlocked'), ok ? 'info' : 'error')
+      toast(ok ? t('top.copied') : t('top.clipboardBlocked'))
     }
   }
   // PDF is generated in-app by the native renderer (crisp, selectable, exact -
@@ -286,10 +307,7 @@ export function EditorTopBar({ doc }: { doc: ResumeDocument }) {
           )}
         </div>
 
-        <div className="hidden items-center gap-1 lg:flex">
-          <HeaderLanguageChip />
-          <ThemeToggle />
-        </div>
+        <BarToggles />
 
         {/* overflow menu — everything that left the bar stays reachable */}
         {/* Stays until the controls it holds reappear at lg - otherwise there
