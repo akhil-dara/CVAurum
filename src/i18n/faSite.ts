@@ -8,10 +8,6 @@
 import type { SiteKey } from './enSite'
 
 export const faSite: Record<SiteKey, string> = {
-  // ------------------------------------------------------------- site chrome
-  'nav.guides': 'راهنماها',
-  'footer.local': '۱۰۰٪ محلی · AGPL-3.0',
-
   // ------------------------------------------------------- پنل طراحی
   'design.useDesign': 'همین طرح را بکار',
 

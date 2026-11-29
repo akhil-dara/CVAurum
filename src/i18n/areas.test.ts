@@ -97,3 +97,47 @@ describe('the English areas', () => {
     expect(stray).toEqual([])
   })
 })
+
+describe('the first page', () => {
+  /** The modules the entry chunk is made of: everything src/main.tsx reaches
+   *  through static imports (a dynamic `import()` starts a chunk of its own,
+   *  and `import type` is gone at run time). */
+  function firstLoad(): string[] {
+    const seen = new Set<string>()
+    const resolve = (from: string, spec: string): string | null => {
+      const base = spec.startsWith('@/') ? join(ROOT, 'src', spec.slice(2)) : spec.startsWith('.') ? join(from, '..', spec) : null
+      if (!base) return null
+      for (const c of [base, `${base}.ts`, `${base}.tsx`, join(base, 'index.ts'), join(base, 'index.tsx')]) {
+        try {
+          if (statSync(c).isFile() && /\.tsx?$/.test(c)) return c
+        } catch {
+          // not this one
+        }
+      }
+      return null
+    }
+    const visit = (path: string) => {
+      if (seen.has(path)) return
+      seen.add(path)
+      const source = readFileSync(path, 'utf8')
+      for (const m of source.matchAll(/^\s*(?:import|export)\s+(?!type\b)(?:[^'";]*?\sfrom\s+)?['"]([^'"]+)['"]/gm)) {
+        const next = resolve(path, m[1])
+        if (next) visit(next)
+      }
+    }
+    visit(join(ROOT, 'src', 'main.tsx'))
+    return [...seen]
+  }
+
+  it('carries the shell words only, none of the later areas', () => {
+    // SiteChrome (the header and footer of every public page, the landing
+    // page's included) once imported enSite for two words, and that pulled
+    // the templates, examples and prompts pages' sentences into the entry.
+    const modules = firstLoad()
+    expect(modules.some((p) => /SiteChrome\.tsx$/.test(p))).toBe(true)
+    const heavy = modules
+      .filter((p) => /src[\\/]i18n[\\/](enSite|enApp|enAts|fa\w*)\.ts$/.test(p))
+      .map((p) => relative(ROOT, p))
+    expect(heavy).toEqual([])
+  })
+})

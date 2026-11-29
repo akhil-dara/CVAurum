@@ -57,6 +57,8 @@ export const en = {
   'nav.site': 'Site',
   'nav.viewSource': 'View source on GitHub',
   'footer.builtFor': 'Built for everyone job hunting.',
+  'nav.guides': 'Guides',
+  'footer.local': '100% local · AGPL-3.0',
 
   // ----------------------------------------------------------- the top bar
   'top.downloadPdf': 'Download PDF',

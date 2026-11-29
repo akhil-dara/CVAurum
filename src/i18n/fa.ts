@@ -43,6 +43,8 @@ export const fa: Record<ShellKey, string> = {
   'nav.site': 'سایت',
   'nav.viewSource': 'دیدن کد در GitHub',
   'footer.builtFor': 'ساخته‌شده برای هر کسی که دنبال کار می‌گردد.',
+  'nav.guides': 'راهنماها',
+  'footer.local': '۱۰۰٪ محلی · AGPL-3.0',
 
   // ------------------------------------------------------------- the top bar
   'top.downloadPdf': 'دانلود PDF',

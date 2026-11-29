@@ -8,10 +8,6 @@
 import { registerEnglish } from './core'
 
 export const enSite = {
-  // ------------------------------------------------------------ site chrome
-  'nav.guides': 'Guides',
-  'footer.local': '100% local · AGPL-3.0',
-
   // ------------------------------------------------------- the Design panel
   'design.useDesign': 'Use this design',
 
