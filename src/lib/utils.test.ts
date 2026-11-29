@@ -148,6 +148,11 @@ describe('formatDate with the month style and the language', () => {
     expect(formatDate('2021-01', { month: 'numeric', language: 'de' })).toBe('01/2021')
   })
 
+  it('Urdu months are Gregorian, spelled in Urdu - only Persian takes the Persian calendar', () => {
+    expect(formatDate('2021-04', { month: 'long', language: 'ur' })).toBe('اپریل 2021')
+    expect(formatDate('2021-04', { month: 'none', language: 'ur' })).toBe('2021')
+  })
+
   it('puts a Persian month before its year in EVERY month style', () => {
     // The browser's Persian data disagrees with itself: the short pattern is
     // "فروردین 1400" and the long one "1400 فروردین". Switching Jan -> January

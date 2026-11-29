@@ -244,16 +244,18 @@ export function CommandPalette({ doc }: { doc: ResumeDocument }) {
       })
     }
 
-    // Right to left: only for a page with Persian or Arabic letters, or one
-    // already mirrored - the same rule as the Design panel's switch, and the
-    // same setup when it turns on (src/lib/rtlSetup.ts).
-    if (script.arabic || doc.metadata.layout.rtl) {
+    // Right to left, for every page: the palette is only searched by someone
+    // looking for it, so it can offer what the Design panel hides from a page
+    // with no Arabic-script letters (a Hebrew resume, or a mirrored layout by
+    // choice). The same setup turns it on (src/lib/rtlSetup.ts), which only
+    // mirrors such a page and leaves its dates and faces alone.
+    {
       const on = doc.metadata.layout.rtl
       cmds.push({
         id: 'rtl',
         group: 'View',
         label: 'Right-to-left page',
-        hint: on ? 'on: turn off' : 'mirror the page for Persian or Arabic',
+        hint: on ? 'on: turn off' : 'mirror the page right to left',
         run: () =>
           updateMetadata((m) => {
             if (on) turnRtlOff(m)

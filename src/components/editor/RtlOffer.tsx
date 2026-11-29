@@ -29,7 +29,7 @@ import type { ResumeDocument } from '@/types/document'
 import { useResumeStore } from '@/store/useResumeStore'
 import { useAppStore } from '@/store/useAppStore'
 import { useT } from '@/i18n'
-import { documentScript } from '@/lib/script'
+import { documentScript, pageLanguage } from '@/lib/script'
 import { applyRtlSetup, rtlOfferShown, rtlSetupSnapshot, undoRtlSetup } from '@/lib/rtlSetup'
 
 export function RtlOffer({ doc, raised = false }: { doc: ResumeDocument; raised?: boolean }) {
@@ -37,6 +37,7 @@ export function RtlOffer({ doc, raised = false }: { doc: ResumeDocument; raised?
   const script = useMemo(() => documentScript(doc), [doc])
   const shown = rtlOfferShown(doc.metadata, script)
 
+  const offerKey = ({ fa: 'rtl.offerPersian', ur: 'rtl.offerUrdu', ar: 'rtl.offerArabic' } as const)[pageLanguage(script)]
   const mirror = () => {
     const before = rtlSetupSnapshot(doc.metadata)
     useResumeStore.getState().updateMetadata((m) => applyRtlSetup(m, script))
@@ -68,7 +69,7 @@ export function RtlOffer({ doc, raised = false }: { doc: ResumeDocument; raised?
         >
           <span className="flex min-w-0 flex-1 basis-56 items-start gap-2.5">
             <PilcrowLeft className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" aria-hidden />
-            <span className="min-w-0">{t(script.persian ? 'rtl.offerPersian' : 'rtl.offerArabic')}</span>
+            <span className="min-w-0">{t(offerKey)}</span>
           </span>
           <span className="ms-auto flex shrink-0 items-center gap-1.5">
             <button type="button" className="btn-ghost btn-xs coarse:min-h-9" onClick={decline}>{t('rtl.notNow')}</button>

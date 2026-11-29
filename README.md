@@ -398,6 +398,7 @@ CVAurum is open source under the **GNU Affero General Public License v3.0** (AGP
 
 ## 🙏 Acknowledgements
 
+- **[Alireza Noorizadeh](https://github.com/AlirezaNoorizadeh)**: right-to-left resumes for Persian and Arabic, contributed in [#13](https://github.com/akhil-dara/CVAurum/pull/13).
 - **[JSON Resume](https://jsonresume.org)** — for the open schema that makes CVAurum's data portable and interoperable.
 - The open-source community behind React, Vite, Tailwind, Zustand, dnd-kit, TipTap, and the many libraries that make CVAurum possible.
 
@@ -407,6 +408,6 @@ CVAurum is open source under the **GNU Affero General Public License v3.0** (AGP
 
 **If CVAurum helps you land an interview, consider giving the repo a ⭐ — it really helps.**
 
-Built with care, for everyone job hunting. · [Report an issue](https://github.com/akhil-dara/cvaurum/issues) · [Star the repo](https://github.com/akhil-dara/cvaurum)
+Built with care, for everyone job hunting. · [Report an issue](https://github.com/akhil-dara/cvaurum/issues) · [Star the repo](https://github.com/akhil-dara/cvaurum) · [Buy me a coffee](https://buymeacoffee.com/akhildara1l)
 
 </div>

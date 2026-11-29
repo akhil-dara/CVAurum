@@ -26,7 +26,7 @@ describe('usesArabicScript', () => {
 
 describe('documentScript reads only what the page shows', () => {
   it('a Latin resume is neither', () => {
-    expect(documentScript(docWith(() => {}))).toEqual({ arabic: false, persian: false })
+    expect(documentScript(docWith(() => {}))).toEqual({ arabic: false, persian: false, urdu: false })
   })
 
   it('ignores Arabic letters in a hidden section', () => {
@@ -35,7 +35,7 @@ describe('documentScript reads only what the page shows', () => {
       d.metadata.layout.main = d.metadata.layout.main.filter((k) => k !== 'summary')
       d.metadata.layout.hidden = [...d.metadata.layout.hidden, 'summary']
     })
-    expect(documentScript(d)).toEqual({ arabic: false, persian: false })
+    expect(documentScript(d)).toEqual({ arabic: false, persian: false, urdu: false })
   })
 
   it('ignores Arabic letters that sit only in URL fields', () => {
@@ -77,7 +77,7 @@ describe('documentScript reads only what the page shows', () => {
     const profile = docWith((d) => {
       d.content.basics.profiles = [{ id: 'p1', network: 'GitHub', username: '', label: 'گیت‌هاب', url: 'https://github.com/x' } as never]
     })
-    expect(documentScript(profile)).toEqual({ arabic: true, persian: true })
+    expect(documentScript(profile)).toEqual({ arabic: true, persian: true, urdu: false })
     const site = docWith((d) => {
       d.content.basics.url = 'https://example.com'
       d.content.basics.urlLabel = 'وبسایت'
@@ -93,8 +93,8 @@ describe('documentScript reads only what the page shows', () => {
   })
 
   it('a name in Arabic script is Arabic; Persian only with a Persian-only letter', () => {
-    expect(documentScript(docWith((d) => (d.content.basics.name = 'علیرضا')))).toEqual({ arabic: true, persian: false })
-    expect(documentScript(docWith((d) => (d.content.basics.name = 'پویا')))).toEqual({ arabic: true, persian: true })
+    expect(documentScript(docWith((d) => (d.content.basics.name = 'علیرضا')))).toEqual({ arabic: true, persian: false, urdu: false })
+    expect(documentScript(docWith((d) => (d.content.basics.name = 'پویا')))).toEqual({ arabic: true, persian: true, urdu: false })
   })
 })
 
@@ -117,7 +117,7 @@ describe('documentScript reads the dates the page writes', () => {
         { id: 'w1', name: 'Vertex Labs', position: 'Engineer', location: '', url: '', startDate: '2022-03', endDate: '2023-05', summary: '', highlights: [] },
       ] as ResumeDocument['content']['work']
     })
-    expect(documentScript(d)).toEqual({ arabic: false, persian: false })
+    expect(documentScript(d)).toEqual({ arabic: false, persian: false, urdu: false })
   })
 })
 
@@ -150,20 +150,20 @@ describe('drawnScript also reads the decorative words the page draws', () => {
       d.metadata.layout.pageFootLabel = 'رزومه'
     })
     // The ATS text never carries the foot, so the page's script is Latin...
-    expect(documentScript(d)).toEqual({ arabic: false, persian: false })
+    expect(documentScript(d)).toEqual({ arabic: false, persian: false, urdu: false })
     // ...but the painter draws Persian letters, so the export needs bidi.
-    expect(drawnScript(d)).toEqual({ arabic: true, persian: false })
+    expect(drawnScript(d)).toEqual({ arabic: true, persian: false, urdu: false })
   })
 
   it('reads the kicker and the stat-tile labels and values', () => {
     const kicker = docWith((d) => (d.metadata.layout.kicker = { left: 'گزارش' }))
-    expect(drawnScript(kicker)).toEqual({ arabic: true, persian: true })
+    expect(drawnScript(kicker)).toEqual({ arabic: true, persian: true, urdu: false })
     const tile = docWith((d) => (d.metadata.layout.statTiles = [{ id: 't1', kind: 'custom', label: 'سال', value: '۱۲' }]))
     expect(drawnScript(tile).arabic).toBe(true)
   })
 
   it('a Latin resume is neither', () => {
-    expect(drawnScript(docWith(() => {}))).toEqual({ arabic: false, persian: false })
+    expect(drawnScript(docWith(() => {}))).toEqual({ arabic: false, persian: false, urdu: false })
   })
 
   it('an Arabic page-foot label makes the faces include the Arabic face', () => {
@@ -172,5 +172,43 @@ describe('drawnScript also reads the decorative words the page draws', () => {
       d.metadata.layout.pageFootLabel = 'رزومه'
     })
     expect(documentFaces(d)).toContain(ARABIC_FAMILY)
+  })
+})
+
+describe('Urdu is told apart from Persian', () => {
+  // Urdu writes pe, che, zhe and gaf too - the four letters that tell Persian
+  // from Arabic - so they alone called every Urdu resume Persian, and the
+  // one-tap setup gave it the Persian calendar. Urdu has letters of its own
+  // that neither Persian nor Arabic uses: tteh, ddal, rreh, noon ghunna, heh
+  // goal, do-chashmi heh, yeh barree.
+  it('a resume with an Urdu-only letter is Urdu, not Persian', () => {
+    const d = docWith((d) => {
+      d.content.basics.name = 'پرویز احمد'
+      d.content.basics.label = 'سافٹ ویئر انجینئر'
+    })
+    expect(documentScript(d)).toEqual({ arabic: true, persian: false, urdu: true })
+  })
+
+  it('Persian stays Persian', () => {
+    const d = docWith((d) => { d.content.basics.name = 'پریسا نوری' })
+    expect(documentScript(d)).toEqual({ arabic: true, persian: true, urdu: false })
+  })
+
+  it('an Urdu page-foot label on an English resume draws Urdu', () => {
+    const d = docWith((d) => {
+      d.metadata.layout.pageFoot = true
+      d.metadata.layout.pageFootLabel = 'سی وی ٹیپو'
+    })
+    expect(drawnScript(d)).toEqual({ arabic: true, persian: false, urdu: true })
+  })
+
+  it('a Latin resume dated in Urdu shows Arabic-script month names', () => {
+    const d = docWith((d) => {
+      d.content.work = [
+        { id: 'w1', name: 'Vertex Labs', position: 'Engineer', location: '', url: '', startDate: '2022-03', endDate: '2023-05', summary: '', highlights: [] },
+      ] as ResumeDocument['content']['work']
+      d.metadata.dates.language = 'ur'
+    })
+    expect(documentScript(d).arabic).toBe(true)
   })
 })

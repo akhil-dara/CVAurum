@@ -25,15 +25,15 @@ describe('documentScript is cheap for every keystroke', () => {
     const d = createDocument()
     d.content.basics.name = 'Alex Morgan'
     d.content.basics.summary = '<p>Café owner, naïve façade, Ünïcödé</p>'
-    expect(documentScript(d)).toEqual({ arabic: false, persian: false })
+    expect(documentScript(d)).toEqual({ arabic: false, persian: false, urdu: false })
     expect(calls.n).toBe(0)
   })
 
   it('reads one content object once, however many callers ask', () => {
     const d = createDocument()
     d.content.basics.name = 'علیرضا'
-    expect(documentScript(d)).toEqual({ arabic: true, persian: false })
-    expect(documentScript({ content: d.content, metadata: d.metadata })).toEqual({ arabic: true, persian: false })
+    expect(documentScript(d)).toEqual({ arabic: true, persian: false, urdu: false })
+    expect(documentScript({ content: d.content, metadata: d.metadata })).toEqual({ arabic: true, persian: false, urdu: false })
     expect(calls.n).toBe(1)
   })
 

@@ -391,6 +391,7 @@ export const en = {
   'design.rtl': 'Right-to-left (RTL)',
   'rtl.offerPersian': 'This resume is in Persian. Mirror the page right to left?',
   'rtl.offerArabic': 'This resume is in Arabic. Mirror the page right to left?',
+  'rtl.offerUrdu': 'This resume is in Urdu. Mirror the page right to left?',
   'rtl.mirror': 'Mirror the page',
   'rtl.notNow': 'Not now',
   'rtl.mirrored': 'Mirrored right to left. Fonts and dates follow the page.',

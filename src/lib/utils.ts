@@ -444,6 +444,9 @@ const DATE_LANGUAGES: Record<
   // Arabic: one year, years, one month, months. Set by the right-to-left
   // setup for a resume in Arabic (src/lib/rtlSetup.ts).
   ar: { label: 'Arabic', words: ['سنة', 'سنوات', 'شهر', 'أشهر'], count: arabicCount },
+  // Urdu: Gregorian months spelled in Urdu (the runtime knows them); set by
+  // the right-to-left setup for a resume in Urdu.
+  ur: { label: 'Urdu', words: ['سال', 'سال', 'ماہ', 'ماہ'] },
   tr: { label: 'Turkish', words: ['yıl', 'yıl', 'ay', 'ay'] },
   hi: { label: 'Hindi', words: ['वर्ष', 'वर्ष', 'माह', 'माह'] },
   ja: { label: 'Japanese', words: ['年', '年', 'か月', 'か月'] },

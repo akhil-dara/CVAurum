@@ -15,7 +15,7 @@ import { StatTilesEditor } from './StatTilesEditor'
 import { KickerFields } from './PageWordsFields'
 import { FONTS } from '@/data/fonts'
 import { documentScript } from '@/lib/script'
-import { offeredFonts } from '@/lib/rtlSetup'
+import { canvasDateLanguages, offeredFonts, setDatesLanguage } from '@/lib/rtlSetup'
 import { usePopoverA11y } from './popoverA11y'
 import { usePhotoPicker } from '@/components/editor/usePhotoPicker'
 import { useLabel } from '@/i18n/labels'
@@ -453,7 +453,7 @@ export function HeaderGear({ doc, editMeta, variant }: { doc: ResumeDocument; ed
                 })}
               </div>
               <div className="flex items-center gap-2 px-2 pb-1.5">
-                <span className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">Font</span>
+                <span className="w-11 shrink-0 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">Font</span>
                 <select
                   className="input h-7 min-w-0 flex-1 px-1.5 text-xs"
                   value={doc.metadata.typography.fontFamily}
@@ -475,6 +475,35 @@ export function HeaderGear({ doc, editMeta, variant }: { doc: ResumeDocument; ed
                   ))}
                 </select>
               </div>
+              {(() => {
+                // The dates' language, on a page in Arabic script only: the
+                // calendar was the one setting such a page needed that the
+                // canvas could not reach (rtlSetup.ts canvasDateLanguages).
+                const current = doc.metadata.dates?.language ?? 'en'
+                const options = canvasDateLanguages(documentScript(doc), current)
+                if (!options.length) return null
+                return (
+                  <div className="flex items-center gap-2 px-2 pb-1.5">
+                    <span className="w-11 shrink-0 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">Dates</span>
+                    <select
+                      className="input h-7 min-w-0 flex-1 px-1.5 text-xs"
+                      value={current}
+                      onChange={(e) =>
+                        editMeta((m) => {
+                          setDatesLanguage(m, e.target.value)
+                        })
+                      }
+                      aria-label="Language of the dates"
+                    >
+                      {options.map((o) => (
+                        <option key={o.value} value={o.value}>
+                          {o.label}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                )
+              })()}
               <p className="px-2 pb-1 text-[11px] leading-snug text-muted-foreground">
                 Changes apply live — Auto uses the template's own header. Full controls live in the Design panel.
               </p>

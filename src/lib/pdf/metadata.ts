@@ -19,7 +19,7 @@ import { PDFDocument, PDFName } from 'pdf-lib'
 import type { ResumeDocument } from '@/types/document'
 import { canonicalLanguage } from '@/lib/utils'
 import { usesArabicScript } from '@/data/fonts'
-import { documentScript } from '@/lib/script'
+import { documentScript, pageLanguage } from '@/lib/script'
 
 /** What the file says produced it. Never the PDF library's own name. */
 export const PDF_CREATOR = 'CVAurum'
@@ -78,8 +78,7 @@ export function pdfLanguageFor(doc: ResumeDocument): string {
   // declares exactly what it always has.
   if (doc.metadata?.layout?.rtl === true && doc.content && usesArabicScript(JSON.stringify(doc.content))) {
     const script = documentScript(doc)
-    if (script.persian) return 'fa'
-    if (script.arabic) return 'ar'
+    if (script.arabic) return pageLanguage(script)
   }
   return DEFAULT_LANGUAGE
 }

@@ -7,7 +7,7 @@ import { cloneElement, isValidElement, useEffect, useLayoutEffect, useMemo, useR
 import type { ResumeDocument } from '@/types/document'
 import { contactLabel, contactLines, contactsInSidebar, type ContactLine } from './contacts'
 import type { RenderMode, TemplateConfig } from '@/types/template'
-import { fontStack, ensureFont } from '@/data/fonts'
+import { fontStack, ensureFont, usesArabicScript } from '@/data/fonts'
 import { MM_TO_PX, PAGE_DIMENSIONS } from '@/types/metadata'
 import { emptySectionsShown, metaColumnOn, resolveOrder, sectionLabel } from '@/lib/sections'
 import { cn, safeHref } from '@/lib/utils'
@@ -32,6 +32,7 @@ import { fitLineHeight } from '@/lib/fitOnePage'
 
 const FIT_AS_SET: FitVector = { type: 1, space: 1 }
 import { applyKeywordFit, fitHeadingWords, refitWhenFontsReady } from '@/lib/pdf/keywordFit'
+import { settleLatinBlocks } from '@/lib/latinBlocks'
 import { settleLooseLines } from '@/lib/pdf/looseLines'
 import { entryLogos } from '@/lib/entryLogos'
 import { SectionBody } from './sections'
@@ -783,15 +784,30 @@ function Contacts({ entries, icons, cls, rtl }: { entries: ContactEntry[]; icons
       {entries.map((e, i) => {
         const link = e.kind === 'url' || e.kind === 'profile'
         const value = link ? <AddressText text={e.text} wrap={wrap} /> : e.text
+        const lead = strip ? <Deco className="rm-contact-label">{e.label}</Deco> : icons ? e.icon : null
+        const text = e.href ? <a href={e.href} dir={rtl ? 'auto' : undefined}>{value}</a> : <span dir={rtl ? 'auto' : undefined}>{value}</span>
         return (
-          // The item follows the page, so on a right-to-left page its icon is
-          // always on the right; only the value picks its own direction, so a
-          // phone keeps its digits in order. An item that resolved its own
-          // direction put an email's icon on the left and a city's on the
-          // right, and two icons met in the middle (owner report, 2026-11-23).
+          // The item follows the page, and only the value picks its own
+          // direction, so a phone keeps its digits in order. An item that
+          // resolved its own direction put an email's icon on the left and a
+          // city's on the right, and two icons met (owner report, 2026-11-23).
+          // On a right-to-left page the icon comes AFTER the value, which puts
+          // it on the value's left: contact values are almost always Latin,
+          // and an icon trailing "alex@example.com" read backwards (owner
+          // report, 2026-11-29). Every icon in the line keeps that one side.
+          // A strip's word label still leads, on the reading side.
           <span className={`rm-contact${link ? ' rm-contact-link' : ''}`} key={i}>
-            {strip ? <Deco className="rm-contact-label">{e.label}</Deco> : icons ? e.icon : null}
-            {e.href ? <a href={e.href} dir={rtl ? 'auto' : undefined}>{value}</a> : <span dir={rtl ? 'auto' : undefined}>{value}</span>}
+            {rtl && !strip ? (
+              <>
+                {text}
+                {lead}
+              </>
+            ) : (
+              <>
+                {lead}
+                {text}
+              </>
+            )}
           </span>
         )
       })}
@@ -839,11 +855,14 @@ function EditableContacts({
       className={`rm-contact${link ? ' rm-contact-link' : ''}${linked ? ' rm-contact-linked' : ''}${linked === 'auto' ? ' rm-contact-auto' : ''}`}
       key={key}
     >
-      {strip ? <Deco className="rm-contact-label">{label ?? ''}</Deco> : icons ? icon : null}
-      {/* The item follows the page (its icon on the reading side); the value
-          alone picks its own direction, so a phone keeps its digits in order
-          and a city reads the way it is written. See Contacts. */}
+      {/* The item follows the page; the value alone picks its own direction,
+          so a phone keeps its digits in order and a city reads the way it is
+          written. On a right-to-left page the icon follows the value, which
+          puts it on the value's left; a strip's label still leads. See
+          Contacts. */}
+      {doc.metadata.layout.rtl && !strip ? null : strip ? <Deco className="rm-contact-label">{label ?? ''}</Deco> : icons ? icon : null}
       {doc.metadata.layout.rtl && isValidElement<{ dir?: 'auto' }>(el) ? cloneElement(el, { dir: 'auto' }) : el}
+      {doc.metadata.layout.rtl && !strip && icons ? icon : null}
       {after}
     </span>
   )
@@ -1382,7 +1401,12 @@ function Header({
       </>
     )
   /** The header's classes, plus the one that says it carries art. */
-  const hcls = (variantClass: string) => `rm-header ${variantClass}${art ? ' rm-header-art' : ''}`
+  // A name in Arabic script drops below the line further than a Latin one
+  // (the yeh's dots reach 0.46 of the size); the class gives it room to clear
+  // the role underneath (artboard.css). A Latin name is untouched.
+  const arabicName = usesArabicScript(b.name ?? '')
+  const hcls = (variantClass: string) =>
+    `rm-header ${variantClass}${art ? ' rm-header-art' : ''}${arabicName ? ' rm-name-arabic' : ''}`
 
   // The stats band, where the author asked for it: in the band's own slot
   // under the gradient, at the foot of any other header.
@@ -1984,6 +2008,9 @@ export function Artboard({
   // wrap identical to the previewed one.
   useLayoutEffect(() => {
     if (!rootRef.current) return
+    // First, on a mirrored page: English paragraphs read left to right, so a
+    // full stop ends the sentence instead of opening it (latinBlocks.ts).
+    settleLatinBlocks(rootRef.current)
     // Headings first: shrinking one changes the width available to nothing
     // else, but it must be settled before keywords are measured against it.
     fitHeadingWords(rootRef.current)

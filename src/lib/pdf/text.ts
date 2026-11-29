@@ -3,6 +3,7 @@ import { SOFT_HYPHEN, stripSoftHyphens } from '@/lib/hyphenate'
 import type { TextRun } from './types'
 import type { BidiRun } from './bidi'
 import { ARABIC_SCRIPT_CLASS, RTL_BLOCK_CLASS } from '@/lib/rtlBlocks'
+import { LTR_TEXT_ATTR } from '@/lib/latinBlocks'
 
 /* ---- direction: one run per direction of a mixed line ----
  *
@@ -985,8 +986,14 @@ export function extractRuns(node: Text, root: HTMLElement): TextRun[] {
     ...(decorationOf(cs, 'line-through') ? { lineThrough: true as const } : {}),
   }
   const shaped = (s: string) => applyTextTransform(collapseWhitespace(stripSoftHyphens(s), cs.whiteSpace), cs.textTransform)
-  /** The paragraph direction a mixed line is resolved against. */
-  const base = cs.direction === 'rtl' ? 'rtl' : 'ltr'
+  /** The paragraph direction a mixed line is resolved against: the
+   *  element's own, except in a block of a mirrored page that reads left to
+   *  right (latinBlocks.ts), which the browser lays out as a left-to-right
+   *  paragraph - every text inside such a block is Latin, so the mark on any
+   *  ancestor block decides. */
+  const holder = node.parentElement
+  const inLatinBlock = typeof holder?.closest === 'function' && holder.closest(`[${LTR_TEXT_ATTR}]`) !== null
+  const base = cs.direction === 'rtl' && !inLatinBlock ? 'rtl' : 'ltr'
 
   // Sub-range geometry, needed only where a soft hyphen actually broke a
   // line: where this line's letters stop, and how wide the hyphen the engine
