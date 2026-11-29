@@ -193,7 +193,7 @@ export function LogosPicker({
               </button>
               <button
                 type="button"
-                className="absolute -right-1.5 -top-1.5 flex h-4 w-4 items-center justify-center rounded-full border border-border bg-surface text-muted-foreground shadow-sm before:absolute before:-inset-1.5 before:content-[''] hover:text-danger coarse:h-6 coarse:w-6 coarse:before:-inset-2.5"
+                className="absolute -end-1.5 -top-1.5 flex h-4 w-4 items-center justify-center rounded-full border border-border bg-surface text-muted-foreground shadow-sm before:absolute before:-inset-1.5 before:content-[''] hover:text-danger coarse:h-6 coarse:w-6 coarse:before:-inset-2.5"
                 onClick={() => onLogos(logos.filter((_, j) => j !== i))}
                 aria-label={logos.length > 1 ? `Remove logo ${i + 1}` : L('Remove logo')}
                 title={L('Remove logo')}

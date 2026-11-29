@@ -196,7 +196,7 @@ function PhotoPicker({ image, onPick, onClear }: { image?: string; onPick: () =>
         <button
           type="button"
           onClick={onClear}
-          className="absolute right-0 top-0 flex h-6 w-6 items-center justify-center rounded-full bg-danger text-white shadow ring-2 ring-surface"
+          className="absolute end-0 top-0 flex h-6 w-6 items-center justify-center rounded-full bg-danger text-white shadow ring-2 ring-surface"
           aria-label={L('Remove photo')}
         >
           <X className="h-3.5 w-3.5" />

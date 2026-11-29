@@ -298,7 +298,7 @@ function TemplateCard({
       <div className="relative">
       {onPreview && (
         <button
-          className="absolute bottom-10 right-1.5 z-10 flex h-10 items-center gap-1 rounded-full border border-border bg-surface/95 px-2.5 text-xs font-medium shadow-soft backdrop-blur"
+          className="absolute bottom-10 end-1.5 z-10 flex h-10 items-center gap-1 rounded-full border border-border bg-surface/95 px-2.5 text-xs font-medium shadow-soft backdrop-blur"
           onClick={onPreview}
           aria-label={`Preview ${tpl.name} full size`}
         >
@@ -328,7 +328,7 @@ function TemplateCard({
             <ThumbSkeleton accent={(tpl.defaults as { theme?: { primary?: string } })?.theme?.primary} />
           )}
           {active && (
-            <div className="absolute right-1.5 top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-primary text-primary-foreground">
+            <div className="absolute end-1.5 top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-primary text-primary-foreground">
               <Check className="h-3.5 w-3.5" />
             </div>
           )}
