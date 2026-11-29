@@ -72,6 +72,7 @@ export const enAts = {
   'chip.openMagicFit': 'Open Magic fit',
   'chip.text': 'Text {pt}',
   'chip.fits': 'Fits {pages} · text {pt}',
+  'chip.pagesText': '{pages} · text {pt}',
   'chip.page': 'page',
   'chip.pages': 'pages',
   'chip.outOfReach': '{pages} · {target} out of reach',

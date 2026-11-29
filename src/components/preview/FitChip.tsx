@@ -52,7 +52,7 @@ export function FitChip({ doc }: { doc: ResumeDocument }) {
         <button type="button" data-testid="fit-chip" onClick={openMagicFit} title={t('chip.openMagicFit')} className={CHIP}>
           <Wand2 className="h-3.5 w-3.5 text-muted-foreground" aria-hidden />
           <span className="whitespace-nowrap">
-            {result ? t('chip.fits', { pages, pt: pt(setPt) }) : t('chip.text', { pt: pt(setPt) })}
+            {result ? t('chip.pagesText', { pages, pt: pt(setPt) }) : t('chip.text', { pt: pt(setPt) })}
           </span>
         </button>
         {fitOn && (

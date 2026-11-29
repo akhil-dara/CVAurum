@@ -25,6 +25,10 @@ const en = (key: MsgKey, vars?: Record<string, string | number>) => translate('e
 /** [key, the figures, what main printed] */
 const MAIN: [MsgKey, Record<string, string | number> | undefined, string][] = [
   // counts, at one and at more
+  // the fit chip with Magic fit off says the pages bare; "Fits" is the
+  // word for a page count Magic fit reached (FitChip.tsx)
+  ['chip.pagesText', { pages: '1 page', pt: '9.6' }, '1 page · text 9.6'],
+  ['chip.fits', { pages: '1 page', pt: '9.6' }, 'Fits 1 page · text 9.6'],
   ['ats.weakOpenerOne', { n: 1 }, '1 weak opener'],
   ['ats.weakOpeners', { n: 3 }, '3 weak openers'],
   ['ats.missingMetric', { n: 1 }, '1 missing a metric'],
