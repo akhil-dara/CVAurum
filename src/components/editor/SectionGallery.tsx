@@ -4,16 +4,18 @@ import { X, Plus } from 'lucide-react'
 import type { ResumeDocument } from '@/types/document'
 import { getTemplate } from '@/templates/registry'
 import { SectionPreview } from '@/templates/_shared/Artboard'
-import { sectionLabel } from '@/lib/sections'
+import { DEFAULT_LABELS } from '@/lib/sections'
 import { PREVIEW_CONTENT } from '@/data/previewSections'
 import { useLabel, verbatim } from '@/i18n/labels'
-import { useT } from '@/i18n'
+import { translate, useT, type Locale } from '@/i18n'
 import '@/i18n/enApp'
 
 /** Ready-made custom-section ideas — one click creates a pre-named section.
- *  The name becomes the section's own heading, so it is written in the
- *  interface's language: a Persian shelf should not put "Key Achievements"
- *  on a Persian resume. */
+ *  The button reads in the interface's language; the name it saves becomes
+ *  the section's heading, so it is written in the RESUME's language (its
+ *  dates' language, which the right-to-left setup sets to Persian on a
+ *  Persian page): an English resume edited from a Persian interface keeps
+ *  "Key Achievements", and a Persian one gets its Persian name. */
 const CUSTOM_STARTERS = [
   'gallery.starter.achievements',
   'gallery.starter.strengths',
@@ -22,6 +24,12 @@ const CUSTOM_STARTERS = [
   'gallery.starter.extracurriculars',
   'gallery.starter.portfolio',
 ] as const
+
+/** The heading a starter saves: in the resume's language, never the panel's. */
+export function starterHeading(doc: Pick<ResumeDocument, 'metadata'>, key: (typeof CUSTOM_STARTERS)[number]): string {
+  const language: Locale = doc.metadata.dates?.language === 'fa' ? 'fa' : 'en'
+  return translate(language, key)
+}
 
 /**
  * The "Add a section" gallery. Each card renders a live preview of the
@@ -92,7 +100,7 @@ export function SectionGallery({
                 <div className="pointer-events-none absolute inset-x-0 bottom-0 h-12" style={{ background: `linear-gradient(to top, ${pageBg}, transparent)` }} />
               </div>
               <div className="flex items-center justify-between gap-2 px-3.5 py-2.5">
-                <span className="truncate text-sm font-semibold text-foreground">{L(verbatim(sectionLabel(key, doc)))}</span>
+                <span className="truncate text-sm font-semibold text-foreground">{L(verbatim(DEFAULT_LABELS[key] ?? key))}</span>
                 {PlusBadge}
               </div>
             </button>
@@ -106,7 +114,7 @@ export function SectionGallery({
                   <button
                     key={n}
                     className="rounded-full border border-border bg-surface px-2.5 py-1 text-xs font-medium text-foreground transition hover:border-primary hover:bg-primary hover:text-white"
-                    onClick={() => onAddCustom(t(n))}
+                    onClick={() => onAddCustom(starterHeading(doc, n))}
                   >
                     {t(n)}
                   </button>

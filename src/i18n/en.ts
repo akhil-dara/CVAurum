@@ -183,8 +183,6 @@ export const en = {
   'new.pdfUnreadable':
     "Couldn't read this PDF, even with OCR — the scan may be very low quality. Try a sharper scan or a text-based PDF.",
   'new.pdfReadFailed': 'Could not read that PDF. Please try another file, or a text-based PDF.',
-  'new.importedTitle': 'Imported resume',
-  'new.resumeWord': 'Resume',
   'sample.title': 'Pick a starting example',
   'sample.body':
     'A complete resume for that job, written out in full — swap in your details, switch designs anytime. Everything in one is invented.',

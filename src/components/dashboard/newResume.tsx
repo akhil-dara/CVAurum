@@ -128,7 +128,7 @@ export function useResumeActions() {
         content,
         sample: true, // lay out exactly the sections we found
         fitted: false, // and print at the size set, like any resume not started from a picture
-        title: name ? `${name} — ${t('new.resumeWord')}` : t('new.importedTitle'),
+        title: name ? `${name} — Resume` : 'Imported resume',
       })
       await openImported(doc, { ...opts, ocr: meta.ocrPages.length > 0 })
     } catch (e) {
