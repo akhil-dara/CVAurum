@@ -10,6 +10,7 @@ import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowRight, FileText, FileUp, Lock } from 'lucide-react'
 import { demoDocument } from '@/data/demoDoc'
 import { TEMPLATE_COUNT, getTemplate } from '@/templates/registry'
+import { SITE } from '@/data/siteCopy'
 import { useLocale, useT, type MsgKey } from '@/i18n'
 import { PreviewThumb } from '@/components/preview/PreviewThumb'
 import type { ResumeDocument } from '@/types/document'
@@ -93,8 +94,10 @@ export function HeroTypeOnce({
   }
 
   // The headline's last word is the one set in the accent colour, in either
-  // language: the split is on " ", which both scripts use.
-  const [lead, last] = splitLastWord(t('land.heroTitle'))
+  // language: the split is on " ", which both scripts use. English reads
+  // SITE.hero, the one source the static HTML is built from too (seoPages.ts);
+  // only Persian reads the dictionary.
+  const [lead, last] = splitLastWord(locale === 'fa' ? t('land.heroTitle') : SITE.hero)
 
   return (
     <section id="hero-stage" className="relative overflow-hidden bg-[#f5f3ee] dark:bg-background">
