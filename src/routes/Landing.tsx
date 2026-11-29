@@ -16,6 +16,7 @@ import { HeroTypeOnce } from '@/components/landing/HeroTypeOnce'
 import { TemplateCarousel } from '@/components/landing/TemplateCarousel'
 import { Logo } from '@/components/ui/Logo'
 import { SiteMenuButton } from '@/components/site/SiteMenu'
+import { SiteFooter } from '@/components/site/SiteChrome'
 import { useResumeActions, NewResumeModal, SamplePicker } from '@/components/dashboard/newResume'
 import { InstallButton } from '@/components/ui/InstallButton'
 import { useTitle } from '@/lib/useTitle'
@@ -376,28 +377,11 @@ export function Landing() {
         </section>
       </main>
 
-      <footer className="border-t border-border">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-6 py-8 text-xs text-muted-foreground sm:flex-row">
-          <span className="inline-flex items-center gap-1.5">
-            <Logo compact to="/" /> · Built for everyone job hunting.
-          </span>
-          <span className="inline-flex items-center gap-3">
-            <Link className="transition hover:text-foreground" to="/templates">
-              Templates
-            </Link>
-            <Link className="transition hover:text-foreground" to="/examples">
-              Examples
-            </Link>
-            <Link className="transition hover:text-foreground" to="/prompts">
-              Prompts
-            </Link>
-            <a className="transition hover:text-foreground" href={REPO_URL} target="_blank" rel="noreferrer">
-              GitHub
-            </a>
-            <span>100% local · AGPL-3.0</span>
-          </span>
-        </div>
-      </footer>
+      {/* The site footer every public page ends in: the hub and every guide,
+          by name. The home page had a footer of its own with four links, so
+          once the app loaded the guides the pre-rendered HTML linked were gone
+          (SEO audit, 2026-11-29). */}
+      <SiteFooter />
 
       {chooser && (
         <NewResumeModal
