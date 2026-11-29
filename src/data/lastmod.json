@@ -1,7 +1,7 @@
 {
   "/": {
-    "hash": "f7d9717177ff3d83",
-    "lastmod": "2026-11-23"
+    "hash": "01dd1fd24e0c4460",
+    "lastmod": "2026-11-29"
   },
   "/templates": {
     "hash": "cdff7e423e0b69c2",
@@ -748,8 +748,8 @@
     "lastmod": "2026-11-09"
   },
   "/guides": {
-    "hash": "627cea2a5518945c",
-    "lastmod": "2026-11-09"
+    "hash": "4a9828d524a7e808",
+    "lastmod": "2026-11-29"
   },
   "/free-resume-builder": {
     "hash": "6677b004289f9acf",
@@ -762,6 +762,10 @@
   "/resume-builder-no-sign-up": {
     "hash": "76916ac5a1cd6be3",
     "lastmod": "2026-11-09"
+  },
+  "/offline-resume-builder": {
+    "hash": "c7b216f633a2585f",
+    "lastmod": "2026-11-29"
   },
   "/resume-format": {
     "hash": "53ade235f6700675",

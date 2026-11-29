@@ -14,10 +14,11 @@ import type { Region } from '@/data/library/types'
  * this design" and "Use this example" - anchors that named nothing.
  */
 
-/** The three tool pages, each with words that say what it is. */
+/** The tool pages, each with words that say what it is. */
 const TOOL_ANCHORS: readonly [slug: string, label: string][] = [
   ['free-resume-builder', 'Make it in the free resume builder'],
   ['resume-builder-no-sign-up', 'Start in a resume builder with no sign-up'],
+  ['offline-resume-builder', 'Keep working in the offline resume builder'],
   ['ats-resume-checker', 'Check it with the free ATS resume checker'],
 ]
 

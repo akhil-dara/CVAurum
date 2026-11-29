@@ -41,7 +41,7 @@ const graphOf = (json: string) => JSON.parse(json)['@graph'] as Record<string, a
 
 describe('the tool pages and the guides hub', () => {
   it('are linked from every design page and every example page, in the HTML and the Markdown twin', () => {
-    expect(TOOL_PATHS).toEqual(['/free-resume-builder', '/resume-builder-no-sign-up', '/ats-resume-checker'])
+    expect(TOOL_PATHS).toEqual(['/free-resume-builder', '/resume-builder-no-sign-up', '/offline-resume-builder', '/ats-resume-checker'])
     for (const id of allTemplateIds()) {
       const l = links(staticHtml(id))
       for (const p of [...TOOL_PATHS, ALL_GUIDES_LINK.href]) expect(l, `${id} ${p}`).toContain(p)
@@ -138,3 +138,17 @@ describe('the structured data of a design or an example page', () => {
     expect(collection(examplesJsonLd()).dateModified).toBe(newest(['/examples', ...samples]))
   })
 })
+
+describe('the home page once the app has loaded', () => {
+  // SEO audit, 2026-11-29: the home page's pre-rendered HTML linked every
+  // guide, but once the app loaded its own footer replaced that HTML with four
+  // links (Templates, Examples, Prompts, GitHub), so a reader or crawler that
+  // runs the script saw no guide at all. It now ends in the site footer every
+  // other public page uses: the hub and every guide, by name.
+  it('ends in the shared site footer, not a footer of its own', () => {
+    const landing = SRC('routes/Landing.tsx')
+    expect(landing).toContain('<SiteFooter />')
+    expect(landing).not.toMatch(/<footer[\s>]/)
+  })
+})
+

@@ -231,6 +231,58 @@ export const GUIDES: readonly Guide[] = [
     showcase: true,
   },
   {
+    slug: 'offline-resume-builder',
+    title: 'Offline Resume Builder: Make a Resume With No Internet · CVAurum',
+    heading: 'An offline resume builder that keeps working with no connection',
+    description: `Make and download a resume with no internet: open CVAurum once, then edit and export PDF or Word offline. ${TEMPLATE_COUNT} templates, free.`,
+    short: 'Offline resume builder',
+    intro: [
+      'Open CVAurum once while you are online, and from then on it opens, edits and exports with no connection at all — on a train, on a plane, or wherever the Wi-Fi gave up.',
+      'It is not a cached page that half works. The whole app runs in your browser: the templates, the ATS check and the PDF engine are all on your device, and so are your resumes.',
+    ],
+    sections: [
+      {
+        heading: 'What works offline',
+        paragraphs: ['Everything you need to write and send a resume:'],
+        list: [
+          `Every one of the ${TEMPLATE_COUNT} templates, editing on the page or in the side panel`,
+          'Saving, as you type, to your own browser',
+          'Downloading a PDF, a Word file or a JSON Resume file',
+          'The ATS check and the job-description keyword match',
+        ],
+      },
+      {
+        heading: 'How it works',
+        paragraphs: [
+          'The first visit stores the app and its fonts on your device, the way an installed app keeps its files. You can install it to your home screen or desktop from the browser, but you do not have to: the browser keeps it either way.',
+          'A resume exported while you are online also keeps the fonts its PDF uses, so the next export of it needs no connection. CVAurum makes no request to any other server, online or off, so there is nothing for it to miss when the connection drops.',
+        ],
+      },
+      {
+        heading: 'One thing to know',
+        paragraphs: [
+          'Open it once with a connection first: a browser cannot run an app it has never downloaded. Your resumes live in that browser, so keep a backup file of anything you would not want to type again.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'Can I make a resume without internet?',
+        a: 'Yes. After one visit with a connection, CVAurum opens, edits and exports PDF and Word files with no internet.',
+      },
+      {
+        q: 'Do I need to install anything?',
+        a: 'No. The browser keeps the app after your first visit. Installing it to your home screen or desktop is optional.',
+      },
+      {
+        q: 'Is the offline version free?',
+        a: 'Yes. There is one version, it is free, and it needs no account.',
+      },
+    ],
+    action: { label: 'Open the editor', href: '/app' },
+    showcase: true,
+  },
+  {
     slug: 'resume-format',
     title: 'Resume Format: Chronological, Functional or Hybrid · CVAurum',
     heading: 'Resume format: use reverse-chronological unless you have a clear reason not to',
