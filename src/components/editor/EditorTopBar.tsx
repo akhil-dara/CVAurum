@@ -19,6 +19,7 @@ import { onMenuKeyDown } from '@/lib/menuKeys'
 import { ThemeToggle } from '@/components/ui/ThemeToggle'
 import { HeaderLanguageChip } from '@/components/ui/LanguageToggle'
 import { useT } from '@/i18n'
+import '@/i18n/enApp'
 
 export function EditorTopBar({ doc }: { doc: ResumeDocument }) {
   const setTitle = useResumeStore((s) => s.setTitle)

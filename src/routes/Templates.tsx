@@ -42,6 +42,7 @@ import {
   templateFilterParams,
   type TemplateFilter,
 } from '@/lib/templateFilter'
+import '@/i18n/enSite'
 
 /** This page's own URL - index.html's head names the home page on every route. */
 const CANONICAL = 'https://cvaurum.com/templates'

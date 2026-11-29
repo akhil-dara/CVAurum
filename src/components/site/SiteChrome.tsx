@@ -18,6 +18,7 @@ import { Logo } from '@/components/ui/Logo'
 import { InstallButton } from '@/components/ui/InstallButton'
 import { SiteMenuButton } from './SiteMenu'
 import { cn } from '@/lib/utils'
+import '@/i18n/enSite'
 
 export const REPO_URL = 'https://github.com/akhil-dara/cvaurum'
 

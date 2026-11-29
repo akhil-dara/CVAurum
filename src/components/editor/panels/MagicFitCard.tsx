@@ -11,6 +11,7 @@ import { Slider, Toggle, Segmented } from '../fields/Controls'
 import { FitReadout } from './FitReadout'
 import { useT } from '@/i18n'
 import { T } from '@/i18n/T'
+import '@/i18n/enAts'
 
 type FitTarget = Metadata['page']['fit']['target']
 type FitPriority = Metadata['page']['fit']['priority']

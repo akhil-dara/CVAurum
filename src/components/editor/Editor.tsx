@@ -26,6 +26,7 @@ import { ResumePreview } from '@/components/preview/ResumePreview'
 import { useT } from '@/i18n'
 import { setItemDelete } from '@/templates/_shared/itemActions'
 import { deleteItem } from '@/store/deleteItem'
+import '@/i18n/enApp'
 
 const PANEL_TITLES = {
   content: 'panel.content',

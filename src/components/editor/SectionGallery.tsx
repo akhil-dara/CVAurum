@@ -8,6 +8,7 @@ import { sectionLabel } from '@/lib/sections'
 import { PREVIEW_CONTENT } from '@/data/previewSections'
 import { useLabel } from '@/i18n/labels'
 import { useT } from '@/i18n'
+import '@/i18n/enApp'
 
 /** Ready-made custom-section ideas — one click creates a pre-named section.
  *  The name becomes the section's own heading, so it is written in the

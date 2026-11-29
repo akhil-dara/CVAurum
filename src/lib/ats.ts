@@ -13,6 +13,7 @@ import { visibleDocument } from '@/lib/atsScope'
 import { LEGIBLE_BODY_PT } from '@/lib/fitReadout'
 import { usesArabicScript } from '@/data/fonts'
 import { translate, type Locale, type MsgKey } from '@/i18n/core'
+import '@/i18n/enAts'
 
 export type CheckStatus = 'pass' | 'warn' | 'fail'
 

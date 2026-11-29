@@ -21,6 +21,8 @@ import { useEditorStore } from '@/store/useEditorStore'
 import { useResumeStore } from '@/store/useResumeStore'
 import { useT } from '@/i18n'
 import { fill } from '@/i18n/fill'
+import '@/i18n/enApp'
+import '@/i18n/enAts'
 
 const ratio = (n: number) => `${n.toFixed(2)}:1`
 

@@ -12,6 +12,7 @@ import type { FitRules, FitVector } from './fitOnePage'
 import type { Metadata } from '@/types/metadata'
 import { fitLineHeight, typeFloor } from './fitOnePage'
 import { translate, type Locale } from '@/i18n/core'
+import '@/i18n/enAts'
 
 /** The result the preview records after every fit and pagination. */
 export interface FitResult {

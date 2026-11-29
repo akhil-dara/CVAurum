@@ -34,9 +34,21 @@ export function dirOf(locale: Locale): 'ltr' | 'rtl' {
   return locale === 'fa' ? 'rtl' : 'ltr'
 }
 
-/** The dictionaries loaded so far. English is always here; Persian joins it
- *  when `loadLocale('fa')` has run. */
-const DICTS: Partial<Record<Locale, Record<MsgKey, string>>> = { en }
+/** The English words loaded so far: the first page's share (en.ts) from the
+ *  start, and each further area (enSite.ts, enApp.ts, enAts.ts) as soon as
+ *  a module that uses it is imported, since importing that area is what calls
+ *  `registerEnglish`. */
+const ENGLISH: Partial<Record<MsgKey, string>> = { ...en }
+
+/** Add one area's English words to the lookup. Called by enSite.ts,
+ *  enApp.ts and enAts.ts as they load; nothing else should call it. */
+export function registerEnglish(words: Partial<Record<MsgKey, string>>): void {
+  Object.assign(ENGLISH, words)
+}
+
+/** The other languages' dictionaries loaded so far, all areas in one table.
+ *  Persian joins when `loadLocale('fa')` has run. */
+const DICTS: Partial<Record<Locale, Partial<Record<MsgKey, string>>>> = {}
 
 /** For each loaded language, its panel labels: an English label (the text a
  *  field is written with) to the key that translates it. English needs no
@@ -91,8 +103,7 @@ export function persianPack(): PersianPack | null {
  *  sentence is a smaller failure than "top.downloadPdf" on a button. So does a
  *  language whose dictionary has not loaded yet (`loadLocale`). */
 export function translate(locale: Locale, key: MsgKey, vars?: Record<string, string | number>): string {
-  const dict = DICTS[locale] ?? en
-  let text = dict[key] ?? en[key] ?? key
+  let text = DICTS[locale]?.[key] ?? ENGLISH[key] ?? key
   if (vars) {
     for (const [name, value] of Object.entries(vars)) text = text.split(`{${name}}`).join(String(value))
   }

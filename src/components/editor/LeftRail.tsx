@@ -2,6 +2,7 @@ import { FileText, Palette, LayoutTemplate, Target, PanelLeftClose, PanelLeft, E
 import { useEditorStore, type LeftTab } from '@/store/useEditorStore'
 import { cn } from '@/lib/utils'
 import { useT, type MsgKey } from '@/i18n'
+import '@/i18n/enApp'
 
 // The rail's four names live in the dictionary, so the tab a Persian editor
 // presses and the panel it opens cannot disagree.

@@ -3,6 +3,8 @@ import { useEditorStore } from '@/store/useEditorStore'
 import { CHIP } from './FitChip'
 import { useT } from '@/i18n'
 import { fill } from '@/i18n/fill'
+import '@/i18n/enApp'
+import '@/i18n/enAts'
 
 /** Opens the Design panel at the text-contrast card, from anywhere. */
 export function openContrast() {

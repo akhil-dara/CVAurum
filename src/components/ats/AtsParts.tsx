@@ -4,6 +4,7 @@ import { ATS_CATEGORY_KEYS, type AtsCategory, type AtsCheck, type AtsReport, typ
 import { cn } from '@/lib/utils'
 import { useT } from '@/i18n'
 import type { MsgKey } from '@/i18n/core'
+import '@/i18n/enAts'
 
 /**
  * The pieces of an ATS report that look the same wherever a report is read:

@@ -3,6 +3,7 @@ import type { ResumeDocument } from '@/types/document'
 import { useEditorStore } from '@/store/useEditorStore'
 import { formatFitReadout, formatFitSummary } from '@/lib/fitReadout'
 import { useLocale, useT } from '@/i18n'
+import '@/i18n/enAts'
 
 /** Under the Magic fit switch: one plain line - does it fit, and was the text
  *  made smaller - from the preview's own measurement, with the exact sizes

@@ -25,6 +25,7 @@ import { documentScript } from '@/lib/script'
 import { applyRtlSetup, setDatesLanguage, turnRtlOff, type PageScript } from '@/lib/rtlSetup'
 import { T } from '@/i18n/T'
 import { useT } from '@/i18n'
+import '@/i18n/enApp'
 
 /** Date languages written in Arabic script: offered only where the page is. */
 const ARABIC_SCRIPT_DATE_LANGUAGES = new Set(['fa', 'ar', 'ur'])

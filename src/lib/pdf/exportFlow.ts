@@ -15,6 +15,8 @@ import { useEditorStore } from '@/store/useEditorStore'
 import { useAppStore } from '@/store/useAppStore'
 import type { ResumeDocument } from '@/types/document'
 import { translate, type MsgKey } from '@/i18n/core'
+import '@/i18n/enApp'
+import '@/i18n/enAts'
 
 export async function runPdfExport(doc: ResumeDocument): Promise<void> {
   if (useEditorStore.getState().pdfExporting) return

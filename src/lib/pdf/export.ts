@@ -16,6 +16,7 @@ import { downloadBlob } from '@/lib/utils'
 import type { ResumeDocument } from '@/types/document'
 import { translate, type Locale } from '@/i18n/core'
 import { renderResumePdf, lastRenderedPageCount, PdfMultiPageUnsupportedError } from './render'
+import '@/i18n/enAts'
 
 /** What the export produced, for the user-facing outcome message. */
 export interface PdfExportResult {

@@ -11,6 +11,7 @@ import { simulateAts, worstAtsScore, type Severity } from '@/lib/atsSimulate'
 import { useLocale, useT } from '@/i18n'
 import { fill } from '@/i18n/fill'
 import { useLabel } from '@/i18n/labels'
+import '@/i18n/enAts'
 
 const VERDICT_RING: Record<string, string> = {
   clean: 'hsl(var(--success))',

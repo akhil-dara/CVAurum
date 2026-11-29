@@ -17,6 +17,7 @@ import { cn } from '@/lib/utils'
 import { T } from '@/i18n/T'
 import { useLocale, useT } from '@/i18n'
 import { fill } from '@/i18n/fill'
+import '@/i18n/enAts'
 
 /* ------------------------------------------------------- jump to the fault
  * A check that says "3 bullets use a first-person pronoun" is a note; one that

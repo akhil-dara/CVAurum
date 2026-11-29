@@ -10,6 +10,7 @@ import { ScanText, Copy, Check } from 'lucide-react'
 import type { ResumeDocument } from '@/types/document'
 import { resumeToAtsText } from '@/lib/atsText'
 import { useT } from '@/i18n'
+import '@/i18n/enAts'
 
 export function AtsSheet({ doc }: { doc: ResumeDocument }) {
   const t = useT()

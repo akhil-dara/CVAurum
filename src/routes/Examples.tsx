@@ -60,6 +60,7 @@ import { getTemplate } from '@/templates/registry'
 import { cn } from '@/lib/utils'
 import { useT } from '@/i18n'
 import { useLabel } from '@/i18n/labels'
+import '@/i18n/enSite'
 
 const CANONICAL = 'https://cvaurum.com/examples'
 

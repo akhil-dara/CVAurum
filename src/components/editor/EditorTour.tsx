@@ -14,6 +14,7 @@ import { X, ArrowRight, ArrowLeft, Sparkles } from 'lucide-react'
 import { isPhoneLayout } from '@/lib/layoutMode'
 import { TEMPLATE_COUNT } from '@/templates/registry'
 import { useT, type MsgKey } from '@/i18n'
+import '@/i18n/enApp'
 
 const TOUR_KEY = 'cvaurum:tour:v2'
 /** The command-palette shortcut as this machine spells it: one value for the

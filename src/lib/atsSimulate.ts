@@ -22,6 +22,7 @@ import { visibleDocument } from '@/lib/atsScope'
 import { htmlToText } from '@/lib/utils'
 import { cleanEmail } from '@/templates/_shared/atoms'
 import { translate, type Locale, type MsgKey } from '@/i18n/core'
+import '@/i18n/enAts'
 
 /** A dictionary lookup, bound to one language: what every finding below uses. */
 type Tx = (key: MsgKey, vars?: Record<string, string | number>) => string

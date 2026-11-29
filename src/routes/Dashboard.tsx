@@ -29,6 +29,7 @@ import { InstallButton } from '@/components/ui/InstallButton'
 import { useTitle } from '@/lib/useTitle'
 import { useLazyMount } from '@/components/preview/lazyMount'
 import { ThumbSkeleton } from '@/components/preview/ThumbSkeleton'
+import '@/i18n/enApp'
 
 const FOURTEEN_DAYS_MS = 14 * 24 * 60 * 60 * 1000
 // Settling grace before the backup-staleness notice can fire — same window the

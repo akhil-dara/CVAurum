@@ -6,6 +6,8 @@ import { useAppStore } from '@/store/useAppStore'
 import { fitSizesPt, shrinkWords } from '@/lib/fitReadout'
 import { useLocale, useT } from '@/i18n'
 import { fill } from '@/i18n/fill'
+import '@/i18n/enApp'
+import '@/i18n/enAts'
 
 /** Opens the Design panel at the Magic fit card, from anywhere. */
 export function openMagicFit() {

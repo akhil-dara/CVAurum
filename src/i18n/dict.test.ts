@@ -8,11 +8,21 @@
  * figure that would silently print as "{n}" in one language.
  */
 import { beforeAll, describe, expect, it } from 'vitest'
-import { en } from './en'
-import { fa } from './fa'
+import { en as enShell, type MsgKey } from './en'
+import { enApp } from './enApp'
+import { enAts } from './enAts'
+import { enSite } from './enSite'
+import { fa as faShell } from './fa'
+import { faApp } from './faApp'
+import { faAts } from './faAts'
+import { faSite } from './faSite'
 import { LOCALE_CHIP, LOCALE_NAME, dirOf, isLocale, loadLocale, translate } from './index'
 
-const keys = Object.keys(en) as (keyof typeof en)[]
+// Each language's areas, as one table: the split is where the words load,
+// not what they say.
+const en: Record<MsgKey, string> = { ...enShell, ...enSite, ...enApp, ...enAts }
+const fa: Record<MsgKey, string> = { ...faShell, ...faSite, ...faApp, ...faAts }
+const keys = Object.keys(en) as MsgKey[]
 const figures = (s: string) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort()
 
 describe('the interface dictionaries', () => {
@@ -21,6 +31,17 @@ describe('the interface dictionaries', () => {
 
   it('holds the same keys in both languages', () => {
     expect(Object.keys(fa).sort()).toEqual([...keys].sort())
+  })
+
+  it('files each key in one area only, the same one in both languages', () => {
+    const areas = [
+      [enShell, faShell],
+      [enSite, faSite],
+      [enApp, faApp],
+      [enAts, faAts],
+    ] as const
+    expect(areas.reduce((n, [e]) => n + Object.keys(e).length, 0)).toBe(keys.length)
+    for (const [e, f] of areas) expect(Object.keys(f).sort()).toEqual(Object.keys(e).sort())
   })
 
   it('says something in every language', () => {
@@ -39,7 +60,7 @@ describe('the interface dictionaries', () => {
     // that is all Latin ("ATS", "GitHub", "PDF") is a name, not a translation.
     // A row that is a NAME in both languages stands as it is: GitHub keeps its
     // name in Persian, and so does the Signature collection.
-    const names = new Set<keyof typeof en>([
+    const names = new Set<MsgKey>([
       'nav.github',
       'land.signature',
       // The gallery's chip for the Signature collection: a collection's name,

@@ -33,6 +33,7 @@ import { PROMPTS, PROMPTS_INTRO, SCHEMA_DOC, SITE, promptsPageMeta, type PromptE
 import { useSeo } from '@/lib/useSeo'
 import { cn } from '@/lib/utils'
 import { useLocale, useT } from '@/i18n'
+import '@/i18n/enSite'
 
 /** How long the button says "Copied" before going back to "Copy". */
 const COPIED_MS = 1800

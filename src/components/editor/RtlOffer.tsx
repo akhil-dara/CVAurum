@@ -31,6 +31,7 @@ import { useAppStore } from '@/store/useAppStore'
 import { useT } from '@/i18n'
 import { documentScript, pageLanguage } from '@/lib/script'
 import { applyRtlSetup, rtlOfferShown, rtlSetupSnapshot, undoRtlSetup } from '@/lib/rtlSetup'
+import '@/i18n/enApp'
 
 export function RtlOffer({ doc, raised = false }: { doc: ResumeDocument; raised?: boolean }) {
   const t = useT()

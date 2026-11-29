@@ -18,6 +18,7 @@ import { fitRulesOf } from '@/lib/fitReadout'
 import { pdfBaseName } from '@/lib/pdf'
 import { useT } from '@/i18n'
 import { TemplateRenderer } from '@/templates/TemplateRenderer'
+import '@/i18n/enAts'
 
 export function PrintPage() {
   const t = useT()

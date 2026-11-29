@@ -29,6 +29,7 @@ import {
 import type { TemplateTag } from '@/types/template'
 import { T } from '@/i18n/T'
 import { useT } from '@/i18n'
+import '@/i18n/enApp'
 
 /** Derived once from the registry - a new tag on a new design gets a chip. */
 const TAG_CHOICES = tagChoices(TEMPLATES)
