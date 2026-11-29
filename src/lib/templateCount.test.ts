@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { TEMPLATE_COUNT, TEMPLATES } from '@/templates/registry'
+import { FONTS } from '@/data/fonts'
 
 describe('the collection never claims a count it does not have', () => {
   it('counts what the registry holds', () => {
@@ -19,3 +20,16 @@ describe('the collection never claims a count it does not have', () => {
     for (const c of claims) expect(c).toBe(TEMPLATE_COUNT)
   })
 })
+
+describe('the README never claims a font count it does not have', () => {
+  // SEO audit, 2026-11-29: the README said 53 bundled fonts after the Arabic
+  // face made it 54, while llms.txt (built from FONTS) said 54. The README is
+  // written by hand, so this is what catches it the day a font is added.
+  it('agrees with the font list', () => {
+    const readme = readFileSync('README.md', 'utf8')
+    const claims = [...readme.matchAll(/(\d+)\s+(?:[\w,-]+\s+){0,3}fonts\b/g)].map((m) => Number(m[1]))
+    expect(claims.length).toBeGreaterThan(0)
+    for (const c of claims) expect(c).toBe(FONTS.length)
+  })
+})
+

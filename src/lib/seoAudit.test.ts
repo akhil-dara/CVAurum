@@ -241,7 +241,7 @@ describe('the comparison column', () => {
 })
 
 describe('designs on the thin guides', () => {
-  const SHOWN = ['free-resume-builder', 'resume-builder-no-sign-up']
+  const SHOWN = ['free-resume-builder', 'resume-builder-no-sign-up', 'offline-resume-builder']
 
   it('is a field on those two guides and no other', () => {
     expect(GUIDES.filter((g) => g.showcase).map((g) => g.slug)).toEqual(SHOWN)

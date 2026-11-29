@@ -873,6 +873,7 @@ describe('the guides', () => {
       'free-resume-builder',
       'ats-resume-checker',
       'resume-builder-no-sign-up',
+      'offline-resume-builder',
       'resume-format',
       'how-to-write-a-resume',
       'resume-for-freshers',

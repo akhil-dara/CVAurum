@@ -125,7 +125,6 @@ export const en = {
   'land.closingTitle': 'Start yours. It stays here.',
   'land.closingBody': 'No account, no upload, nothing to pay. Your resume is saved in this browser as you type.',
   'land.createMine': 'Create my resume',
-  'land.licence': '100% local · AGPL-3.0',
 
   // ------------------------------------------------------- Magic fit and the foot
   'foot.words': 'Words',

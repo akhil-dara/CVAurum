@@ -52,9 +52,9 @@ describe('the guides hub', () => {
     expect(llmsTxt()).toContain('https://cvaurum.com/guides')
   })
 
-  it('groups the eight writing guides apart from the three tool pages', () => {
+  it('groups the eight writing guides apart from the tool pages', () => {
     expect(WRITING).toHaveLength(8)
-    expect(TOOLS.map((g) => g.slug)).toEqual(['free-resume-builder', 'ats-resume-checker', 'resume-builder-no-sign-up'])
+    expect(TOOLS.map((g) => g.slug)).toEqual(['free-resume-builder', 'ats-resume-checker', 'resume-builder-no-sign-up', 'offline-resume-builder'])
     expect(guideKind('about')).toBe('about')
     expect(GUIDE_GROUPS.map((g) => g.guides.map((x) => x.slug))).toEqual([WRITING.map((g) => g.slug), TOOLS.map((g) => g.slug)])
   })
@@ -134,6 +134,7 @@ describe('design and example pages link to the guides', () => {
       '/resume-template-word',
       '/free-resume-builder',
       '/resume-builder-no-sign-up',
+      '/offline-resume-builder',
       '/ats-resume-checker',
     ])
   })
@@ -150,6 +151,7 @@ describe('design and example pages link to the guides', () => {
       '/resume-action-verbs',
       '/free-resume-builder',
       '/resume-builder-no-sign-up',
+      '/offline-resume-builder',
       '/ats-resume-checker',
     ])
   })

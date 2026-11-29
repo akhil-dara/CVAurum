@@ -13,8 +13,8 @@ import type { Region } from '@/data/library/types'
  * the Markdown twin and the structured data) renders from what is here.
  */
 
-/** The three pages that describe the app itself rather than give writing advice. */
-const TOOL_SLUGS: readonly string[] = ['free-resume-builder', 'ats-resume-checker', 'resume-builder-no-sign-up']
+/** The pages that describe the app itself rather than give writing advice. */
+const TOOL_SLUGS: readonly string[] = ['free-resume-builder', 'ats-resume-checker', 'resume-builder-no-sign-up', 'offline-resume-builder']
 
 /**
  * writing: advice on writing a resume; an article with an author and a date.
