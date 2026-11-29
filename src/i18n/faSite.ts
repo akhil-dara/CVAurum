@@ -9,7 +9,7 @@ import type { SiteKey } from './enSite'
 
 export const faSite: Record<SiteKey, string> = {
   // ------------------------------------------------------- پنل طراحی
-  'design.useDesign': 'همین طرح را بکار',
+  'design.useDesign': 'از این طرح استفاده کن',
 
   // ------------------------------------------------------- داشبورد و دیالوگ‌هایش
   'tpl.title': '{n} قالب رزومه، همه رایگان',
@@ -29,7 +29,7 @@ export const faSite: Record<SiteKey, string> = {
   'tpl.strict': 'سخت‌گیرانه‌ترین چیدمان‌ها',
   'tpl.strictTip':
     'هر طرح متن قابل انتخاب خروجی می‌دهد؛ این گزینه به ساده‌ترین چیدمان‌های تک‌ستونی محدود می‌کند، مطمئن‌ترین انتخاب با پارسر سختگیر.',
-  'tpl.use': 'بکار',
+  'tpl.use': 'استفاده کن',
   'tpl.aboutDesign': 'دربارهٔ این طرح',
   'tpl.fullSizeAria': 'نمایش تمام‌اندازهٔ طرح {name}',
   'tpl.fullSizeTitle': 'نمایش {name} در اندازهٔ کامل',

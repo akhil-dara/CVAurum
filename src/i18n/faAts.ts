@@ -52,7 +52,7 @@ export const faAts: Record<AtsKey, string> = {
   'fit.nothingBetter': 'در چارچوب قواعدت چیز بهتری نیست.',
   'fit.checkAgain': 'دوباره بررسی کن',
   'fit.suggestMoves': 'پیشنهاد جابه‌جایی',
-  'fit.theseGetThere': 'این‌ها می‌رسانند:',
+  'fit.theseGetThere': 'با یکی از این‌ها جا می‌شود:',
   'fit.shortenInstead': 'چند بولت را کوتاه کن، یا بخشی را از منوی ⋯ آن بیرون بگذار.',
   'fit.shortBody': '{pages} به متن {body} نیاز دارد، کمتر از کف {floor} تو.',
   'fit.shortAny': '{pages} با هیچ اندازهٔ متنی نمی‌شود: روی صفحه بیشتر از گنجایش هست.',

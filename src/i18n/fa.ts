@@ -126,7 +126,7 @@ export const fa: Record<ShellKey, string> = {
   'foot.noLabel': 'هیچ — شماره تنها می‌ایستد',
   'foot.addName': 'نامت را اضافه کن',
   'foot.useYourName': 'از نام خودت استفاده کن',
-  'foot.useDefaults': 'پیش‌فرض‌ها را بکار',
+  'foot.useDefaults': 'از پیش‌فرض‌ها استفاده کن',
   'foot.kickerNote':
     'فقط تزئین — واژه‌های خودت، هرگز خوانده‌شده توسط ATS. یک سمت را خالی بگذار تا خالی بماند.',
 
@@ -134,7 +134,7 @@ export const fa: Record<ShellKey, string> = {
   'ui.close': 'بستن',
   'shelf.prev': 'طرح‌های پیشین',
   'shelf.next': 'طرح‌های بعدی',
-  'shelf.useThis': 'همین را بکار',
+  'shelf.useThis': 'از همین استفاده کن',
   'shelf.startWith': 'با طرح {name} شروع کن',
   'shelf.pageIn': 'صفحه‌ای با طرح {name}',
 
