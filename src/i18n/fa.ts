@@ -17,6 +17,7 @@ import type { ShellKey } from './en'
 export const fa: Record<ShellKey, string> = {
   // ------------------------------------------------------------ the interface
   'ui.language': 'زبان',
+  'ui.persianUnavailable': 'فارسی بارگیری نشد. اتصالت را بررسی کن و دوباره امتحان کن.',
   'ui.switchToPersian': 'تغییر زبان برنامه به فارسی',
   'ui.switchToEnglish': 'تغییر زبان برنامه به انگلیسی',
   'ui.darkMode': 'رفتن به حالت تاریک',

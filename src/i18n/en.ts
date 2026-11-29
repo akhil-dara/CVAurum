@@ -33,6 +33,8 @@ export const en = {
   'ui.language': 'Language',
   'ui.switchToPersian': 'Switch the interface to Persian',
   'ui.switchToEnglish': 'Switch the interface to English',
+  // Shown in English whatever the interface: it says Persian is not here.
+  'ui.persianUnavailable': 'Persian could not be loaded. Check your connection and try again.',
   'ui.darkMode': 'Switch to dark mode',
   'ui.lightMode': 'Switch to light mode',
   'ui.darkModeRow': 'Dark mode',
