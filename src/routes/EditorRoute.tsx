@@ -5,9 +5,12 @@ import { useResumeStore } from '@/store/useResumeStore'
 import { useAutosave } from '@/hooks/useAutosave'
 import { Editor } from '@/components/editor/Editor'
 import { useTitle } from '@/lib/useTitle'
+import { useT } from '@/i18n'
+import '@/i18n/enApp'
 
 export function EditorRoute() {
-  useTitle('Resume Editor · CVAurum')
+  const t = useT()
+  useTitle(t('editor.docTitle'))
   const { id } = useParams<{ id: string }>()
   const load = useResumeStore((s) => s.load)
   const close = useResumeStore((s) => s.close)

@@ -226,6 +226,8 @@ export const en = {
   'gear.iconAutoTitle': "The glyph this section's title suggests ({glyph})",
   'gear.iconAria': '{name} icon',
   'common.myResumesSaved': 'My resumes, {n} saved',
+  'land.docTitle': 'CVAurum — Free Open-Source Resume Builder (Local, Private, ATS-Ready)',
+  'notFound.docTitle': 'Page not found · CVAurum',
 } as const
 
 export type ShellKey = keyof typeof en

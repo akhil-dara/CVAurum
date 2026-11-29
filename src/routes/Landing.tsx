@@ -37,7 +37,7 @@ export function Landing() {
   const persian = locale === 'fa' ? persianPack()?.site : undefined
   const comparison = persian?.comparison ?? SITE.comparison
   const faq = persian?.faq ?? SITE.faq
-  useTitle('CVAurum — Free Open-Source Resume Builder (Local, Private, ATS-Ready)')
+  useTitle(t('land.docTitle'))
   const library = useAppStore((s) => s.library)
   const { create, importFile, importPdf } = useResumeActions()
   const fileRef = useRef<HTMLInputElement>(null)

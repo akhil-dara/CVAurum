@@ -22,9 +22,12 @@ import { uid, debounce, cn, safeHref } from '@/lib/utils'
 import { Logo } from '@/components/ui/Logo'
 import { ThemeToggle } from '@/components/ui/ThemeToggle'
 import { useTitle } from '@/lib/useTitle'
+import { useT } from '@/i18n'
+import '@/i18n/enApp'
 
 export function Tracker() {
-  useTitle('Job Application Tracker · CVAurum')
+  const t = useT()
+  useTitle(t('tracker.docTitle'))
   const [apps, setApps] = useState<JobApplication[]>([])
   const [loaded, setLoaded] = useState(false)
   const [activeId, setActiveId] = useState<string | null>(null)

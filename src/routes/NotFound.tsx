@@ -1,6 +1,7 @@
 import { Link, useLocation } from 'react-router-dom'
 import { FileText, LayoutGrid, Home } from 'lucide-react'
 import { useTitle } from '@/lib/useTitle'
+import { useT } from '@/i18n'
 
 /**
  * The page for an address the app has no route for. Before this existed an
@@ -10,7 +11,8 @@ import { useTitle } from '@/lib/useTitle'
  * it (the root layout that removes the splash is not rendered for an error).
  */
 export function NotFound() {
-  useTitle('Page not found · CVAurum')
+  const t = useT()
+  useTitle(t('notFound.docTitle'))
   const { pathname } = useLocation()
   return (
     <main className="flex min-h-screen flex-col items-center justify-center gap-5 bg-background px-6 py-16 text-center text-foreground">

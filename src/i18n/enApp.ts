@@ -903,6 +903,8 @@ export const enApp = {
   'gallery.matchOne': '{n} match',
   'tour.skipShort': 'Skip',
   'top.findCommand': 'Find a command…',
+  'editor.docTitle': 'Resume Editor · CVAurum',
+  'tracker.docTitle': 'Job Application Tracker · CVAurum',
 } as const
 
 export type AppKey = keyof typeof enApp

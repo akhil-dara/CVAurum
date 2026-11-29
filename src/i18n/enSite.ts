@@ -90,6 +90,8 @@ export const enSite = {
   'pr.pasteNote': 'It opens as a resume you can edit. Leaving the code fence on is fine.',
   'pr.pasteAria': 'The JSON Resume document your assistant produced',
   'pr.openIt': 'Open it as a resume',
+  'tpl.docTitle': 'All {n} Resume Templates — Free & ATS-Ready · CVAurum',
+  'ex.docTitle': '{n} Resume Examples by Job — Free to Edit · CVAurum',
 } as const
 
 export type SiteKey = keyof typeof enSite
