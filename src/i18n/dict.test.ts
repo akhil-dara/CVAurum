@@ -101,7 +101,7 @@ describe('the language itself', () => {
 
   it('fills figures and leaves no {slot} behind', () => {
     expect(translate('en', 'common.myResumesCount', { n: 3 })).toBe('My resumes (3)')
-    expect(translate('fa', 'common.myResumesCount', { n: 3 })).toBe('رزومه‌های من (3)')
+    expect(translate('fa', 'common.myResumesCount', { n: 3 })).toBe('رزومه‌های من (۳)')
     expect(translate('fa', 'top.downloadPdf', { n: 3 })).not.toContain('{')
   })
 })

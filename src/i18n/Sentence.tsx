@@ -6,9 +6,15 @@
  */
 import { Fragment, type ReactNode } from 'react'
 import { templateParts } from './fill'
+import { figure } from './core'
+import { useLocale } from './index'
 
+/** A number value is written in the interface's digits, as `translate`
+ *  writes one (core.ts `figure`); an element is placed as it is. */
 export function Sentence({ text, values }: { text: string; values: Record<string, ReactNode> }): ReactNode {
+  const locale = useLocale()
+  const shown = (v: ReactNode) => (typeof v === 'number' ? figure(locale, v) : v)
   return templateParts(text).map((part, i) =>
-    i % 2 === 0 ? part : <Fragment key={i}>{part in values ? values[part] : `{${part}}`}</Fragment>
+    i % 2 === 0 ? part : <Fragment key={i}>{part in values ? shown(values[part]) : `{${part}}`}</Fragment>
   )
 }

@@ -8,7 +8,7 @@ import { useMemo, useState } from 'react'
 import { ScanSearch, Check, AlertTriangle, XCircle, CircleCheck, Sparkles } from 'lucide-react'
 import type { ResumeDocument } from '@/types/document'
 import { simulateAts, worstAtsScore, type Severity } from '@/lib/atsSimulate'
-import { useLocale, useT } from '@/i18n'
+import { figure, useLocale, useT } from '@/i18n'
 import { useLabel } from '@/i18n/labels'
 import { Sentence } from '@/i18n/Sentence'
 import '@/i18n/enAts'
@@ -59,7 +59,7 @@ export function AtsSimulator({ doc }: { doc: ResumeDocument }) {
           text={t('ats.simBody')}
           values={{
             score: (
-              <span className="font-semibold" style={{ color: worst >= 85 ? VERDICT_RING.clean : worst >= 65 ? VERDICT_RING.minor : VERDICT_RING.risk }}>{worst}</span>
+              <span className="font-semibold" style={{ color: worst >= 85 ? VERDICT_RING.clean : worst >= 65 ? VERDICT_RING.minor : VERDICT_RING.risk }}>{figure(locale, worst)}</span>
             ),
           }}
         />

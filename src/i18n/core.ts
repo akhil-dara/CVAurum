@@ -98,6 +98,19 @@ export function persianPack(): PersianPack | null {
   return persian
 }
 
+let persianDigits: Intl.NumberFormat | null = null
+
+/** A value as a sentence in `locale` prints it. The Persian sentences write
+ *  their own numbers in Persian digits, so a NUMBER filled in is written the
+ *  same way (no grouping: a count or a year, never 1,234). A string is
+ *  printed as it is: a file name, a link, typed text, or a figure already
+ *  put into words by its own sentence. English is returned untouched. */
+export function figure(locale: Locale, value: string | number): string | number {
+  if (locale !== 'fa' || typeof value !== 'number') return value
+  persianDigits ??= new Intl.NumberFormat('fa-IR', { useGrouping: false })
+  return persianDigits.format(value)
+}
+
 /** One sentence in one language, with `{n}`-style figures filled in.
  *
  *  Missing keys fall back to English rather than to the key: a stray English
@@ -107,5 +120,9 @@ export function translate(locale: Locale, key: MsgKey, vars?: Record<string, str
   const text = DICTS[locale]?.[key] ?? ENGLISH[key] ?? key
   // One pass over the template (fill.ts), so a value that contains "{x}"
   // is printed as it is rather than filled again by a later name.
-  return vars ? fill(text, vars) : text
+  if (!vars) return text
+  if (locale === 'en') return fill(text, vars)
+  const shown: Record<string, string | number> = {}
+  for (const name in vars) shown[name] = figure(locale, vars[name])
+  return fill(text, shown)
 }

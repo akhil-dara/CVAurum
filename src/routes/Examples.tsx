@@ -57,7 +57,7 @@ import { useTitle } from '@/lib/useTitle'
 import { useCanonical } from '@/lib/useCanonical'
 import { getTemplate } from '@/templates/registry'
 import { cn } from '@/lib/utils'
-import { useT } from '@/i18n'
+import { figure, useLocale, useT } from '@/i18n'
 import { useLabel, type Label } from '@/i18n/labels'
 import '@/i18n/enSite'
 import { Sentence } from '@/i18n/Sentence'
@@ -87,6 +87,7 @@ const SORTS: { value: SortKey; label: Label }[] = [
 
 export function Examples() {
   const t = useT()
+  const locale = useLocale()
   const L = useLabel()
   // the same title the pre-rendered page carries (lib/seoLibrary)
   useTitle(t('ex.docTitle', { n: SAMPLE_COUNT }))
@@ -334,7 +335,7 @@ export function Examples() {
               <p className="text-sm text-muted-foreground" aria-live="polite">
                 <Sentence
                   text={t(shown.length === 1 ? 'ex.countOne' : 'ex.count')}
-                  values={{ n: <strong className="font-semibold tabular-nums text-foreground">{shown.length}</strong> }}
+                  values={{ n: <strong className="font-semibold tabular-nums text-foreground">{figure(locale, shown.length)}</strong> }}
                 />
               </p>
               {chosen.map((c) => (

@@ -22,6 +22,7 @@ export {
   LOCALE_NAME,
   LOCALE_CHIP,
   dirOf,
+  figure,
   isLocale,
   isLocaleLoaded,
   loadLocale,
