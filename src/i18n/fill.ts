@@ -3,10 +3,18 @@
  *
  * "Fits {pages} · text {pt}" holds the order the words go in — which differs
  * by language — so the sentence lives in the dictionary whole and the values
- * are filled into it here.
+ * are filled into it here. `translate` fills through this, so there is one
+ * reading of a template, in one pass: a value that itself contains "{x}" is
+ * printed as it is.
  */
+
+/** The template cut at its placeholders: text, name, text, name, …, text. */
+export function templateParts(template: string): string[] {
+  return template.split(/\{(\w+)\}/)
+}
+
 export function fill(template: string, vars: Record<string, string | number>): string {
-  return template.replace(/\{(\w+)\}/g, (whole, key: string) =>
-    key in vars ? String(vars[key]) : whole
-  )
+  return templateParts(template)
+    .map((part, i) => (i % 2 === 0 ? part : part in vars ? String(vars[part]) : `{${part}}`))
+    .join('')
 }

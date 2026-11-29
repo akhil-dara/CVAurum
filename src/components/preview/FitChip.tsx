@@ -5,7 +5,6 @@ import { useResumeStore } from '@/store/useResumeStore'
 import { useAppStore } from '@/store/useAppStore'
 import { fitSizesPt, shrinkWords } from '@/lib/fitReadout'
 import { useLocale, useT } from '@/i18n'
-import { fill } from '@/i18n/fill'
 import '@/i18n/enApp'
 import '@/i18n/enAts'
 
@@ -53,7 +52,7 @@ export function FitChip({ doc }: { doc: ResumeDocument }) {
         <button type="button" data-testid="fit-chip" onClick={openMagicFit} title={t('chip.openMagicFit')} className={CHIP}>
           <Wand2 className="h-3.5 w-3.5 text-muted-foreground" aria-hidden />
           <span className="whitespace-nowrap">
-            {result ? fill(t('chip.fits'), { pages, pt: pt(setPt) }) : fill(t('chip.text'), { pt: pt(setPt) })}
+            {result ? t('chip.fits', { pages, pt: pt(setPt) }) : t('chip.text', { pt: pt(setPt) })}
           </span>
         </button>
         {fitOn && (
@@ -86,7 +85,7 @@ export function FitChip({ doc }: { doc: ResumeDocument }) {
         onClick={openMagicFit}
         title={
           shrunk
-            ? fill(t('chip.shrunkTitle'), { body: pt(body), set: pt(setPt) })
+            ? t('chip.shrunkTitle', { body: pt(body), set: pt(setPt) })
             : t('chip.openMagicFit')
         }
         className={CHIP}
@@ -98,10 +97,10 @@ export function FitChip({ doc }: { doc: ResumeDocument }) {
           {!result
             ? t('chip.magicFit')
             : short
-              ? fill(t('chip.outOfReach'), { pages, target: doc.metadata.page.fit.target })
+              ? t('chip.outOfReach', { pages, target: doc.metadata.page.fit.target })
             : shrunk
-              ? <>{fill(t('chip.fitsBare'), { pages })} · <span className={`phone:hidden${said.warn ? ' font-semibold text-amber-800 dark:text-amber-300' : ''}`}>{said.words} ({pt(body)})</span><span className={`desk:hidden${said.warn ? ' font-semibold text-amber-800 dark:text-amber-300' : ''}`}>{pt(body)}</span></>
-              : fill(t('chip.fits'), { pages, pt: pt(body) })}
+              ? <>{t('chip.fitsBare', { pages })} · <span className={`phone:hidden${said.warn ? ' font-semibold text-amber-800 dark:text-amber-300' : ''}`}>{said.words} ({pt(body)})</span><span className={`desk:hidden${said.warn ? ' font-semibold text-amber-800 dark:text-amber-300' : ''}`}>{pt(body)}</span></>
+              : t('chip.fits', { pages, pt: pt(body) })}
         </span>
         {offers.length > 0 && (
           <span className="rounded-full bg-primary px-1.5 text-[11px] font-semibold text-primary-foreground">

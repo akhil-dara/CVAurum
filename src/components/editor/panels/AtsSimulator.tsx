@@ -9,7 +9,6 @@ import { ScanSearch, Check, AlertTriangle, XCircle, CircleCheck, Sparkles } from
 import type { ResumeDocument } from '@/types/document'
 import { simulateAts, worstAtsScore, type Severity } from '@/lib/atsSimulate'
 import { useLocale, useT } from '@/i18n'
-import { fill } from '@/i18n/fill'
 import { useLabel } from '@/i18n/labels'
 import '@/i18n/enAts'
 
@@ -49,7 +48,7 @@ export function AtsSimulator({ doc }: { doc: ResumeDocument }) {
     <div className="space-y-3">
       <div className="flex items-center gap-2">
         <ScanSearch className="h-4 w-4 text-primary" />
-        <h3 className="text-sm font-semibold">{fill(t('ats.simTitle'), { n: reports.length })}</h3>
+        <h3 className="text-sm font-semibold">{t('ats.simTitle', { n: reports.length })}</h3>
         <span className="ms-auto inline-flex items-center gap-1 rounded-full bg-muted px-2 py-0.5 text-[11px] font-medium text-muted-foreground">
           <Sparkles className="h-3 w-3" /> {t('ats.onDevice')}
         </span>
@@ -69,7 +68,7 @@ export function AtsSimulator({ doc }: { doc: ResumeDocument }) {
               key={r.id}
               onClick={() => setSel(r.id)}
               className={`flex flex-col items-center gap-1 rounded-lg border px-1 py-2 transition ${on ? 'border-primary bg-primary/5' : 'border-border hover:border-primary/40'}`}
-              title={fill(t('ats.parseScoreTitle'), { name: r.name, score: r.score })}
+              title={t('ats.parseScoreTitle', { name: r.name, score: r.score })}
             >
               <span className="text-[11px] font-semibold leading-none">{r.name}</span>
               <span className="text-sm font-bold tabular-nums" style={{ color: VERDICT_RING[r.verdict] }}>{r.score}</span>
@@ -96,12 +95,12 @@ export function AtsSimulator({ doc }: { doc: ResumeDocument }) {
             <Field
               ok={active.extracted.roles > 0}
               warn={active.extracted.rolesScrambled}
-              label={`${active.extracted.roles === 1 ? t('ats.roleOne') : fill(t('ats.roles'), { n: active.extracted.roles })}${active.extracted.rolesScrambled ? t('ats.roleOrderRisk') : ''}`}
+              label={`${active.extracted.roles === 1 ? t('ats.roleOne') : t('ats.roles', { n: active.extracted.roles })}${active.extracted.rolesScrambled ? t('ats.roleOrderRisk') : ''}`}
             />
             <Field
               ok={active.extracted.skills > 0}
               warn={active.extracted.skillsLost > 0}
-              label={`${active.extracted.skills === 1 ? t('ats.skillOne') : fill(t('ats.skills'), { n: active.extracted.skills })}${active.extracted.skillsLost ? fill(t('ats.skillsLost'), { n: active.extracted.skillsLost }) : ''}`}
+              label={`${active.extracted.skills === 1 ? t('ats.skillOne') : t('ats.skills', { n: active.extracted.skills })}${active.extracted.skillsLost ? t('ats.skillsLost', { n: active.extracted.skillsLost }) : ''}`}
             />
           </div>
         </div>

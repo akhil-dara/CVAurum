@@ -2,7 +2,6 @@ import { AlertTriangle, CheckCircle2 } from 'lucide-react'
 import { useEditorStore } from '@/store/useEditorStore'
 import { CHIP } from './FitChip'
 import { useT } from '@/i18n'
-import { fill } from '@/i18n/fill'
 import '@/i18n/enApp'
 import '@/i18n/enAts'
 
@@ -41,7 +40,7 @@ export function ContrastChip() {
         <AlertTriangle className="h-3.5 w-3.5 text-amber-700 dark:text-amber-400" aria-hidden />
       )}
       <span className="whitespace-nowrap">
-        {ok ? t('opt.easyToRead') : fill(t(n === 1 ? 'chip.hardLine' : 'chip.hardLines'), { n })}
+        {ok ? t('opt.easyToRead') : t(n === 1 ? 'chip.hardLine' : 'chip.hardLines', { n })}
       </span>
     </button>
   )

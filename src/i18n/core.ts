@@ -9,6 +9,7 @@
  * it, so a component still imports `useT` and `Locale` from `@/i18n`.
  */
 import { en, type MsgKey } from './en'
+import { fill } from './fill'
 import type { PersianPack } from './faPack'
 
 export type { MsgKey }
@@ -103,9 +104,8 @@ export function persianPack(): PersianPack | null {
  *  sentence is a smaller failure than "top.downloadPdf" on a button. So does a
  *  language whose dictionary has not loaded yet (`loadLocale`). */
 export function translate(locale: Locale, key: MsgKey, vars?: Record<string, string | number>): string {
-  let text = DICTS[locale]?.[key] ?? ENGLISH[key] ?? key
-  if (vars) {
-    for (const [name, value] of Object.entries(vars)) text = text.split(`{${name}}`).join(String(value))
-  }
-  return text
+  const text = DICTS[locale]?.[key] ?? ENGLISH[key] ?? key
+  // One pass over the template (fill.ts), so a value that contains "{x}"
+  // is printed as it is rather than filled again by a later name.
+  return vars ? fill(text, vars) : text
 }

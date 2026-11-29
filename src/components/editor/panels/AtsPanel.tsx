@@ -16,7 +16,6 @@ import { useEditorStore } from '@/store/useEditorStore'
 import { cn } from '@/lib/utils'
 import { T } from '@/i18n/T'
 import { useLocale, useT } from '@/i18n'
-import { fill } from '@/i18n/fill'
 import '@/i18n/enAts'
 
 /* ------------------------------------------------------- jump to the fault
@@ -178,10 +177,10 @@ function WritingCard({ doc }: { doc: ResumeDocument }) {
             {report.score >= 85 ? t('ats.sharp') : report.score >= 65 ? t('ats.good') : t('ats.punch')}
           </p>
           <p className="mt-1 text-xs text-muted-foreground">
-            {fill(t('ats.bulletsClean'), { clean: report.cleanCount, total: report.bulletCount })}
-            {report.totals['no-metric'] ? ` · ${fill(t('ats.missingMetric'), { n: report.totals['no-metric'] })}` : ''}
+            {t('ats.bulletsClean', { clean: report.cleanCount, total: report.bulletCount })}
+            {report.totals['no-metric'] ? ` · ${t('ats.missingMetric', { n: report.totals['no-metric'] })}` : ''}
             {report.totals['weak-opener']
-              ? ` · ${fill(t('ats.weakOpeners'), { n: report.totals['weak-opener'] })}`
+              ? ` · ${t('ats.weakOpeners', { n: report.totals['weak-opener'] })}`
               : ''}
           </p>
         </div>
@@ -206,7 +205,7 @@ function WritingCard({ doc }: { doc: ResumeDocument }) {
                       <span className="min-w-0">
                         <span className={WSEV_COLOR[i.severity]}>{i.message}</span>
                         {i.suggestion && (
-                          <span className="text-muted-foreground"> {fill(t('ats.try'), { s: i.suggestion })}</span>
+                          <span className="text-muted-foreground"> {t('ats.try', { s: i.suggestion })}</span>
                         )}
                       </span>
                     </li>
@@ -217,7 +216,7 @@ function WritingCard({ doc }: { doc: ResumeDocument }) {
           </div>
           {worthShowing.length > 4 && (
             <button className="btn-ghost btn-sm w-full" onClick={() => setOpenAll((o) => !o)}>
-              {openAll ? t('ats.showFewer') : fill(t('ats.showAll'), { n: worthShowing.length })}
+              {openAll ? t('ats.showFewer') : t('ats.showAll', { n: worthShowing.length })}
             </button>
           )}
         </>
@@ -290,21 +289,21 @@ export function AtsPanel({ doc }: { doc: ResumeDocument }) {
               <FileText className="h-3.5 w-3.5" />{' '}
               {/* "~2 pages" was a guess from the word count. When the preview
                   has measured the real document there is nothing to hedge. */}
-              {fill(t('ats.wordsPages'), {
+              {t('ats.wordsPages', {
                 words: report.wordCount,
-                pages: `${fitResult ? '' : '~'}${report.pages === 1 ? t('ats.pageOne') : fill(t('ats.pageMany'), { n: report.pages })}`,
+                pages: `${fitResult ? '' : '~'}${report.pages === 1 ? t('ats.pageOne') : t('ats.pageMany', { n: report.pages })}`,
               })}
             </span>
           </p>
           <p className="mt-1 text-xs text-muted-foreground">
-            {fill(t('ats.quantified'), { done: report.quantifiedCount, total: report.bulletCount })}
+            {t('ats.quantified', { done: report.quantifiedCount, total: report.bulletCount })}
           </p>
           <p className="mt-1 text-xs text-muted-foreground" data-ats-scope>
-            {scope.sections === 1 ? t('ats.analysingOne') : fill(t('ats.analysing'), { n: scope.sections })}
+            {scope.sections === 1 ? t('ats.analysingOne') : t('ats.analysing', { n: scope.sections })}
             {scope.excluded > 0 && (
               <>
                 {' · '}
-                {scope.excluded === 1 ? t('ats.excludedOne') : fill(t('ats.excluded'), { n: scope.excluded })}
+                {scope.excluded === 1 ? t('ats.excludedOne') : t('ats.excluded', { n: scope.excluded })}
               </>
             )}
           </p>
@@ -349,7 +348,7 @@ export function AtsPanel({ doc }: { doc: ResumeDocument }) {
               <Ring value={report.jd.matchRate} label={t('ats.jdLabel')} size={80} />
               <div className="text-sm">
                 <p className="font-medium">
-                  {fill(t('ats.jdMatched'), { matched: report.jd.matched.length, total: report.jd.keywords.length })}
+                  {t('ats.jdMatched', { matched: report.jd.matched.length, total: report.jd.keywords.length })}
                 </p>
                 <p className="mt-1 text-xs text-muted-foreground"><T text="Found in your resume vs. extracted from the job post." /></p>
               </div>

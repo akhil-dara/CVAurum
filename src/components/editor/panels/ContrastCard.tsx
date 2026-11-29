@@ -20,7 +20,6 @@ import type { ContrastGroup } from '@/lib/a11y'
 import { useEditorStore } from '@/store/useEditorStore'
 import { useResumeStore } from '@/store/useResumeStore'
 import { useT } from '@/i18n'
-import { fill } from '@/i18n/fill'
 import '@/i18n/enApp'
 import '@/i18n/enAts'
 
@@ -150,9 +149,9 @@ export function ContrastCard() {
       </div>
       <p className="text-xs leading-snug text-muted-foreground">
         {groups.length
-          ? fill(t('contrast.some'), { bad: report.findings.length, n: report.checked })
-          : fill(t('contrast.all'), { n: report.checked })}
-        {unread > 0 && ` ${fill(t('contrast.unread'), { n: unread })}`}
+          ? t('contrast.some', { bad: report.findings.length, n: report.checked })
+          : t('contrast.all', { n: report.checked })}
+        {unread > 0 && ` ${t('contrast.unread', { n: unread })}`}
       </p>
       {groups.length > 0 && (
         <ul className="space-y-1.5">
