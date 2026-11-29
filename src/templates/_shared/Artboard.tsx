@@ -32,6 +32,7 @@ import { fitLineHeight } from '@/lib/fitOnePage'
 
 const FIT_AS_SET: FitVector = { type: 1, space: 1 }
 import { applyKeywordFit, fitHeadingWords, refitWhenFontsReady } from '@/lib/pdf/keywordFit'
+import { settleLatinBlocks } from '@/lib/latinBlocks'
 import { settleLooseLines } from '@/lib/pdf/looseLines'
 import { entryLogos } from '@/lib/entryLogos'
 import { SectionBody } from './sections'
@@ -2004,6 +2005,9 @@ export function Artboard({
   // wrap identical to the previewed one.
   useLayoutEffect(() => {
     if (!rootRef.current) return
+    // First, on a mirrored page: English paragraphs read left to right, so a
+    // full stop ends the sentence instead of opening it (latinBlocks.ts).
+    settleLatinBlocks(rootRef.current)
     // Headings first: shrinking one changes the width available to nothing
     // else, but it must be settled before keywords are measured against it.
     fitHeadingWords(rootRef.current)
