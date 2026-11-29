@@ -5,7 +5,7 @@
  */
 import { SkipLink } from '@/components/ui/SkipLink'
 import { CreateButton, HeaderThemeToggle, PhoneResumesLink } from '@/components/site/HeaderActions'
-import { LanguageToggle } from '@/components/ui/LanguageToggle'
+import { HeaderLanguageChip } from '@/components/ui/LanguageToggle'
 import { useT, useLocale } from '@/i18n'
 import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -108,10 +108,10 @@ export function Landing() {
               <Github className="h-4 w-4" /> {t('nav.github')}
             </a>
             <InstallButton />
-            {/* The switch sits on the FRONT DOOR, not only behind the editor:
-                someone who wants the app in Persian has to be able to say so
-                before they have a resume. Always visible, phone included. */}
-            <LanguageToggle />
+            {/* The switch sits on the FRONT DOOR for a visitor who may want
+                Persian (src/i18n/chip.ts), phone included; everyone else
+                finds it as a row in the menu. */}
+            <HeaderLanguageChip />
             <HeaderThemeToggle />
             {/* Below sm: "My resumes" for someone who has any (HeaderActions.tsx);
                 the menu lists it as a row as well. */}

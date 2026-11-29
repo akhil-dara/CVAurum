@@ -17,7 +17,7 @@ import { Logo } from '@/components/ui/Logo'
 import { usePopoverA11y } from '@/templates/_shared/popoverA11y'
 import { onMenuKeyDown } from '@/lib/menuKeys'
 import { ThemeToggle } from '@/components/ui/ThemeToggle'
-import { LanguageToggle } from '@/components/ui/LanguageToggle'
+import { HeaderLanguageChip } from '@/components/ui/LanguageToggle'
 import { useT } from '@/i18n'
 
 export function EditorTopBar({ doc }: { doc: ResumeDocument }) {
@@ -286,7 +286,7 @@ export function EditorTopBar({ doc }: { doc: ResumeDocument }) {
         </div>
 
         <div className="hidden items-center gap-1 lg:flex">
-          <LanguageToggle />
+          <HeaderLanguageChip />
           <ThemeToggle />
         </div>
 

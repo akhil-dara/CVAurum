@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { Plus } from 'lucide-react'
 import { useAppStore } from '@/store/useAppStore'
 import { ThemeToggle } from '@/components/ui/ThemeToggle'
-import { LanguageToggle } from '@/components/ui/LanguageToggle'
+import { HeaderLanguageChip } from '@/components/ui/LanguageToggle'
 import { useT } from '@/i18n'
 
 /**
@@ -51,12 +51,13 @@ export function HeaderThemeToggle() {
   return <ThemeToggle className={n ? 'btn-icon hidden sm:inline-flex' : 'btn-icon'} />
 }
 
-/** The language switch, with the same budget rule as the theme switch: on a
+/** The language switch, shown only to a visitor who may want Persian
+ *  (src/i18n/chip.ts), with the same budget rule as the theme switch: on a
  *  phone that also carries "My resumes" both move into the menu sheet, which
  *  lists them as rows. */
 export function HeaderLanguageToggle() {
   const n = useSavedCount()
-  return <LanguageToggle className={n ? 'btn-icon hidden sm:inline-flex' : 'btn-icon'} />
+  return <HeaderLanguageChip className={n ? 'btn-icon hidden sm:inline-flex' : 'btn-icon'} />
 }
 
 /** Create, as a word where there is room for one and as its icon where

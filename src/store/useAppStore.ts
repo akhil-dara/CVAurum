@@ -11,6 +11,7 @@ import {
   type AppSettings,
 } from '@/lib/storage'
 import type { ResumeDocument } from '@/types/document'
+import { asksForPersian } from '@/i18n/chip'
 
 type ToastKind = 'info' | 'success' | 'error'
 export interface Toast {
@@ -53,7 +54,13 @@ export const useAppStore = create<AppState>((set, get) => ({
     // the landing page (needs zero documents) and the editor (loads its own
     // one by id). It fills in behind the first paint now, and the two
     // consumers (dashboard, landing) key on libraryLoaded.
-    const settings = await loadSettings()
+    let settings = await loadSettings()
+    // A link that asks for Persian (`?lang=fa`) switches the interface, and
+    // the choice is kept like one made with the chip.
+    if (settings.locale !== 'fa' && typeof location !== 'undefined' && asksForPersian(location.search)) {
+      settings = { ...settings, locale: 'fa' }
+      void saveSettings(settings)
+    }
     set({ settings, settingsLoaded: true })
     get().applyAppearance()
     void loadAllDocs().then((library) => set({ library, libraryLoaded: true }))

@@ -1,5 +1,6 @@
 import { useAppStore } from '@/store/useAppStore'
 import { LOCALE_CHIP, useLocale, useT, type Locale } from '@/i18n'
+import { showLanguageChip } from '@/i18n/chip'
 
 /**
  * The interface's language switch, beside the light/dark one and built the
@@ -33,4 +34,24 @@ export function LanguageToggle({ className = 'btn-icon' }: { className?: string 
       </span>
     </button>
   )
+}
+
+/** Once a header has shown the chip it keeps it for the visit, so switching
+ *  back to English does not pull the button out from under the finger. */
+let chipShown = false
+
+/** Whether this visitor gets the chip in header rows (src/i18n/chip.ts). */
+export function useLanguageChip(): boolean {
+  const locale = useLocale()
+  if (chipShown) return true
+  const languages = typeof navigator !== 'undefined' ? (navigator.languages ?? [navigator.language]) : []
+  const search = typeof location !== 'undefined' ? location.search : ''
+  chipShown = showLanguageChip({ languages: languages.filter(Boolean), locale, search })
+  return chipShown
+}
+
+/** The chip as a header shows it: only for a visitor who has a reason to want
+ *  Persian. Everyone else has the Language row of a menu. */
+export function HeaderLanguageChip({ className }: { className?: string }) {
+  return useLanguageChip() ? <LanguageToggle className={className} /> : null
 }

@@ -22,7 +22,7 @@ import type { ResumeDocument } from '@/types/document'
 import { PreviewThumb } from '@/components/preview/PreviewThumb'
 import { Logo } from '@/components/ui/Logo'
 import { ThemeToggle } from '@/components/ui/ThemeToggle'
-import { LanguageToggle } from '@/components/ui/LanguageToggle'
+import { HeaderLanguageChip } from '@/components/ui/LanguageToggle'
 import { useT, useLocale, t as tt } from '@/i18n'
 import { useResumeActions, NewResumeModal, SamplePicker } from '@/components/dashboard/newResume'
 import { InstallButton } from '@/components/ui/InstallButton'
@@ -342,7 +342,7 @@ export function Dashboard() {
                 </>
               )}
             </div>
-            <LanguageToggle className="btn-icon h-10 w-10 sm:h-9 sm:w-9" />
+            <HeaderLanguageChip className="btn-icon h-10 w-10 sm:h-9 sm:w-9" />
             <ThemeToggle className="btn-icon h-10 w-10 sm:h-9 sm:w-9" />
           </div>
         </div>
