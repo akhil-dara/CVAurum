@@ -7,7 +7,7 @@ import { cloneElement, isValidElement, useEffect, useLayoutEffect, useMemo, useR
 import type { ResumeDocument } from '@/types/document'
 import { contactLabel, contactLines, contactsInSidebar, type ContactLine } from './contacts'
 import type { RenderMode, TemplateConfig } from '@/types/template'
-import { fontStack, ensureFont } from '@/data/fonts'
+import { fontStack, ensureFont, usesArabicScript } from '@/data/fonts'
 import { MM_TO_PX, PAGE_DIMENSIONS } from '@/types/metadata'
 import { emptySectionsShown, metaColumnOn, resolveOrder, sectionLabel } from '@/lib/sections'
 import { cn, safeHref } from '@/lib/utils'
@@ -1380,7 +1380,12 @@ function Header({
       </>
     )
   /** The header's classes, plus the one that says it carries art. */
-  const hcls = (variantClass: string) => `rm-header ${variantClass}${art ? ' rm-header-art' : ''}`
+  // A name in Arabic script drops below the line further than a Latin one
+  // (the yeh's dots reach 0.46 of the size); the class gives it room to clear
+  // the role underneath (artboard.css). A Latin name is untouched.
+  const arabicName = usesArabicScript(b.name ?? '')
+  const hcls = (variantClass: string) =>
+    `rm-header ${variantClass}${art ? ' rm-header-art' : ''}${arabicName ? ' rm-name-arabic' : ''}`
 
   // The stats band, where the author asked for it: in the band's own slot
   // under the gradient, at the foot of any other header.

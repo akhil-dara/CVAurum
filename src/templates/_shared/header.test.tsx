@@ -323,3 +323,30 @@ describe('section headings on the canvas', () => {
     expect(out).not.toMatch(/rm-section-title-text[^>]*contenteditable/)
   })
 })
+
+/**
+ * A name in Arabic script drops lower than a Latin one: the yeh's dots reach
+ * 0.46 of the size below the line, and the name's line ended 0.37 below it, so
+ * on a Persian or Arabic resume the dots touched the role underneath (owner
+ * report, 2026-11-29). The header says so, and the name takes the room only
+ * then: a Latin name is laid out exactly as before.
+ */
+describe('a name in Arabic script', () => {
+  const header = (name: string, edit: boolean) => {
+    const doc = createDocument({ sample: true })
+    doc.content.basics.name = name
+    const html = edit
+      ? renderToStaticMarkup(<TemplateRenderer doc={doc} mode="preview" edit={() => {}} editMeta={() => {}} />)
+      : renderToStaticMarkup(<TemplateRenderer doc={doc} mode="print" />)
+    return html.match(/<header class="[^"]*"/)?.[0] ?? ''
+  }
+  for (const edit of [false, true]) {
+    it(`${edit ? 'editing' : 'printing'}: marks the header, so the name keeps clear of the role`, () => {
+      expect(header('علي', edit)).toContain('rm-name-arabic')
+    })
+    it(`${edit ? 'editing' : 'printing'}: a Latin name leaves the header as it was`, () => {
+      expect(header('Alex Morgan', edit)).not.toContain('rm-name-arabic')
+    })
+  }
+})
+

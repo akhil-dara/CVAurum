@@ -291,6 +291,14 @@
 .rm-header-banner .rm-name {
   text-indent: 0;
 }
+/* A name in Arabic script: its deepest letters (the dots under yeh) reach
+   0.46 of the size below the line, and a 1.05 line with the 0.2em margin
+   ends about 0.37 below it, so the dots touched the role (owner report,
+   2026-11-29). Padding, not margin, so it adds to whatever margin a design
+   sets. Only such a name gets it (Artboard.tsx, rm-name-arabic). */
+.rm-header.rm-name-arabic .rm-name {
+  padding-bottom: 0.26em;
+}
 .rm-headline {
   font-size: calc(var(--rm-fs) * 1.15 * var(--rm-headline-mul, 1));
   font-weight: 500;
