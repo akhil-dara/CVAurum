@@ -302,7 +302,7 @@ export function Examples() {
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2.5">
               <label className="relative min-w-[13rem] flex-1">
-                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                <Search className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                 <input
                   ref={searchRef}
                   type="search"

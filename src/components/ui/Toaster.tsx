@@ -27,7 +27,7 @@ export function Toaster() {
       // its taps (the card is pointer-events-auto). Sit above the bar below
       // md - the same breakpoint that turns the bar back into the desktop
       // left rail - and keep the desktop corner unchanged.
-      className={`pointer-events-none fixed right-4 z-[100] flex w-80 max-w-[calc(100vw-2rem)] flex-col gap-2 transition-[bottom] duration-200 md:bottom-4 ${
+      className={`pointer-events-none fixed end-4 z-[100] flex w-80 max-w-[calc(100vw-2rem)] flex-col gap-2 transition-[bottom] duration-200 md:bottom-4 ${
         exporting ? 'bottom-[8.5rem]' : 'bottom-20'
       }`}
     >

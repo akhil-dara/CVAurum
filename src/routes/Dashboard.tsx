@@ -320,7 +320,7 @@ export function Dashboard() {
               {backupMenu && (
                 <>
                   <div className="fixed inset-0 z-10" onClick={() => setBackupMenu(false)} />
-                  <div className="card absolute right-0 z-20 mt-1 w-60 overflow-hidden p-1 shadow-float">
+                  <div className="card absolute end-0 z-20 mt-1 w-60 overflow-hidden p-1 shadow-float">
                     <button className="btn-ghost h-auto w-full flex-col items-start gap-0 py-1.5" onClick={onBackup}>
                       <span className="text-sm font-medium">{t('dash.exportBackup')}</span>
                       <span className="text-[11px] font-normal text-muted-foreground">
@@ -673,7 +673,7 @@ function ResumeCard({ doc, onOpen, onChanged }: { doc: ResumeDocument; onOpen: (
           {menu && (
             <>
               <div className="fixed inset-0 z-10" onClick={() => setMenu(false)} />
-              <div className="card absolute right-0 z-20 mt-1 w-36 overflow-hidden p-1 shadow-float">
+              <div className="card absolute end-0 z-20 mt-1 w-36 overflow-hidden p-1 shadow-float">
                 <button className="btn-ghost w-full justify-start" onClick={duplicate}>
                   <Copy className="h-4 w-4" /> {t('dash.duplicate')}
                 </button>

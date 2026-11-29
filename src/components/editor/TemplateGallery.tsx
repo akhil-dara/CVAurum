@@ -88,7 +88,7 @@ export function TemplateGallery({ doc }: { doc: ResumeDocument }) {
         <T text={phone ? 'Tap Preview on a card for a full-size look.' : 'Hover a card for a full-size look.'} />
       </p>
       <label className="relative block">
-        <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
+        <Search className="pointer-events-none absolute start-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
         <input
           type="search"
           value={filter.query}
