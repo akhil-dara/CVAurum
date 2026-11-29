@@ -14,6 +14,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { linkTarget } from '@/lib/pdf/links'
+import { useLabel } from '@/i18n/labels'
 
 /** Approximate bar height, used only to decide whether it fits above. */
 const BAR_H = 40
@@ -43,6 +44,7 @@ function selectionInside(host: HTMLElement | null): Range | null {
 }
 
 export function FormatBar({ hostRef, onCommit }: { hostRef: { current: HTMLElement | null }; onCommit: () => void }) {
+  const L = useLabel()
   const [at, setAt] = useState<{ top: number; left: number; below: boolean } | null>(null)
   const [linking, setLinking] = useState(false)
   const [href, setHref] = useState('')
@@ -156,7 +158,7 @@ export function FormatBar({ hostRef, onCommit }: { hostRef: { current: HTMLEleme
   return createPortal(
     <div
       role="toolbar"
-      aria-label="Text formatting"
+      aria-label={L('Text formatting')}
       className="fixed z-[80] rounded-lg border border-border bg-surface p-1 shadow-float"
       // Positioned with an inline transform rather than utility classes: the
       // bar must sit exactly on the selection, and a missing utility fails
@@ -195,12 +197,12 @@ export function FormatBar({ hostRef, onCommit }: { hostRef: { current: HTMLEleme
             }}
             onKeyUp={(e) => e.stopPropagation()}
             onInput={(e) => e.stopPropagation()}
-            placeholder="Paste or type a link"
-            aria-label="Link address"
+            placeholder={L('Paste or type a link')}
+            aria-label={L('Link address')}
             className="h-7 w-56 rounded border border-border bg-surface-muted px-2 text-xs text-foreground outline-none focus:border-primary"
           />
           <button type="button" onClick={applyLink} className="h-7 rounded px-2 text-xs font-medium hover:bg-surface-muted">
-            Apply
+            {L('Apply')}
           </button>
         </div>
       ) : (
@@ -220,8 +222,8 @@ export function FormatBar({ hostRef, onCommit }: { hostRef: { current: HTMLEleme
           <span className="mx-0.5 h-4 w-px bg-border" aria-hidden="true" />
           <button
             type="button"
-            title="Link"
-            aria-label="Link"
+            title={L('Link')}
+            aria-label={L('Link')}
             onClick={() => setLinking(true)}
             className="h-7 w-7 rounded text-sm text-foreground hover:bg-surface-muted"
           >
@@ -229,8 +231,8 @@ export function FormatBar({ hostRef, onCommit }: { hostRef: { current: HTMLEleme
           </button>
           <button
             type="button"
-            title="Clear formatting"
-            aria-label="Clear formatting"
+            title={L('Clear formatting')}
+            aria-label={L('Clear formatting')}
             onClick={() => run('removeFormat')}
             className={`${coarse() ? 'h-10 w-10 text-sm' : 'h-7 w-7 text-xs'} rounded text-muted-foreground hover:bg-surface-muted`}
           >

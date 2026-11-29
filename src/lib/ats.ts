@@ -14,6 +14,7 @@ import { LEGIBLE_BODY_PT } from '@/lib/fitReadout'
 import { usesArabicScript } from '@/data/fonts'
 import { translate, type Locale, type MsgKey } from '@/i18n/core'
 import '@/i18n/enAts'
+import type { LabelText } from '@/i18n/labelTable'
 
 export type CheckStatus = 'pass' | 'warn' | 'fail'
 
@@ -40,7 +41,7 @@ export type CheckStatus = 'pass' | 'warn' | 'fail'
  */
 export type AtsCategory = 'file' | 'content' | 'writing' | 'format'
 
-export const ATS_CATEGORY_LABELS: Record<AtsCategory, string> = {
+export const ATS_CATEGORY_LABELS: Record<AtsCategory, LabelText> = {
   file: 'Can a parser read the file',
   content: 'What is on the page',
   writing: 'How it is written',

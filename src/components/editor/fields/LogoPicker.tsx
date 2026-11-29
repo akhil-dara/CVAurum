@@ -9,6 +9,7 @@ import { ImageCropper } from '../ImageCropper'
 import { Labeled } from './Inputs'
 import { MAX_ENTRY_LOGOS, moveLogoTo } from '@/lib/entryLogos'
 import type { Label } from '@/i18n/labels'
+import { useLabel } from '@/i18n/labels'
 
 export function LogoPicker({
   label = 'Logo',
@@ -19,6 +20,7 @@ export function LogoPicker({
   value?: string
   onChange: (v: string) => void
 }) {
+  const L = useLabel()
   const inputRef = useRef<HTMLInputElement>(null)
   const [cropSrc, setCropSrc] = useState<string | null>(null)
   const pick = (file?: File) => {
@@ -56,7 +58,7 @@ export function LogoPicker({
           type="button"
           className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-md border border-border bg-white transition hover:border-primary/60"
           onClick={() => inputRef.current?.click()}
-          title={value ? 'Replace logo' : 'Add a small logo (shown beside the entry)'}
+          title={value ? L('Replace logo') : L('Add a small logo (shown beside the entry)')}
         >
           {value ? (
             <img src={value} alt="" className="h-full w-full object-contain p-0.5" />
@@ -69,14 +71,14 @@ export function LogoPicker({
             type="button"
             className="btn-icon h-7 w-7"
             onClick={() => onChange('')}
-            title="Remove logo"
-            aria-label="Remove logo"
+            title={L('Remove logo')}
+            aria-label={L('Remove logo')}
           >
             <X className="h-3.5 w-3.5" />
           </button>
         ) : (
           <span className="text-[11px] leading-tight text-muted-foreground">
-            Optional — appears beside the entry; size adjustable via the section&apos;s Style button.
+            {L('Optional — appears beside the entry; size adjustable via the section\'s Style button.')}
           </span>
         )}
       </div>
@@ -102,6 +104,7 @@ export function LogosPicker({
   logos: string[]
   onLogos: (next: string[]) => void
 }) {
+  const L = useLabel()
   const inputRef = useRef<HTMLInputElement>(null)
   const [cropSrc, setCropSrc] = useState<string | null>(null)
   // Which slot the next picked file fills: an index to replace, or the end.
@@ -162,7 +165,7 @@ export function LogosPicker({
                 className="btn-icon h-7 w-5 coarse:h-10 coarse:w-8"
                 onClick={() => move(i, -1)}
                 aria-label={`Move logo ${i + 1} left`}
-                title="Move left"
+                title={L('Move left')}
               >
                 <ChevronLeft className="h-3.5 w-3.5" />
               </button>
@@ -183,8 +186,8 @@ export function LogosPicker({
                 type="button"
                 className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-md border border-border bg-white transition hover:border-primary/60 coarse:h-11 coarse:w-11"
                 onClick={() => open(i)}
-                title={logos.length > 1 ? 'Replace logo, or drag to reorder' : 'Replace logo'}
-                aria-label={logos.length > 1 ? `Replace logo ${i + 1} of ${logos.length}` : 'Replace logo'}
+                title={logos.length > 1 ? L('Replace logo, or drag to reorder') : L('Replace logo')}
+                aria-label={logos.length > 1 ? `Replace logo ${i + 1} of ${logos.length}` : L('Replace logo')}
               >
                 <img src={src} alt="" className="h-full w-full object-contain p-0.5" />
               </button>
@@ -192,8 +195,8 @@ export function LogosPicker({
                 type="button"
                 className="absolute -right-1.5 -top-1.5 flex h-4 w-4 items-center justify-center rounded-full border border-border bg-surface text-muted-foreground shadow-sm before:absolute before:-inset-1.5 before:content-[''] hover:text-danger coarse:h-6 coarse:w-6 coarse:before:-inset-2.5"
                 onClick={() => onLogos(logos.filter((_, j) => j !== i))}
-                aria-label={logos.length > 1 ? `Remove logo ${i + 1}` : 'Remove logo'}
-                title="Remove logo"
+                aria-label={logos.length > 1 ? `Remove logo ${i + 1}` : L('Remove logo')}
+                title={L('Remove logo')}
               >
                 <X className="h-2.5 w-2.5" />
               </button>
@@ -205,9 +208,9 @@ export function LogosPicker({
             type="button"
             className="flex h-9 items-center gap-1 rounded-md border border-dashed border-border px-2.5 text-xs text-muted-foreground transition hover:border-primary/60 hover:text-foreground coarse:h-11"
             onClick={() => open(logos.length)}
-            title="Add another logo, for a joint degree or a joint venture"
+            title={L('Add another logo, for a joint degree or a joint venture')}
           >
-            + Add another
+            {L('+ Add another')}
           </button>
         ) : null}
       </div>

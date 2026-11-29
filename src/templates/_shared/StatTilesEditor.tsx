@@ -14,8 +14,10 @@ import type { ResumeDocument } from '@/types/document'
 import type { Metadata } from '@/types/metadata'
 import type { MetaEditFn } from './Editable'
 import { DEFAULT_STAT_ORDER, deriveStat, type StatKind, type StatTile } from '@/lib/stats'
+import { useLabel, type LabelText } from '@/i18n/labels'
+import { fill } from '@/i18n/fill'
 
-const KINDS: { kind: StatKind; name: string }[] = [
+const KINDS: { kind: StatKind; name: LabelText }[] = [
   { kind: 'years', name: 'Years of experience' },
   { kind: 'companies', name: 'Companies' },
   { kind: 'projects', name: 'Projects' },
@@ -35,6 +37,7 @@ function currentTiles(layout: Metadata['layout']): StatTile[] {
 }
 
 export function StatTilesEditor({ doc, editMeta }: { doc: ResumeDocument; editMeta: MetaEditFn }) {
+  const L = useLabel()
   const layout = doc.metadata.layout
   const tiles = currentTiles(layout)
   const derived = useMemo(
@@ -75,7 +78,7 @@ export function StatTilesEditor({ doc, editMeta }: { doc: ResumeDocument; editMe
             })
           }
         />
-        Show numbers
+        {L('Show numbers')}
       </label>
       {layout.stats && (
         <>
@@ -95,23 +98,21 @@ export function StatTilesEditor({ doc, editMeta }: { doc: ResumeDocument; editMe
                     disabled={!checked && (!d || tiles.length >= MAX)}
                     onChange={() => toggle(k.kind)}
                   />
-                  <span className="flex-1">{k.name}</span>
-                  <span className="text-muted-foreground">{d ? `${d.value} ${d.label}`.trim() : 'no data'}</span>
+                  <span className="flex-1">{L(k.name)}</span>
+                  <span className="text-muted-foreground">{d ? `${d.value} ${d.label}`.trim() : L('no data')}</span>
                 </label>
               )
             })}
           </div>
           <div className="mt-2 flex items-center justify-between text-[11px] text-muted-foreground">
-            <span>
-              {tiles.length} of {MAX}
-            </span>
+            <span>{fill(L('{n} of {max}'), { n: tiles.length, max: MAX })}</span>
             <button
               type="button"
               className="btn-outline btn-xs phone:h-10 phone:px-3 phone:text-sm"
               disabled={tiles.length >= MAX}
               onClick={() => write([...tiles, { id: newId(), kind: 'custom', value: '', label: '' }])}
             >
-              <Plus className="h-3 w-3" /> Custom
+              <Plus className="h-3 w-3" /> {L('Custom')}
             </button>
           </div>
           <ol className="mt-1.5 flex flex-col gap-1.5">
@@ -121,12 +122,12 @@ export function StatTilesEditor({ doc, editMeta }: { doc: ResumeDocument; editMe
                 <li key={t.id} className="rounded-lg border border-border p-1.5">
                   <div className="flex items-center gap-1 phone:gap-2">
                     <span className="flex-1 text-[11px] font-medium phone:text-sm">
-                      {t.kind === 'custom' ? 'Custom' : KINDS.find((k) => k.kind === t.kind)?.name}
+                      {t.kind === 'custom' ? L('Custom') : L(KINDS.find((k) => k.kind === t.kind)?.name ?? 'Custom')}
                     </span>
                     <button
                       type="button"
                       className="btn-icon h-6 w-6 phone:h-10 phone:w-10"
-                      aria-label="Move up"
+                      aria-label={L('Move up')}
                       disabled={i === 0}
                       onClick={() => move(i, -1)}
                     >
@@ -135,7 +136,7 @@ export function StatTilesEditor({ doc, editMeta }: { doc: ResumeDocument; editMe
                     <button
                       type="button"
                       className="btn-icon h-6 w-6 phone:h-10 phone:w-10"
-                      aria-label="Move down"
+                      aria-label={L('Move down')}
                       disabled={i === tiles.length - 1}
                       onClick={() => move(i, 1)}
                     >
@@ -144,7 +145,7 @@ export function StatTilesEditor({ doc, editMeta }: { doc: ResumeDocument; editMe
                     <button
                       type="button"
                       className="btn-icon h-6 w-6 phone:h-10 phone:w-10"
-                      aria-label="Remove"
+                      aria-label={L('Remove')}
                       onClick={() => write(tiles.filter((x) => x.id !== t.id))}
                     >
                       <Trash2 className="h-3 w-3" />
@@ -153,21 +154,21 @@ export function StatTilesEditor({ doc, editMeta }: { doc: ResumeDocument; editMe
                   <div className="mt-1 flex gap-1">
                     <input
                       className="input h-7 w-16 px-1.5 text-xs phone:h-10 phone:w-20 phone:text-sm"
-                      placeholder={d?.value ?? 'value'}
+                      placeholder={d?.value ?? L('value')}
                       value={t.value ?? ''}
                       onChange={(e) => patch(t.id, { value: e.target.value })}
-                      aria-label="Value"
+                      aria-label={L('Value')}
                     />
                     <input
                       className="input h-7 min-w-0 flex-1 px-1.5 text-xs phone:h-10 phone:text-sm"
-                      placeholder={d?.label || 'label'}
+                      placeholder={d?.label || L('label')}
                       value={t.label ?? ''}
                       onChange={(e) => patch(t.id, { label: e.target.value })}
-                      aria-label="Label"
+                      aria-label={L('Label')}
                     />
                   </div>
                   {t.kind === 'custom' && !(t.value || '').trim() && (
-                    <p className="mt-1 text-[10px] text-muted-foreground">Type a value or this tile is not drawn.</p>
+                    <p className="mt-1 text-[10px] text-muted-foreground">{L('Type a value or this tile is not drawn.')}</p>
                   )}
                 </li>
               )

@@ -25,6 +25,8 @@ import { Columns2, X } from 'lucide-react'
 import { useResumeStore } from '@/store/useResumeStore'
 import { moveSectionTo, sectionLabel, panelColumns, adoptShownSections } from '@/lib/sections'
 import type { ResumeDocument } from '@/types/document'
+import { useLabel } from '@/i18n/labels'
+import { fill } from '@/i18n/fill'
 
 /**
  * Sections that carry the resume's narrative and must keep the wide column:
@@ -54,6 +56,7 @@ export function ColumnBalanceHint({
   rootRef: RefObject<HTMLDivElement | null>
   doc: ResumeDocument
 }) {
+  const L = useLabel()
   const [gap, setGap] = useState<Gap | null>(null)
   const [open, setOpen] = useState(false)
   const [dismissed, setDismissed] = useState(false)
@@ -127,16 +130,16 @@ export function ColumnBalanceHint({
           type="button"
           className="flex max-w-full items-center gap-1.5 rounded-full border border-dashed border-current/40 bg-surface/85 px-2.5 py-1 text-[11px] font-medium text-foreground shadow-sm backdrop-blur transition hover:border-primary hover:text-primary"
           onClick={() => setOpen((v) => !v)}
-          title="This column has empty space — move a section into it"
+          title={L('This column has empty space — move a section into it')}
         >
           <Columns2 className="h-3.5 w-3.5 shrink-0" />
-          <span className="truncate">{Math.round(gap.heightPx)}px free — fill it?</span>
+          <span className="truncate">{fill(L('{px}px free — fill it?'), { px: Math.round(gap.heightPx) })}</span>
         </button>
         {open && (
           <div className="mt-1.5 w-full max-w-[190px] rounded-lg border border-border bg-surface p-1 text-start shadow-float">
             <div className="flex items-center justify-between px-1.5 py-1">
-              <span className="text-[10.5px] uppercase tracking-wide text-muted-foreground">Move to sidebar</span>
-              <button className="btn-icon h-5 w-5" onClick={() => setDismissed(true)} aria-label="Dismiss">
+              <span className="text-[10.5px] uppercase tracking-wide text-muted-foreground">{L('Move to sidebar')}</span>
+              <button className="btn-icon h-5 w-5" onClick={() => setDismissed(true)} aria-label={L('Dismiss')}>
                 <X className="h-3 w-3" />
               </button>
             </div>

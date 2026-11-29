@@ -20,23 +20,26 @@
 import { useEffect, useRef, useState } from 'react'
 import { X } from 'lucide-react'
 import { useEditorStore } from '@/store/useEditorStore'
+import { useLabel } from '@/i18n/labels'
 
 /** Floating status pill (lives OUTSIDE the scaled sheet — sticky needs an
  *  untransformed ancestor). The one interactive piece of the skim view. */
 export function SkimPill() {
+  const L = useLabel()
   const setSkimView = useEditorStore((s) => s.setSkimView)
   return (
     <div className="pointer-events-none sticky top-12 z-20 flex h-0 justify-center overflow-visible">
       <div className="pointer-events-auto flex items-center gap-2.5 rounded-full border border-border bg-surface/95 py-1 ps-3 pe-1 text-[11px] font-medium text-foreground shadow-float backdrop-blur">
         <span className="h-2 w-10 rounded-full" style={{ background: 'linear-gradient(90deg, rgba(245,158,11,0.3), rgba(220,38,38,0.6))' }} aria-hidden />
         <span className="whitespace-nowrap">
-          Recruiter skim heat<span className="hidden sm:inline"> — 1→6 = likely first fixations · deterministic, on-device</span>
+          {L('Recruiter skim heat')}
+          <span className="hidden sm:inline"> {L('— 1→6 = likely first fixations · deterministic, on-device')}</span>
         </span>
         <button
           className="flex h-6 w-6 items-center justify-center rounded-full bg-muted transition hover:bg-muted-foreground/20"
           onClick={() => setSkimView(false)}
-          title="Turn off the skim heatmap"
-          aria-label="Turn off the skim heatmap"
+          title={L('Turn off the skim heatmap')}
+          aria-label={L('Turn off the skim heatmap')}
         >
           <X className="h-3.5 w-3.5" />
         </button>

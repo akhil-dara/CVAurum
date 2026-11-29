@@ -22,6 +22,7 @@ import { useResumeStore } from '@/store/useResumeStore'
 import { useT } from '@/i18n'
 import '@/i18n/enApp'
 import '@/i18n/enAts'
+import { useLabel } from '@/i18n/labels'
 
 const ratio = (n: number) => `${n.toFixed(2)}:1`
 
@@ -114,6 +115,7 @@ function Row({ g }: { g: ContrastGroup }) {
 }
 
 export function ContrastCard() {
+  const L = useLabel()
   const t = useT()
   const contrast = useEditorStore((s) => s.contrast)
   // The chip over the page asks for this card by name; landing near it on a
@@ -136,7 +138,7 @@ export function ContrastCard() {
     <section
       ref={ref}
       className={`space-y-2 rounded-xl transition-shadow ${flash ? 'ring-2 ring-primary ring-offset-4 ring-offset-background' : ''}`}
-      aria-label="Text contrast"
+      aria-label={L('Text contrast')}
       data-contrast-card
     >
       <div className="flex items-center gap-2">

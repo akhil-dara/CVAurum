@@ -22,6 +22,7 @@ import { runPdfExport } from '@/lib/pdf/exportFlow'
 import { switchLanguage } from '@/components/ui/LanguageToggle'
 import { LOCALE_NAME, useLocale, useT, type Locale } from '@/i18n'
 import '@/i18n/enApp'
+import { useLabel } from '@/i18n/labels'
 
 interface Cmd {
   id: string
@@ -98,6 +99,7 @@ function reachSection(key: string, where: 'first' | 'last') {
 }
 
 export function CommandPalette({ doc }: { doc: ResumeDocument }) {
+  const L = useLabel()
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState('')
   const [sel, setSel] = useState(0)
@@ -315,7 +317,7 @@ export function CommandPalette({ doc }: { doc: ResumeDocument }) {
 
   if (!open) return null
   return createPortal(
-    <div className="fixed inset-0 z-[85]" role="dialog" aria-modal="true" aria-label="Command palette">
+    <div className="fixed inset-0 z-[85]" role="dialog" aria-modal="true" aria-label={L('Command palette')}>
       <div className="absolute inset-0 bg-black/50" onClick={() => setOpen(false)} />
       <div className="absolute left-1/2 top-[12vh] w-[min(38rem,calc(100vw-2rem))] -translate-x-1/2 overflow-hidden rounded-2xl border border-border bg-surface shadow-float">
         <div className="flex items-center gap-2 border-b border-border px-4">
@@ -329,19 +331,19 @@ export function CommandPalette({ doc }: { doc: ResumeDocument }) {
               if (e.key === 'ArrowUp') { e.preventDefault(); setSel((s) => Math.max(s - 1, 0)) }
               if (e.key === 'Enter') { e.preventDefault(); runSel(sel) }
             }}
-            placeholder="Type a command or a section — template, font, accent, export…"
+            placeholder={L('Type a command or a section — template, font, accent, export…')}
             role="combobox"
             aria-expanded="true"
             aria-controls="palette-list"
             aria-activedescendant={results[sel] ? `palette-opt-${sel}` : undefined}
             aria-autocomplete="list"
             className="h-12 w-full bg-transparent text-sm outline-none placeholder:text-muted-foreground"
-            aria-label="Search commands"
+            aria-label={L('Search commands')}
           />
           <kbd className="rounded border border-border px-1.5 py-0.5 text-[11px] text-muted-foreground">Esc</kbd>
         </div>
-        <div ref={listRef} id="palette-list" role="listbox" aria-label="Commands" className="max-h-[46vh] overflow-y-auto overscroll-contain p-1.5">
-          {results.length === 0 && <div className="px-3 py-6 text-center text-sm text-muted-foreground">No matching command.</div>}
+        <div ref={listRef} id="palette-list" role="listbox" aria-label={L('Commands')} className="max-h-[46vh] overflow-y-auto overscroll-contain p-1.5">
+          {results.length === 0 && <div className="px-3 py-6 text-center text-sm text-muted-foreground">{L('No matching command.')}</div>}
           {results.map((c, i) => (
             <button
               key={c.id}

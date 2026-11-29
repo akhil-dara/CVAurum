@@ -17,6 +17,7 @@ import { Suspense, lazy, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { useResumeStore } from '@/store/useResumeStore'
 import { applyPickedPhoto, clearPhoto } from '@/lib/photoDoc'
+import { useLabel } from '@/i18n/labels'
 
 /* Editor-only chrome. Lazy so print, thumbnail and PDF renders never pull the
  * cropper (and its image library) into their bundle. */
@@ -40,6 +41,7 @@ export interface PhotoPicker {
  * has gone — are the recipes in `lib/photoDoc`, shared with every other door.
  */
 export function usePhotoPicker(): PhotoPicker {
+  const L = useLabel()
   const updateDoc = useResumeStore((s) => s.updateDoc)
   const inputRef = useRef<HTMLInputElement>(null)
   const [cropSrc, setCropSrc] = useState<string | null>(null)
@@ -68,7 +70,7 @@ export function usePhotoPicker(): PhotoPicker {
           accept="image/*"
           className="hidden"
           data-photo-input=""
-          aria-label="Profile photo file"
+          aria-label={L('Profile photo file')}
           onChange={(e) => {
             read(e.target.files?.[0] ?? undefined)
             // Cleared so picking the SAME file twice still fires a change.

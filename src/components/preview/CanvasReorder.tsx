@@ -40,6 +40,7 @@ import { useResumeStore } from '@/store/useResumeStore'
 import { moveSectionTo, moveEntry, sectionLabel, duplicateItem, adoptShownSections } from '@/lib/sections'
 import { hasPagePin, togglePagePin } from '@/lib/pageBreakPins'
 import { cn } from '@/lib/utils'
+import { useLabel } from '@/i18n/labels'
 
 const MOUSE_ACTIVATE_PX = 5
 const TOUCH_HOLD_MS = 220
@@ -86,6 +87,7 @@ interface DragSession {
 }
 
 export function CanvasReorder({ rootRef }: { rootRef: RefObject<HTMLDivElement | null> }) {
+  const L = useLabel()
   const [hover, setHover] = useState<HoverEntry | null>(null)
   const [slot, setSlot] = useState<Slot | null>(null)
   const [dragging, setDragging] = useState(false)
@@ -539,8 +541,8 @@ export function CanvasReorder({ rootRef }: { rootRef: RefObject<HTMLDivElement |
             data-canvas-drag="entry"
             data-entry-id={hover.id}
             data-section-key={hover.sectionKey}
-            aria-label="Drag to reorder entry"
-            title="Drag to reorder"
+            aria-label={L('Drag to reorder entry')}
+            title={L('Drag to reorder')}
           >
             <GripVertical className="h-3.5 w-3.5" />
           </button>
@@ -548,8 +550,8 @@ export function CanvasReorder({ rootRef }: { rootRef: RefObject<HTMLDivElement |
             type="button"
             className={clusterBtn}
             onClick={() => moveHoveredEntry(-1)}
-            aria-label="Move entry up"
-            title="Move entry up"
+            aria-label={L('Move entry up')}
+            title={L('Move entry up')}
           >
             <ArrowUp className="h-3.5 w-3.5" />
           </button>
@@ -557,8 +559,8 @@ export function CanvasReorder({ rootRef }: { rootRef: RefObject<HTMLDivElement |
             type="button"
             className={clusterBtn}
             onClick={() => moveHoveredEntry(1)}
-            aria-label="Move entry down"
-            title="Move entry down"
+            aria-label={L('Move entry down')}
+            title={L('Move entry down')}
           >
             <ArrowDown className="h-3.5 w-3.5" />
           </button>
@@ -566,8 +568,8 @@ export function CanvasReorder({ rootRef }: { rootRef: RefObject<HTMLDivElement |
             type="button"
             className={clusterBtn}
             onClick={duplicateHoveredEntry}
-            aria-label="Duplicate entry"
-            title="Duplicate entry"
+            aria-label={L('Duplicate entry')}
+            title={L('Duplicate entry')}
           >
             <CopyPlus className="h-3.5 w-3.5" />
           </button>
@@ -583,11 +585,11 @@ export function CanvasReorder({ rootRef }: { rootRef: RefObject<HTMLDivElement |
               )}
               onClick={toggleHoveredPin}
               aria-pressed={hoverPinned}
-              aria-label={hoverPinned ? 'Remove the page break before this entry' : 'Start this entry on a new page'}
-              title={hoverPinned ? 'This entry starts a new page. Click to remove the break.' : 'Start this entry on a new page'}
+              aria-label={hoverPinned ? L('Remove the page break before this entry') : L('Start this entry on a new page')}
+              title={hoverPinned ? L('This entry starts a new page. Click to remove the break.') : L('Start this entry on a new page')}
             >
               <ScissorsLineDashed className="h-3.5 w-3.5" />
-              {hoverPinned ? 'Starts page' : 'New page'}
+              {hoverPinned ? L('Starts page') : L('New page')}
             </button>
           )}
         </div>

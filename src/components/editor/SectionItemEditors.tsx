@@ -16,6 +16,7 @@ import { BulletsEditor } from './fields/BulletsEditor'
 import { Segmented, Select, Toggle } from './fields/Controls'
 import { hasPagePin, togglePagePin } from '@/lib/pageBreakPins'
 import { useLabel, verbatim, type Label } from '@/i18n/labels'
+import { fill } from '@/i18n/fill'
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type AnyItem = Record<string, any>
@@ -161,7 +162,7 @@ export function SectionItemsEditor({ doc, sectionKey }: { doc: ResumeDocument; s
                     className="cursor-grab text-muted-foreground/50 hover:text-muted-foreground active:cursor-grabbing"
                     {...h.attributes}
                     {...h.listeners}
-                    aria-label="Drag to reorder"
+                    aria-label={L('Drag to reorder')}
                   >
                     <GripVertical className="h-4 w-4" />
                   </button>
@@ -200,8 +201,8 @@ export function SectionItemsEditor({ doc, sectionKey }: { doc: ResumeDocument; s
                         duplicateItem(c, sectionKey, id)
                       })
                     }
-                    aria-label="Duplicate item"
-                    title="Duplicate"
+                    aria-label={L('Duplicate item')}
+                    title={L('Duplicate')}
                   >
                     <CopyPlus className="h-4 w-4" />
                   </button>
@@ -209,7 +210,7 @@ export function SectionItemsEditor({ doc, sectionKey }: { doc: ResumeDocument; s
                     type="button"
                     className="flex h-7 w-7 items-center justify-center rounded text-muted-foreground/60 hover:bg-danger/10 hover:text-danger"
                     onClick={() => removeById(id)}
-                    aria-label="Delete item"
+                    aria-label={L('Delete item')}
                   >
                     <Trash2 className="h-4 w-4" />
                   </button>
@@ -226,7 +227,7 @@ export function SectionItemsEditor({ doc, sectionKey }: { doc: ResumeDocument; s
         />
       )}
       <button type="button" className="btn-outline btn-sm w-full" onClick={add}>
-        <Plus className="h-4 w-4" /> Add {ADD_LABEL[sectionKey] ?? 'item'}
+        <Plus className="h-4 w-4" /> {fill(L('Add {label}'), { label: L(ADD_LABEL[sectionKey] ?? 'item') })}
       </button>
     </div>
   )
@@ -650,7 +651,7 @@ function ItemFields({
                     className="input min-w-0 flex-1"
                     value={lnk.url ?? ''}
                     placeholder={verbatim('https://…')}
-                    aria-label="Link address"
+                    aria-label={L('Link address')}
                     onChange={(e) =>
                       set('links')(((item.links ?? []) as NamedLink[]).map((x: NamedLink, xi: number) => (xi === li ? { ...x, url: e.target.value } : x)))
                     }
@@ -658,7 +659,7 @@ function ItemFields({
                   <button
                     type="button"
                     className="flex h-8 w-8 items-center justify-center rounded text-muted-foreground/60 hover:bg-danger/10 hover:text-danger"
-                    aria-label="Remove link"
+                    aria-label={L('Remove link')}
                     onClick={() => set('links')(((item.links ?? []) as NamedLink[]).filter((_: NamedLink, xi: number) => xi !== li))}
                   >
                     <Trash2 className="h-4 w-4" />
@@ -670,7 +671,7 @@ function ItemFields({
                 className="text-[13px] font-medium text-primary"
                 onClick={() => set('links')([...((item.links ?? []) as NamedLink[]), { id: uid(), label: '', url: '' }])}
               >
-                + Add link
+                {L('+ Add link')}
               </button>
             </div>
           </Labeled>

@@ -17,6 +17,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { Loader2 } from 'lucide-react'
 import type { ResumeDocument } from '@/types/document'
+import { useLabel } from '@/i18n/labels'
+import { fill } from '@/i18n/fill'
 
 interface Drawn {
   urls: string[]
@@ -25,6 +27,7 @@ interface Drawn {
 }
 
 export function PdfPages({ doc, zoom }: { doc: ResumeDocument; zoom: number }) {
+  const L = useLabel()
   const [drawn, setDrawn] = useState<Drawn | null>(null)
   const [busy, setBusy] = useState(true)
   const [failed, setFailed] = useState<string | null>(null)
@@ -95,7 +98,7 @@ export function PdfPages({ doc, zoom }: { doc: ResumeDocument; zoom: number }) {
   if (failed && !drawn) {
     return (
       <p className="py-16 text-center text-sm text-muted-foreground" role="alert">
-        The PDF preview could not be drawn ({failed}). Download still works; switch to Edit to keep working.
+        {fill(L('The PDF preview could not be drawn ({reason}). Download still works; switch to Edit to keep working.'), { reason: failed })}
       </p>
     )
   }
@@ -103,7 +106,7 @@ export function PdfPages({ doc, zoom }: { doc: ResumeDocument; zoom: number }) {
     return (
       <div className="flex flex-col items-center gap-3 py-24 text-sm text-muted-foreground" role="status">
         <Loader2 className="h-5 w-5 animate-spin" aria-hidden />
-        Drawing the PDF…
+        {L('Drawing the PDF…')}
       </div>
     )
   }
@@ -116,7 +119,7 @@ export function PdfPages({ doc, zoom }: { doc: ResumeDocument; zoom: number }) {
           aria-live="polite"
         >
           <span className="flex items-center gap-1.5 rounded-full border border-border bg-surface/95 px-2.5 py-1 text-[11px] font-medium text-muted-foreground shadow-soft">
-            <Loader2 className="h-3 w-3 animate-spin" aria-hidden /> Updating
+            <Loader2 className="h-3 w-3 animate-spin" aria-hidden /> {L('Updating')}
           </span>
         </div>
       )}
@@ -126,12 +129,12 @@ export function PdfPages({ doc, zoom }: { doc: ResumeDocument; zoom: number }) {
             src={u}
             width={Math.round(drawn.wPx)}
             height={Math.round(drawn.hPx)}
-            alt={`Page ${i + 1} of ${drawn.urls.length} of the PDF`}
+            alt={fill(L('Page {n} of {total} of the PDF'), { n: i + 1, total: drawn.urls.length })}
             className="block rounded-[2px] bg-white shadow-page"
             draggable={false}
           />
           <span className="pointer-events-none absolute right-2.5 top-2.5 rounded-full border border-border bg-surface/90 px-2 py-0.5 text-[11px] font-medium text-muted-foreground shadow-soft">
-            Page {i + 1} / {drawn.urls.length}
+            {fill(L('Page {n} / {total}'), { n: i + 1, total: drawn.urls.length })}
           </span>
         </div>
       ))}

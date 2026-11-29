@@ -27,6 +27,7 @@ import { SECTION_NUMBER_STYLES } from './sectionNumeral'
 import { ICON_KINDS, sectionIconKind, suggestedIcons } from './sectionIconChoice'
 import { iconForKind } from '@/components/icons/sectionIcons'
 import type { MetaEditFn } from './Editable'
+import { Sentence } from '@/i18n/Sentence'
 
 type ToggleField =
   | 'showBullets'
@@ -862,8 +863,8 @@ export function SectionGear({
           contentEditable={false}
           data-canvas-drag="section"
           style={{ touchAction: 'none' }}
-          title="Drag to reorder section (or use the arrows)"
-          aria-label="Drag to reorder section"
+          title={L('Drag to reorder section (or use the arrows)')}
+          aria-label={L('Drag to reorder section')}
         >
           <GripVertical />
         </button>
@@ -896,8 +897,8 @@ export function SectionGear({
           disabled={atTop}
           onMouseDown={(e) => e.preventDefault()}
           onClick={() => moveStep(-1)}
-          title="Move section up"
-          aria-label="Move section up"
+          title={L('Move section up')}
+          aria-label={L('Move section up')}
         >
           <ArrowUp />
         </button>
@@ -910,8 +911,8 @@ export function SectionGear({
           disabled={atBottom}
           onMouseDown={(e) => e.preventDefault()}
           onClick={() => moveStep(1)}
-          title="Move section down"
-          aria-label="Move section down"
+          title={L('Move section down')}
+          aria-label={L('Move section down')}
         >
           <ArrowDown />
         </button>
@@ -923,8 +924,8 @@ export function SectionGear({
             contentEditable={false}
             onMouseDown={(e) => e.preventDefault()}
             onClick={move}
-            title={inAside ? 'Move to the main column' : 'Move to the side column'}
-            aria-label={inAside ? 'Move section to the main column' : 'Move section to the side column'}
+            title={inAside ? L('Move to the main column') : L('Move to the side column')}
+            aria-label={inAside ? L('Move section to the main column') : L('Move section to the side column')}
           >
             <ArrowLeftRight />
           </button>
@@ -936,8 +937,8 @@ export function SectionGear({
           contentEditable={false}
           onMouseDown={(e) => e.preventDefault()}
           onClick={hide}
-          title="Hide section (restore from Sections panel)"
-          aria-label="Hide section"
+          title={L('Hide section (restore from Sections panel)')}
+          aria-label={L('Hide section')}
         >
           <EyeOff />
         </button>
@@ -949,10 +950,10 @@ export function SectionGear({
             contentEditable={false}
             onMouseDown={(e) => e.preventDefault()}
             onClick={togglePin}
-            title="Starts on a new page — click to unpin"
-            aria-label="Unpin page break"
+            title={L('Starts on a new page — click to unpin')}
+            aria-label={L('Unpin page break')}
           >
-            <ArrowDownToLine /> New page
+            <ArrowDownToLine /> {L('New page')}
           </button>
         )}
       </div>
@@ -1085,7 +1086,7 @@ export function SectionGear({
                 <Group label="Page" more>
                   {autoFitOn ? (
                     <p className="px-2 py-1 text-[11px] leading-snug text-muted-foreground">
-                      Turn off “Magic fit” (Design panel) to pin page breaks.
+                      {L('Turn off “Magic fit” (Design panel) to pin page breaks.')}
                     </p>
                   ) : (
                     <ToggleRow label="Start on new page" on={pinned} onClick={togglePin} />
@@ -1097,7 +1098,7 @@ export function SectionGear({
                     <>
                       <div className="px-1 pt-1">
                         <div className="mb-1 px-1 text-[10px] font-medium uppercase tracking-wide text-muted-foreground">
-                          Keep entries together
+                          {L('Keep entries together')}
                         </div>
                         <div className="grid grid-cols-3 gap-1">
                           {KEEP_ENTRIES.map((k) => (
@@ -1112,8 +1113,11 @@ export function SectionGear({
                         </div>
                       </div>
                       <p className="px-2 py-1 text-[11px] leading-snug text-muted-foreground">
-                        Moves a whole entry to the next page instead of breaking one across it. Auto follows the
-                        document, which is {autoKeepsEntries ? 'on' : 'off'} right now.
+                        {L(
+                          autoKeepsEntries
+                            ? 'Moves a whole entry to the next page instead of breaking one across it. Auto follows the document, which is on right now.'
+                            : 'Moves a whole entry to the next page instead of breaking one across it. Auto follows the document, which is off right now.'
+                        )}
                       </p>
                     </>
                   )}
@@ -1153,7 +1157,7 @@ export function SectionGear({
                     </div>
                     {!skillsHaveRatedGroup && (
                       <p className="mt-1 text-[11px] leading-snug text-muted-foreground">
-                        Set a level on a skill group (side panel) to show meters
+                        {L('Set a level on a skill group (side panel) to show meters')}
                       </p>
                     )}
                   </Group>
@@ -1183,9 +1187,10 @@ export function SectionGear({
                         ))}
                       </div>
                       <p className="mt-1 text-[11px] leading-snug text-muted-foreground">
-                        To add a company / school mark: hover an entry on the page and click the{' '}
-                        <span className="font-medium text-primary">+ Logo</span> chip beside its title (or use the
-                        entry&apos;s form in the Content panel).
+                        <Sentence
+                          text={L("To add a company / school mark: hover an entry on the page and click the {chip} chip beside its title (or use the entry's form in the Content panel).")}
+                          values={{ chip: <span className="font-medium text-primary">{L('+ Logo')}</span> }}
+                        />
                       </p>
                     </Group>
                     <Group label="Logo & badge shape" more>
@@ -1250,7 +1255,7 @@ export function SectionGear({
                   </div>
                   {headsSide && (
                     <p className="mt-1 text-[10px] leading-tight text-muted-foreground">
-                      Headings sit beside the content, so titles keep to the right edge of their own column.
+                      {L('Headings sit beside the content, so titles keep to the right edge of their own column.')}
                     </p>
                   )}
                 </Group>
@@ -1280,7 +1285,7 @@ export function SectionGear({
                     ))}
                   </div>
                   <p className="mt-1 text-[10px] leading-tight text-muted-foreground">
-                    Counts every section in the main column — decoration only, never in the text a parser reads.
+                    {L('Counts every section in the main column — decoration only, never in the text a parser reads.')}
                   </p>
                 </Group>
 
@@ -1476,7 +1481,7 @@ export function SectionGear({
                     {['chips', 'tags', ''].includes(opts.skillsStyle ?? '') && (
                       <div className="mt-1.5">
                         <div className="mb-1 text-[10px] font-medium uppercase tracking-wide text-muted-foreground">
-                          Pill size
+                          {L('Pill size')}
                         </div>
                         <div className="grid grid-cols-3 gap-1">
                           {CHIP_SIZES.map((z) => (
@@ -1649,7 +1654,7 @@ function IconChoice({
       {suggested.length ? (
         <>
           <p className="px-1 text-[10px] leading-tight text-muted-foreground">
-            {sectionKey.startsWith('custom-') ? `Suggested for “${title}”` : 'Suggested'}
+            {sectionKey.startsWith('custom-') ? `Suggested for “${title}”` : L('Suggested')}
           </p>
           <div className="grid grid-cols-4 gap-1">{suggested.map((k) => cell(k, true))}</div>
         </>

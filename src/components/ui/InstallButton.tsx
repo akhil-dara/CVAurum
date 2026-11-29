@@ -1,5 +1,6 @@
 import { Download } from 'lucide-react'
 import { useInstallPrompt } from '@/hooks/useInstallPrompt'
+import { useLabel } from '@/i18n/labels'
 
 /**
  * "Install app" button — only renders when the browser reports the PWA is
@@ -9,12 +10,13 @@ import { useInstallPrompt } from '@/hooks/useInstallPrompt'
  * cannot push the rest of a header off the screen.
  */
 export function InstallButton({ className = 'btn-outline btn-sm' }: { className?: string }) {
+  const L = useLabel()
   const { canInstall, promptInstall } = useInstallPrompt()
   if (!canInstall) return null
   return (
-    <button className={className} onClick={promptInstall} title="Install CVAurum as an app" aria-label="Install app">
+    <button className={className} onClick={promptInstall} title={L('Install CVAurum as an app')} aria-label={L('Install app')}>
       <Download className="h-4 w-4" />
-      <span className="hidden sm:inline">Install app</span>
+      <span className="hidden sm:inline">{L('Install app')}</span>
     </button>
   )
 }

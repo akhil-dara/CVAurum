@@ -17,6 +17,7 @@ import { cn } from '@/lib/utils'
 import { T } from '@/i18n/T'
 import { useLocale, useT } from '@/i18n'
 import '@/i18n/enAts'
+import { useLabel } from '@/i18n/labels'
 
 /* ------------------------------------------------------- jump to the fault
  * A check that says "3 bullets use a first-person pronoun" is a note; one that
@@ -124,6 +125,7 @@ const WSEV_COLOR: Record<WritingSeverity, string> = {
 /** Toggle for the recruiter-skim saliency heat on the canvas. Lives here (not
  *  just the ⌘K palette) so phone users — who have no palette button — find it. */
 function SkimCard() {
+  const L = useLabel()
   const t = useT()
   const skimView = useEditorStore((s) => s.skimView)
   const setSkimView = useEditorStore((s) => s.setSkimView)
@@ -138,7 +140,7 @@ function SkimCard() {
         type="button"
         role="switch"
         aria-checked={skimView}
-        aria-label="Toggle recruiter skim heat"
+        aria-label={L('Toggle recruiter skim heat')}
         onClick={() => {
           setSkimView(!skimView)
           // phones: the panel covers the canvas — close it so the heat is visible

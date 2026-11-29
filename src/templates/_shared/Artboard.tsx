@@ -51,7 +51,7 @@ import { iconForKind } from '@/components/icons/sectionIcons'
 import { FolioIcon, type FolioIconKind } from './folioIcons'
 import { sectionIconKind } from './sectionIconChoice'
 import { furnitureYear, kickerWords, pageFootText } from '@/lib/pageWords'
-import { useLabel } from '@/i18n/labels'
+import { useLabel, verbatim } from '@/i18n/labels'
 
 /** Traditional templates render headings without icon chips. */
 const NO_SECTION_ICONS = new Set(['classic', 'ivy', 'academic', 'elegant', 'minimal', 'executive', 'sienna'])
@@ -687,9 +687,10 @@ function buildContacts(doc: ResumeDocument): ContactEntry[] {
  * changed. This offers the choice where the link itself is edited.
  */
 function IconPicker({ value, onPick }: { value?: string; onPick: (v: string) => void }) {
+  const L = useLabel()
   return (
     <div className="mb-1.5">
-      <span className="mb-0.5 block text-[11px] font-medium text-muted-foreground">Icon</span>
+      <span className="mb-0.5 block text-[11px] font-medium text-muted-foreground">{L('Icon')}</span>
       <div className="grid grid-cols-8 gap-1">
         {CONTACT_ICON_CHOICES.map((o) => {
           const on = (value ?? '') === o.v
@@ -876,7 +877,7 @@ function EditableContacts({
           apply={(c, v) => {
             c.basics.email = v.trim()
           }}
-          placeholder="email@example.com"
+          placeholder={verbatim('email@example.com')}
           label="Email"
         />,
         'em',
@@ -894,7 +895,7 @@ function EditableContacts({
           apply={(c, v) => {
             c.basics.phone = v.trim()
           }}
-          placeholder="+1 555 000 0000"
+          placeholder={verbatim('+1 555 000 0000')}
           label="Phone"
         />,
         'ph',
@@ -941,7 +942,7 @@ function EditableContacts({
             if (!c.basics.url || next === prettyUrl(c.basics.url)) c.basics.url = next
             else c.basics.urlLabel = next
           }}
-          placeholder="yoursite.com"
+          placeholder={verbatim('yoursite.com')}
           label="Website"
         />,
         'url',
@@ -1090,7 +1091,7 @@ function EditableVisual({
         type="button"
         className="rm-visual-swap no-print"
         contentEditable={false}
-        title={add ? 'Add a photo in place of the monogram' : 'Change this photo'}
+        title={add ? L('Add a photo in place of the monogram') : L('Change this photo')}
         aria-label={L(add ? 'Add photo' : 'Change photo')}
         onMouseDown={(e) => e.preventDefault()}
         onClick={picker.open}
@@ -1103,10 +1104,10 @@ function EditableVisual({
         contentEditable={false}
         title={
           add
-            ? 'Hide monogram (turn back on via the header’s Style button)'
-            : 'Hide photo (turn back on via the header’s Style button)'
+            ? L('Hide monogram (turn back on via the header’s Style button)')
+            : L('Hide photo (turn back on via the header’s Style button)')
         }
-        aria-label={add ? 'Hide monogram' : 'Hide photo'}
+        aria-label={add ? L('Hide monogram') : L('Hide photo')}
         onMouseDown={(e) => e.preventDefault()}
         onClick={onHide}
       >
@@ -1118,6 +1119,7 @@ function EditableVisual({
 }
 
 function Photo({ doc, editMeta }: { doc: ResumeDocument; editMeta?: MetaEditFn }) {
+  const L = useLabel()
   const { showPhoto, photoShape } = doc.metadata.layout
   const img = doc.content.basics.image
   if (!showPhoto || !img) return null
@@ -1141,7 +1143,7 @@ function Photo({ doc, editMeta }: { doc: ResumeDocument; editMeta?: MetaEditFn }
           className={`rm-photo ${photoShape}`}
           src={img}
           alt={doc.content.basics.name}
-          title="Click to change this photo"
+          title={L('Click to change this photo')}
           onMouseDown={(e) => e.preventDefault()}
           onClick={open}
         />
@@ -1152,6 +1154,7 @@ function Photo({ doc, editMeta }: { doc: ResumeDocument; editMeta?: MetaEditFn }
 
 /** Initials badge (in a colored circle / square / diamond) — the "monogram" look. */
 function Monogram({ doc, editMeta }: { doc: ResumeDocument; editMeta?: MetaEditFn }) {
+  const L = useLabel()
   const { monogram, photoShape } = doc.metadata.layout
   if (!monogram) return null
   const initials =
@@ -1180,7 +1183,7 @@ function Monogram({ doc, editMeta }: { doc: ResumeDocument; editMeta?: MetaEditF
         <div
           className={`rm-monogram ${photoShape}`}
           aria-hidden
-          title="Click to add a photo instead"
+          title={L('Click to add a photo instead')}
           onMouseDown={(e) => e.preventDefault()}
           onClick={open}
         >
@@ -1204,6 +1207,7 @@ function HeaderVisual({ doc, editMeta }: { doc: ResumeDocument; editMeta?: MetaE
  *  header has a slot for it under the gradient; any other header carries it
  *  at its foot. */
 function StatsBand({ doc, edit }: { doc: ResumeDocument; edit?: boolean }) {
+  const L = useLabel()
   const stats = resolveStatTiles(doc.content, doc.metadata.layout.statTiles)
   if (!stats.length) return null
   return (
@@ -1212,7 +1216,7 @@ function StatsBand({ doc, edit }: { doc: ResumeDocument; edit?: boolean }) {
     <div
       className="rm-stats"
       onClick={edit ? () => window.dispatchEvent(new Event('cvaurum:open-header-numbers')) : undefined}
-      title={edit ? 'Numbers band — click to edit' : undefined}
+      title={edit ? L('Numbers band — click to edit') : undefined}
     >
       {stats.map((s, i) => (
         // The author names these, so two tiles may share a label or carry
@@ -1696,7 +1700,7 @@ function Section({
       editMeta={edit ? editMeta : undefined}
       value={sectionLabel(sectionKey, doc)}
       className="rm-section-title-text"
-      placeholder={ownName}
+      placeholder={verbatim(ownName)}
       apply={(m, v) => {
         // Emptied, or set back to its own name, a heading has no rename: it
         // follows the section's name again (an Escape that restores the

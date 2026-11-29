@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { CheckCircle2, Info, XCircle, X } from 'lucide-react'
 import { useAppStore } from '@/store/useAppStore'
 import { useEditorStore } from '@/store/useEditorStore'
+import { useLabel } from '@/i18n/labels'
 
 const ICONS = {
   success: CheckCircle2,
@@ -10,6 +11,7 @@ const ICONS = {
 }
 
 export function Toaster() {
+  const L = useLabel()
   const toasts = useAppStore((s) => s.toasts)
   const dismiss = useAppStore((s) => s.dismissToast)
   // A phone has one narrow strip of screen above the bottom tab bar, and the
@@ -72,7 +74,7 @@ export function Toaster() {
               <button
                 className="btn-icon -m-2 h-10 w-10 shrink-0 md:m-0 md:h-6 md:w-6"
                 onClick={() => dismiss(t.id)}
-                aria-label="Dismiss"
+                aria-label={L('Dismiss')}
               >
                 <X className="h-4 w-4" />
               </button>

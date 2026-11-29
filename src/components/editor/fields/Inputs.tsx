@@ -164,6 +164,7 @@ export function DateField({
    *  collapses the range by storing end === start (issue #7). */
   singleWith?: string
 }) {
+  const L = useLabel()
   const [pickMode, setPickMode] = useState(false)
   // The panel's picker names months the way the page prints them, from the
   // one shared list - the canvas picker reads the same document language,
@@ -204,7 +205,7 @@ export function DateField({
           onChange={(e) => pick({ month: e.target.value })}
           aria-label={`${label ?? 'Date'} month`}
         >
-          <option value="">Month</option>
+          <option value="">{L('Month')}</option>
           {months.map((name, i) => (
             <option key={i} value={String(i + 1)}>
               {name}
@@ -218,7 +219,7 @@ export function DateField({
           onChange={(e) => pick({ year: e.target.value })}
           aria-label={waitingForYear ? `${label ?? 'Date'} year — pick it to keep the month` : `${label ?? 'Date'} year`}
         >
-          <option value="">Year</option>
+          <option value="">{L('Year')}</option>
           {YEARS.map((yy) => (
             <option key={yy} value={String(yy)}>
               {yy}
@@ -239,7 +240,7 @@ export function DateField({
               onChange(e.target.checked ? singleWith.trim() || String(NOW_YEAR) : '')
             }}
           />
-          Single date (no range)
+          {L('Single date (no range)')}
         </label>
       )}
       {allowPresent && !single && (
@@ -258,7 +259,7 @@ export function DateField({
               }
             }}
           />
-          Currently here (Present)
+          {L('Currently here (Present)')}
         </label>
       )}
     </Labeled>

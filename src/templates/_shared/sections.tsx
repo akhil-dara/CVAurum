@@ -490,8 +490,8 @@ function Bullets({
                 onMouseDown={stop}
                 onClick={() => move(bi, -1)}
                 disabled={bi === 0}
-                aria-label="Move bullet up"
-                title="Move up (Alt+Shift+↑)"
+                aria-label={L('Move bullet up')}
+                title={L('Move up (Alt+Shift+↑)')}
               >
                 <ChevronUp aria-hidden />
               </button>
@@ -501,8 +501,8 @@ function Bullets({
                 onMouseDown={stop}
                 onClick={() => move(bi, 1)}
                 disabled={bi === items.length - 1}
-                aria-label="Move bullet down"
-                title="Move down (Alt+Shift+↓)"
+                aria-label={L('Move bullet down')}
+                title={L('Move down (Alt+Shift+↓)')}
               >
                 <ChevronDown aria-hidden />
               </button>
@@ -520,8 +520,8 @@ function Bullets({
                   onRemove(bi)
                   deleting.current = false
                 }}
-                aria-label="Remove bullet"
-                title="Remove bullet"
+                aria-label={L('Remove bullet')}
+                title={L('Remove bullet')}
               >
                 <X aria-hidden />
               </button>
@@ -750,8 +750,8 @@ function CanvasLogo({
         contentEditable={false}
         onMouseDown={(e) => e.preventDefault()}
         onClick={onClick}
-        title={logo ? 'Change or remove this logo' : 'Add a small logo (company / institution mark)'}
-        aria-label={logo ? logoButtonLabel(who, more?.n ?? 1, more?.of ?? 1) : 'Add logo'}
+        title={logo ? L('Change or remove this logo') : L('Add a small logo (company / institution mark)')}
+        aria-label={logo ? logoButtonLabel(who, more?.n ?? 1, more?.of ?? 1) : L('Add logo')}
       >
         {logo ? (
           <img className="rm-item-logo" src={logo} alt="" aria-hidden />
@@ -770,7 +770,7 @@ function CanvasLogo({
         type="file"
         accept="image/*"
         className="hidden"
-        aria-label="Logo image"
+        aria-label={L('Logo image')}
         onChange={(e) => {
           pick(e.target.files?.[0] ?? undefined)
           e.target.value = ''
@@ -783,7 +783,7 @@ function CanvasLogo({
             <div
               ref={menuRef}
               role="menu"
-              aria-label="Logo options"
+              aria-label={L('Logo options')}
               tabIndex={-1}
               className="fixed z-[61] w-56 rounded-lg border border-border bg-surface p-1 text-foreground shadow-float"
               style={{ top: menu.top, left: menu.left }}
@@ -798,7 +798,7 @@ function CanvasLogo({
                   inputRef.current?.click()
                 }}
               >
-                {logo ? 'Replace logo' : 'Add logo'}
+                {logo ? L('Replace logo') : L('Add logo')}
               </button>
               {logo && more?.onAdd ? (
                 <button
@@ -811,7 +811,7 @@ function CanvasLogo({
                     inputRef.current?.click()
                   }}
                 >
-                  Add another logo
+                  {L('Add another logo')}
                   {more.addHint ? <span className="text-[11px] text-muted-foreground">{more.addHint}</span> : null}
                 </button>
               ) : null}
@@ -825,7 +825,7 @@ function CanvasLogo({
                     more.onMove?.(-1)
                   }}
                 >
-                  Move left
+                  {L('Move left')}
                 </button>
               ) : null}
               {logo && more?.onMove && more.canRight ? (
@@ -838,7 +838,7 @@ function CanvasLogo({
                     more.onMove?.(1)
                   }}
                 >
-                  Move right
+                  {L('Move right')}
                 </button>
               ) : null}
               {logo ? (
@@ -851,7 +851,7 @@ function CanvasLogo({
                     onChange('')
                   }}
                 >
-                  Remove logo
+                  {L('Remove logo')}
                 </button>
               ) : null}
               {/* Size and shape live here because this is where the author is
@@ -868,7 +868,7 @@ function CanvasLogo({
                     onPick={(v) => setBadge('badgeShape', v)}
                   />
                   <p className="px-2 pb-1 pt-0.5 text-[10px] leading-snug text-muted-foreground">
-                    Applies to every entry in this section.
+                    {L('Applies to every entry in this section.')}
                   </p>
                 </>
               ) : null}
@@ -1233,7 +1233,7 @@ function EditableChips({
   onRemove?: (ki: number) => void
   onPruneEmpty?: () => void
   addLabel?: Label
-  placeholder?: string
+  placeholder?: Label
   /** Match the style the document actually uses, so the canvas shows what the
    *  export will show. 'inline' renders the keywords as running text with the
    *  same separator the preview uses. */
@@ -1386,7 +1386,7 @@ function EditableChips({
         type="button"
         className="rm-kw-grip no-print"
         aria-label={`Reorder ${k || placeholder}. Hold Alt and Shift and press the left or right arrow key to move it.`}
-        title="Drag to reorder (or Alt + Shift + arrow keys)"
+        title={L('Drag to reorder (or Alt + Shift + arrow keys)')}
         onMouseDown={() => setGrabbed(ki)}
         onMouseUp={() => setGrabbed(null)}
         onClick={() => {
@@ -1519,8 +1519,8 @@ function EditableChips({
                 onRemove(ki)
                 deleting.current = false
               }}
-              aria-label="Remove"
-              title="Remove"
+              aria-label={L('Remove')}
+              title={L('Remove')}
             >
               ×
             </button>
@@ -1924,6 +1924,7 @@ function Education({ doc, edit, opts }: { doc: ResumeDocument; edit?: EditFn; op
 }
 
 function Projects({ doc, edit, opts }: { doc: ResumeDocument; edit?: EditFn; opts?: SecOpts }) {
+  const L = useLabel()
   // One reading of "now" for every entry in this section, so a render can
   // never word one entry against a different today than the next.
   const today = currentYearMonth()
@@ -1975,7 +1976,7 @@ function Projects({ doc, edit, opts }: { doc: ResumeDocument; edit?: EditFn; opt
                       })
                     }
                   >
-                    + Add another link
+                    {L('+ Add another link')}
                   </button>
                 ) : undefined
               }

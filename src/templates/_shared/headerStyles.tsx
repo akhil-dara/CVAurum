@@ -4,6 +4,7 @@
  * each layout looks like before picking it.
  */
 import type { LabelText } from '@/i18n/labelTable'
+import { useLabel } from '@/i18n/labels'
 
 export const HEADER_STYLES: { label: LabelText; value: string }[] = [
   { label: 'Auto', value: '' },
@@ -143,8 +144,9 @@ export function ArtMini({ kind }: { kind: string }) {
  * choice the canvas offers - there is no editable canvas on a phone.
  */
 export function ArtBandRow({ value, onPick }: { value: string; onPick: (band: string) => void }) {
+  const L = useLabel()
   return (
-    <div className="flex flex-wrap gap-1.5" role="radiogroup" aria-label="Art behind the header">
+    <div className="flex flex-wrap gap-1.5" role="radiogroup" aria-label={L('Art behind the header')}>
       {ART_BANDS.map((a) => {
         const on = (value || 'none') === a.value
         return (

@@ -27,6 +27,7 @@ import { useT } from '@/i18n'
 import { setItemDelete } from '@/templates/_shared/itemActions'
 import { deleteItem } from '@/store/deleteItem'
 import '@/i18n/enApp'
+import { useLabel } from '@/i18n/labels'
 
 const PANEL_TITLES = {
   content: 'panel.content',
@@ -36,6 +37,7 @@ const PANEL_TITLES = {
 } as const
 
 export function Editor({ doc }: { doc: ResumeDocument }) {
+  const L = useLabel()
   const t = useT()
   // Two narrow selectors, not the whole store: selecting the store object
   // re-rendered the entire editor - both artboard trees included - on EVERY
@@ -157,7 +159,7 @@ export function Editor({ doc }: { doc: ResumeDocument }) {
                   className={cn('btn-ghost btn-sm', split && 'desk:hidden')}
                   onClick={() => setLeftOpen(false)}
                 >
-                  <Eye className="h-4 w-4" /> View page
+                  <Eye className="h-4 w-4" /> {L('View page')}
                 </button>
               </div>
               <div className="panel-scroll w-full flex-1 p-4">
@@ -171,7 +173,7 @@ export function Editor({ doc }: { doc: ResumeDocument }) {
         </AnimatePresence>
         <main
           data-tour="canvas"
-          aria-label="Your resume"
+          aria-label={L('Your resume')}
           className={cn(
             // While a section's Style inspector is docked at the right edge
             // (SectionGear), the canvas gives up its width, so the page

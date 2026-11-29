@@ -40,6 +40,9 @@ import { OPEN_PAGE_FOOT } from '@/templates/_shared/FootGear'
 import { useResumeStore } from '@/store/useResumeStore'
 import { togglePagePin } from '@/lib/pageBreakPins'
 import type { PageBreakPin } from '@/types/metadata'
+import { useLabel } from '@/i18n/labels'
+import { Sentence } from '@/i18n/Sentence'
+import { fill } from '@/i18n/fill'
 
 /** Paper a page leaves blank because a "Start on new page" pin sent what
  *  followed to the next page (edit canvas only). */
@@ -209,6 +212,7 @@ export function PageChromeOverlay({
    *  hairline marks the boundary without hiding anything. */
   variant?: 'band' | 'hairline'
 }) {
+  const L = useLabel()
   if (pageCount <= 1) return null
 
   return (
@@ -305,7 +309,10 @@ export function PageChromeOverlay({
         >
           <div className="pointer-events-auto flex max-w-[90%] flex-wrap items-center justify-center gap-x-3 gap-y-1.5 rounded-full bg-white/95 px-3 py-1.5 text-[12px] text-slate-600 shadow-sm ring-1 ring-slate-200">
             <span className="min-w-0 truncate">
-              Left blank in the PDF: <span className="font-medium text-slate-800">{b.label}</span> starts on page {b.page + 1}
+              <Sentence
+                text={L('Left blank in the PDF: {section} starts on page {page}')}
+                values={{ section: <span className="font-medium text-slate-800">{b.label}</span>, page: b.page + 1 }}
+              />
             </span>
             <button
               type="button"
@@ -314,7 +321,7 @@ export function PageChromeOverlay({
                 useResumeStore.getState().updateMetadata((m) => togglePagePin(m.page.breaks, b.pin.section, b.pin.itemId))
               }
             >
-              Remove break
+              {L('Remove break')}
             </button>
           </div>
         </div>
@@ -332,7 +339,7 @@ export function PageChromeOverlay({
                   new CustomEvent(OPEN_PAGE_FOOT, { detail: { y: (e.currentTarget as HTMLElement).getBoundingClientRect().top } })
                 )
               }
-              title="Page foot: words, page number, place"
+              title={L('Page foot: words, page number, place')}
               style={{
                 ...footLook.box,
                 left: footLook.leftPx,
@@ -369,7 +376,7 @@ export function PageChromeOverlay({
           data-page-count={pageCount}
           aria-hidden
         >
-          Page {i + 1} / {pageCount}
+          {fill(L('Page {n} / {total}'), { n: i + 1, total: pageCount })}
         </div>
       ))}
     </>

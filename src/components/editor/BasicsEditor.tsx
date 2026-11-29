@@ -197,7 +197,7 @@ function PhotoPicker({ image, onPick, onClear }: { image?: string; onPick: () =>
           type="button"
           onClick={onClear}
           className="absolute right-0 top-0 flex h-6 w-6 items-center justify-center rounded-full bg-danger text-white shadow ring-2 ring-surface"
-          aria-label="Remove photo"
+          aria-label={L('Remove photo')}
         >
           <X className="h-3.5 w-3.5" />
         </button>
@@ -247,7 +247,7 @@ function Profiles({ doc }: { doc: ResumeDocument }) {
                 list="rm-networks"
                 value={p.network}
                 placeholder="LinkedIn"
-                title="Pick a network or type your own"
+                title={L('Pick a network or type your own')}
                 onChange={(e) =>
                   update((c) => {
                     c.basics.profiles![i].network = e.target.value
@@ -257,8 +257,8 @@ function Profiles({ doc }: { doc: ResumeDocument }) {
               <select
                 className="input w-24 shrink-0"
                 value={p.icon ?? ''}
-                title="Icon shown beside this link"
-                aria-label="Icon"
+                title={L('Icon shown beside this link')}
+                aria-label={L('Icon')}
                 onChange={(e) =>
                   update((c) => {
                     c.basics.profiles![i].icon = e.target.value
@@ -279,7 +279,7 @@ function Profiles({ doc }: { doc: ResumeDocument }) {
                     c.basics.profiles = profiles.filter((_, j) => j !== i)
                   })
                 }
-                aria-label="Remove profile"
+                aria-label={L('Remove profile')}
               >
                 <Trash2 className="h-4 w-4" />
               </button>
@@ -305,7 +305,7 @@ function Profiles({ doc }: { doc: ResumeDocument }) {
                 className="input mt-1.5 w-full"
                 value={p.label ?? ''}
                 aria-label={L('Shown as')}
-                placeholder="Leave empty to show the address"
+                placeholder={L('Leave empty to show the address')}
                 onChange={(e) =>
                   update((c) => {
                     c.basics.profiles![i].label = e.target.value
@@ -322,7 +322,7 @@ function Profiles({ doc }: { doc: ResumeDocument }) {
               <input
                 className="input w-full"
                 value={p.url || p.username}
-                placeholder="https://linkedin.com/in/yourname"
+                placeholder={verbatim('https://linkedin.com/in/yourname')}
                 onChange={(e) =>
                   update((c) => {
                     // An address typed without https:// is still an address

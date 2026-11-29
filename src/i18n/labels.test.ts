@@ -16,6 +16,7 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { LABELS } from './labelTable'
+import { enLabel } from './enLabel'
 import { verbatim, type Label, type LabelText } from './verbatim'
 import type { TagWords } from '@/lib/templateFilter'
 import type { TemplateTag } from '@/types/template'
@@ -38,6 +39,11 @@ describe('the label table', () => {
     for (const [text, key] of Object.entries(LABELS)) {
       expect(key, text).toMatch(/^[a-z]+\.[A-Za-z0-9.]+$/)
     }
+  })
+
+  it('keeps no label-only key that no row reaches', () => {
+    const reached = new Set<string>(Object.values(LABELS))
+    expect(Object.keys(enLabel).filter((k) => !reached.has(k))).toEqual([])
   })
 
   it('reads its rows from the dictionary, not from a per-language branch', () => {

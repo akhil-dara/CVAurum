@@ -31,6 +31,7 @@ import type { TemplateTag } from '@/types/template'
 import { T } from '@/i18n/T'
 import { useT } from '@/i18n'
 import '@/i18n/enApp'
+import { fill } from '@/i18n/fill'
 
 /** Derived once from the registry - a new tag on a new design gets a chip. */
 const TAG_CHOICES = tagChoices(TEMPLATES)
@@ -221,12 +222,12 @@ function PreviewSheet({
   const width = Math.min(typeof window !== 'undefined' ? window.innerWidth - 32 : 343, 380)
   const { w: pageW, h: pageH } = PAGE_DIMENSIONS[previewDoc.metadata.page.format]
   return (
-    <div className="fixed inset-0 z-[70] flex flex-col justify-end bg-black/40" role="dialog" aria-label={`${tpl.name} preview`}>
+    <div className="fixed inset-0 z-[70] flex flex-col justify-end bg-black/40" role="dialog" aria-label={fill(L('{name} preview'), { name: tpl.name })}>
       <div className="fixed inset-0" onClick={onClose} />
       <div className="relative flex max-h-[calc(100%-24px)] flex-col rounded-t-2xl border border-border bg-surface shadow-float">
         <div className="flex h-12 shrink-0 items-center justify-between border-b border-border ps-4 pe-2">
-          <span className="text-sm font-semibold">{tpl.name} — with your content</span>
-          <button className="btn-icon h-10 w-10" onClick={onClose} aria-label="Close preview" title="Close">
+          <span className="text-sm font-semibold">{fill(L('{name} — with your content'), { name: tpl.name })}</span>
+          <button className="btn-icon h-10 w-10" onClick={onClose} aria-label={L('Close preview')} title={L('Close')}>
             <X className="h-5 w-5" />
           </button>
         </div>
@@ -284,6 +285,7 @@ function TemplateCard({
   /** A phone's route to the full-size look; absent where hover does it. */
   onPreview?: () => void
 }) {
+  const L = useLabel()
   // Render the thumbnail with the user's content but this template's look.
   const [thumbRef, seen] = useLazyMount<HTMLDivElement>()
   const previewDoc = useMemo<ResumeDocument>(
@@ -300,7 +302,7 @@ function TemplateCard({
           onClick={onPreview}
           aria-label={`Preview ${tpl.name} full size`}
         >
-          <ZoomIn className="h-4 w-4" /> Preview
+          <ZoomIn className="h-4 w-4" /> {L('Preview')}
         </button>
       )}
       <button
@@ -336,7 +338,7 @@ function TemplateCard({
           {tpl.atsSafe && (
             <span
               className="inline-flex items-center gap-1 text-[11px] font-medium text-success"
-              title="Parses cleanly in ATS"
+              title={L('Parses cleanly in ATS')}
             >
               <ShieldCheck className="h-3 w-3" />
               ATS

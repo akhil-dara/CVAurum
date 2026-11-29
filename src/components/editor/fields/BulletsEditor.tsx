@@ -4,6 +4,7 @@ import { RichTextLazy as RichTextEditor } from './RichTextLazy'
 import { Labeled } from './Inputs'
 import { htmlEscape } from '@/lib/utils'
 import type { Label } from '@/i18n/labels'
+import { useLabel } from '@/i18n/labels'
 
 export function BulletsEditor({
   label,
@@ -16,6 +17,7 @@ export function BulletsEditor({
   onChange: (items: string[]) => void
   placeholder?: Label
 }) {
+  const L = useLabel()
   const ids = items.map((_, i) => String(i))
   // The arrows are the twin of the canvas bullet tools, and the only way to
   // reorder for a finger: the grip drags, which a phone scroll fights.
@@ -44,7 +46,7 @@ export function BulletsEditor({
                   className="mt-2 cursor-grab text-muted-foreground/50 hover:text-muted-foreground active:cursor-grabbing"
                   {...h.attributes}
                   {...h.listeners}
-                  aria-label="Drag to reorder"
+                  aria-label={L('Drag to reorder')}
                 >
                   <GripVertical className="h-4 w-4" />
                 </button>
@@ -67,7 +69,7 @@ export function BulletsEditor({
                   />
                 </div>
                 <div className="mt-0.5 flex flex-col">
-                  <button type="button" className={arrow} onClick={() => move(i, -1)} disabled={i === 0} aria-label="Move bullet up">
+                  <button type="button" className={arrow} onClick={() => move(i, -1)} disabled={i === 0} aria-label={L('Move bullet up')}>
                     <ChevronUp className="h-4 w-4" />
                   </button>
                   <button
@@ -75,7 +77,7 @@ export function BulletsEditor({
                     className={arrow}
                     onClick={() => move(i, 1)}
                     disabled={i === items.length - 1}
-                    aria-label="Move bullet down"
+                    aria-label={L('Move bullet down')}
                   >
                     <ChevronDown className="h-4 w-4" />
                   </button>
@@ -84,7 +86,7 @@ export function BulletsEditor({
                   type="button"
                   className="mt-1.5 flex h-7 w-7 items-center justify-center rounded text-muted-foreground/60 hover:bg-danger/10 hover:text-danger"
                   onClick={() => onChange(items.filter((_, j) => j !== i))}
-                  aria-label="Remove bullet"
+                  aria-label={L('Remove bullet')}
                 >
                   <Trash2 className="h-4 w-4" />
                 </button>
@@ -94,7 +96,7 @@ export function BulletsEditor({
         />
       )}
       <button type="button" className="btn-ghost btn-sm mt-2 text-primary hover:bg-primary/10" onClick={() => onChange([...items, ''])}>
-        <Plus className="h-4 w-4" /> Add bullet
+        <Plus className="h-4 w-4" /> {L('Add bullet')}
       </button>
     </Labeled>
   )
