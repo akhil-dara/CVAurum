@@ -97,7 +97,10 @@ export function FitChip({ doc }: { doc: ResumeDocument }) {
           {!result
             ? t('chip.magicFit')
             : short
-              ? t('chip.outOfReach', { pages, target: doc.metadata.page.fit.target })
+              ? t('chip.outOfReach', {
+                  pages,
+                  target: `${doc.metadata.page.fit.target} ${t(doc.metadata.page.fit.target === 1 ? 'chip.page' : 'chip.pages')}`,
+                })
             : shrunk
               ? <>{t('chip.fitsBare', { pages })} · <span className={`phone:hidden${said.warn ? ' font-semibold text-amber-800 dark:text-amber-300' : ''}`}>{said.words} ({pt(body)})</span><span className={`desk:hidden${said.warn ? ' font-semibold text-amber-800 dark:text-amber-300' : ''}`}>{pt(body)}</span></>
               : t('chip.fits', { pages, pt: pt(body) })}

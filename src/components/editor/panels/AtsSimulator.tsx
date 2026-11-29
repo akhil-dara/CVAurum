@@ -10,6 +10,7 @@ import type { ResumeDocument } from '@/types/document'
 import { simulateAts, worstAtsScore, type Severity } from '@/lib/atsSimulate'
 import { useLocale, useT } from '@/i18n'
 import { useLabel } from '@/i18n/labels'
+import { Sentence } from '@/i18n/Sentence'
 import '@/i18n/enAts'
 
 const VERDICT_RING: Record<string, string> = {
@@ -54,9 +55,14 @@ export function AtsSimulator({ doc }: { doc: ResumeDocument }) {
         </span>
       </div>
       <p className="text-xs text-muted-foreground">
-        {t('ats.simBodyBefore')}
-        <span className="font-semibold" style={{ color: worst >= 85 ? VERDICT_RING.clean : worst >= 65 ? VERDICT_RING.minor : VERDICT_RING.risk }}>{worst}</span>
-        {t('ats.simBodyAfter')}
+        <Sentence
+          text={t('ats.simBody')}
+          values={{
+            score: (
+              <span className="font-semibold" style={{ color: worst >= 85 ? VERDICT_RING.clean : worst >= 65 ? VERDICT_RING.minor : VERDICT_RING.risk }}>{worst}</span>
+            ),
+          }}
+        />
       </p>
 
       {/* system selector */}

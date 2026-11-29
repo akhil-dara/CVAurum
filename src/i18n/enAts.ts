@@ -74,7 +74,7 @@ export const enAts = {
   'chip.fits': 'Fits {pages} · text {pt}',
   'chip.page': 'page',
   'chip.pages': 'pages',
-  'chip.outOfReach': '{pages} · {target}-page target out of reach',
+  'chip.outOfReach': '{pages} · {target} out of reach',
   'chip.move': 'move',
   'chip.moves': 'moves',
   'chip.shrunkTitle':
@@ -116,9 +116,6 @@ export const enAts = {
   'ats.jdLabel': 'JD match',
   'ats.jdMatched': '{matched}/{total} keywords matched',
   'ats.simTitle': 'How {n} systems parse this',
-  'ats.simBodyBefore':
-    'A deterministic simulation of how major ATS platforms read your resume. The weakest one gates you — it currently scores ',
-  'ats.simBodyAfter': '.',
   'ats.profileExtracts': 'Profile it extracts',
   'ats.parseScoreTitle': '{name} — parse score {score}',
   'ats.roleOne': '1 role',
@@ -401,22 +398,18 @@ export const enAts = {
   'ats.showBullet': 'Show the bullet',
   'ats.skimBody':
     'See where a ~7-second first skim lands on your page — numbered 1→6 fixations. Deterministic (size · weight · position · structure), fully on-device.',
-  'ats.sim.footnote':
-    'Honest approximations for guidance — not a claim about any vendor’s current internals. Verify the extracted text in “What an ATS sees”.',
+  'ats.sim.footnote': "Honest approximations for guidance — not a claim about any vendor's current internals. Verify the extracted text in “What an ATS sees”.",
 
   // ---------------------------------------- what an ATS sees, and the preview
   'atsSee.title': 'What an ATS sees',
-  'atsSee.body':
-    'The raw text a parser reads from your PDF, in its true reading order. If something’s missing or scrambled here, an ATS will miss it too — everything below comes straight from your resume’s text layer.',
+  'atsSee.body': "The raw text a parser reads from your PDF, in its true reading order. If something's missing or scrambled here, an ATS will miss it too — everything below comes straight from your resume's text layer.",
   'atsSee.copy': 'Copy text',
   'atsSee.copied': 'Copied',
 
   // ------------------------------------------- a section's Style popover
-  'export.missingOne':
-    'Downloaded {file}, but one character could not be drawn and was left out: {chars}. No bundled font has it yet.',
-  'export.missingMany':
-    'Downloaded {file}, but {n} characters could not be drawn and were left out: {chars}. No bundled font has them yet.',
-  'export.doneOne': 'Downloaded {file} · one page · {size}',
+  'export.missingOne': 'Downloaded {file}, but 1 character could not be drawn and was left out: {chars}. No bundled font has this character yet.',
+  'export.missingMany': 'Downloaded {file}, but {n} characters could not be drawn and were left out: {chars}. No bundled font has these characters yet.',
+  'export.doneOne': 'Downloaded {file} · 1 page · {size}',
   'export.doneMany': 'Downloaded {file} · {n} pages · {size}',
   'export.backupOffer': '{done}. Your resumes live only in this browser - keep a backup too.',
   'export.failed': "Couldn't generate the PDF, so nothing was downloaded. {reason}",
@@ -436,6 +429,8 @@ export const enAts = {
   'fit.useSetTitle': 'Print the text at the {pt} you set. It may need more pages; Magic fit turns off.',
   'fit.printingToast': 'Printing at {pt}, as you set. It may run onto more pages.',
   'chip.fitsBare': 'Fits {pages}',
+  'ats.simBody': 'A deterministic simulation of how major ATS platforms read your resume. The weakest one gates you — it currently scores {score}.',
+  'ats.weakOpenerOne': '{n} weak opener',
 } as const
 
 export type AtsKey = keyof typeof enAts

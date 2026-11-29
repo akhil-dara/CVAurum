@@ -2055,7 +2055,7 @@ export function Artboard({
               type="button"
               className="rm-add-section no-print"
               onClick={onAddSection}
-              title={L('Add section')}
+              title={L('Add a section')}
             >
               {L('+ Add section')}
             </button>

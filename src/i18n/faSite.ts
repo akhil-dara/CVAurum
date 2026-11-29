@@ -56,7 +56,7 @@ export const faSite: Record<SiteKey, string> = {
   'ex.sort': 'مرتب‌سازی',
   'ex.sortAria': 'مرتب‌سازی نمونه‌ها',
   'ex.count': '{n} نمونه',
-  'ex.countOne': '۱ نمونه',
+  'ex.countOne': '{n} نمونه',
   'ex.removeFilter': 'حذف فیلتر {label}',
   'ex.clearSearch': 'پاک کردن جست‌وجو',
   'ex.noneTitle': 'هیچ‌چیز با همهٔ این‌ها هم‌زمان نمی‌خواند',

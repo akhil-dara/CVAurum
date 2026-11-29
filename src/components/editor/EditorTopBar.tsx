@@ -344,7 +344,7 @@ export function EditorTopBar({ doc }: { doc: ResumeDocument }) {
                   className="btn-ghost flex h-auto min-h-[40px] w-full items-center justify-start gap-2 rounded-lg px-2.5 py-2 text-sm sm:hidden"
                   onClick={() => { setMoreOpen(false); window.dispatchEvent(new Event('cvaurum:open-palette')) }}
                 >
-                  <Command className="h-4 w-4 text-primary" /> {t('top.paletteHint')}
+                  <Command className="h-4 w-4 text-primary" /> {t('top.findCommand')}
                 </button>
                 <button role="menuitem"
                   className="btn-ghost flex h-auto min-h-[40px] w-full items-center justify-start gap-2 rounded-lg px-2.5 py-2 text-sm sm:hidden"

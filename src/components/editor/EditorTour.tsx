@@ -280,7 +280,7 @@ export function EditorTour() {
             {i > 0 ? `${i} · ` : ''}
             {t(step.titleKey, vars)}
           </div>
-          <button className="btn-icon h-6 w-6 shrink-0" onClick={finish} aria-label={t('tour.skip')} title={t('tour.skip')}>
+          <button className="btn-icon h-6 w-6 shrink-0" onClick={finish} aria-label={t('tour.skip')} title={t('tour.skipShort')}>
             <X className="h-4 w-4" />
           </button>
         </div>

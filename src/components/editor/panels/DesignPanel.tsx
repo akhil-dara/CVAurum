@@ -26,6 +26,7 @@ import { applyRtlSetup, setDatesLanguage, turnRtlOff, type PageScript } from '@/
 import { T } from '@/i18n/T'
 import { useT } from '@/i18n'
 import '@/i18n/enApp'
+import '@/i18n/enAts'
 
 /** Date languages written in Arabic script: offered only where the page is. */
 const ARABIC_SCRIPT_DATE_LANGUAGES = new Set(['fa', 'ar', 'ur'])
@@ -1491,7 +1492,7 @@ function PrintedSizeNote({ doc }: { doc: ResumeDocument }) {
     <p className="-mt-1 text-[11px] leading-snug text-muted-foreground" data-testid="printed-size-note">
       {t(body < set ? 'design.printingShrank' : 'design.printingEnlarged', {
         body: p(body),
-        pages: result.pages,
+        pages: t(result.pages === 1 ? 'fit.pageOne' : 'fit.pagesMany', { n: result.pages }),
       })}{' '}
       <button
         type="button"

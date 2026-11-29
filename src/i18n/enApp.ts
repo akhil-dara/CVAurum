@@ -603,10 +603,8 @@ export const enApp = {
     'How every section title is drawn, in one move. A section that picked its own in its Style sheet keeps it; Auto hands them all back to the template.',
   'design.headingRuleNote':
     "The air under a section title, and the weight of its rule. Auto keeps the template's rule.",
-  'design.printingShrank':
-    'Printing at {body}: Magic fit shrank it to reach {pages} page(s).',
-  'design.printingEnlarged':
-    'Printing at {body}: Magic fit enlarged it to reach {pages} page(s).',
+  'design.printingShrank': 'Printing at {body}: Magic fit shrank it to reach {pages}.',
+  'design.printingEnlarged': 'Printing at {body}: Magic fit enlarged it to reach {pages}.',
   'design.printAt': 'Print at {pt}',
   'design.hs.auto': "The template's own heading style",
   'design.hs.underline': 'A rule under the title',
@@ -640,13 +638,11 @@ export const enApp = {
   'gallery.tag.photo': 'Photo',
   'gallery.tag.timeline': 'Timeline',
   'gallery.strictest': 'Strictest',
-  'gallery.strictestHint':
-    'The plainest single-column layouts — the safest bet with an unusually literal parser',
-  'gallery.matches': '{n} match(es)',
+  'gallery.strictestHint': 'The plainest single-column layouts - the safest bet with an unusually literal parser',
+  'gallery.matches': '{n} matches',
   'gallery.clear': 'Clear',
   'gallery.clearFilters': 'Clear filters',
-  'gallery.allHold':
-    'Every filter has to hold at once, and some tags never appear together — a design is single-column or two-column, not both.',
+  'gallery.allHold': 'Every filter has to hold at once, and some tags never appear together - a design is single-column or two-column, not both.',
 
   // ------------------------------------------- a section's Style popover
   'gear.styleSettings': 'Style & settings',
@@ -728,7 +724,7 @@ export const enApp = {
   'tour.s11.title': 'Download, free',
   'tour.s11.body':
     'PDF or Word, unlimited, no account, no watermark. The PDF is real selectable text, tagged for screen readers (PDF/UA-1) and archival (PDF/A-2B).',
-  'gear.g.thisIcon': 'This section’s icon',
+  'gear.g.thisIcon': "This section's icon",
   'field.ph.yourName': 'Your name',
   'field.ph.headline': 'e.g. Product Manager',
   'field.logo': 'Logo',
@@ -904,6 +900,9 @@ export const enApp = {
   'gear.t.numDot': 'A figure and a full stop (1., 2., 3.)',
   'gear.t.numRoman': 'Roman capitals (I, II, III)',
   'gallery.tag.atsSafe': 'Ats safe',
+  'gallery.matchOne': '{n} match',
+  'tour.skipShort': 'Skip',
+  'top.findCommand': 'Find a command…',
 } as const
 
 export type AppKey = keyof typeof enApp

@@ -61,6 +61,7 @@ import { cn } from '@/lib/utils'
 import { useT } from '@/i18n'
 import { useLabel, type Label } from '@/i18n/labels'
 import '@/i18n/enSite'
+import { Sentence } from '@/i18n/Sentence'
 
 const CANONICAL = 'https://cvaurum.com/examples'
 
@@ -331,7 +332,10 @@ export function Examples() {
 
             <div className="mt-3.5 flex flex-wrap items-center gap-2">
               <p className="text-sm text-muted-foreground" aria-live="polite">
-                {t(shown.length === 1 ? 'ex.countOne' : 'ex.count', { n: shown.length })}
+                <Sentence
+                  text={t(shown.length === 1 ? 'ex.countOne' : 'ex.count')}
+                  values={{ n: <strong className="font-semibold tabular-nums text-foreground">{shown.length}</strong> }}
+                />
               </p>
               {chosen.map((c) => (
                 <button

@@ -35,7 +35,7 @@ export function PhoneResumesLink() {
     <Link
       className="btn-outline btn-sm gap-1.5 whitespace-nowrap px-2 sm:hidden"
       to="/app"
-      aria-label={`${t('common.myResumes')}, ${n}`}
+      aria-label={t('common.myResumesSaved', { n })}
     >
       <span aria-hidden>{t('common.myResumes')}</span>
       <span className="rounded-full bg-primary px-1.5 text-[11px] font-semibold leading-4 text-primary-foreground tabular-nums" aria-hidden>

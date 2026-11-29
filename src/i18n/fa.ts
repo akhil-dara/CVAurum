@@ -206,4 +206,5 @@ export const fa: Record<ShellKey, string> = {
   'canvas.removeEntry': 'حذف {label}',
   'gear.iconAutoTitle': 'نشانه‌ای که عنوان این بخش پیشنهاد می‌کند ({glyph})',
   'gear.iconAria': 'نشانک {name}',
+  'common.myResumesSaved': 'رزومه‌های من، {n} ذخیره‌شده',
 }

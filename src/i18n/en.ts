@@ -117,8 +117,7 @@ export const en = {
     'Privacy, open source, design, ATS, offline: what CVAurum does on each, measured, and the question worth asking of any other builder you are weighing.',
   'land.askOthers': 'Ask of any other builder',
   'land.privacyTitle': 'A private resume builder: your resume never leaves your device',
-  'land.privacy1':
-    'Most online builders upload your career history to their servers. CVAurum doesn’t have a server. Your content, your photo and your exports are made and kept in your browser.',
+  'land.privacy1': "Most online builders upload your career history to their servers. CVAurum doesn't have a server. Your content, your photo and your exports are made and kept in your browser.",
   'land.privacy2':
     'A backup file holds every resume and restores them anywhere. The code is open, so you can check all of this yourself.',
   'land.readSource': 'Read the source',
@@ -207,7 +206,7 @@ export const en = {
     'Style copied — Paste it here, or paint it onto All sections at once.',
   'gear.painterCopy':
     'Copy this section’s look (heading, layout, bullets…), then open another section’s Style panel and Paste it there.',
-  'gear.copyStyleTitle': 'Copy this section’s style',
+  'gear.copyStyleTitle': "Copy this section's style",
   'gear.pasteTitle': 'Paste the copied style onto this section',
   'gear.allTitle': 'Paint the copied style onto every section',
   'gear.linkLineNote':
@@ -226,6 +225,7 @@ export const en = {
   'canvas.removeEntry': 'Remove {label}',
   'gear.iconAutoTitle': "The glyph this section's title suggests ({glyph})",
   'gear.iconAria': '{name} icon',
+  'common.myResumesSaved': 'My resumes, {n} saved',
 } as const
 
 export type ShellKey = keyof typeof en

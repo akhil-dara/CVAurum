@@ -56,7 +56,7 @@ export const enSite = {
   'ex.sort': 'Sort',
   'ex.sortAria': 'Sort the examples',
   'ex.count': '{n} examples',
-  'ex.countOne': '1 example',
+  'ex.countOne': '{n} example',
   'ex.removeFilter': 'Remove the {label} filter',
   'ex.clearSearch': 'Clear the search',
   'ex.noneTitle': 'Nothing matches all of those at once',

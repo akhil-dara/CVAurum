@@ -74,7 +74,7 @@ export const faAts: Record<AtsKey, string> = {
   'chip.fits': '{pages} · متن {pt}',
   'chip.page': 'صفحه',
   'chip.pages': 'صفحه',
-  'chip.outOfReach': '{pages} · رسیدن به {target} صفحه ممکن نیست',
+  'chip.outOfReach': '{pages} · رسیدن به {target} ممکن نیست',
   'chip.move': 'حرکت',
   'chip.moves': 'حرکت',
   'chip.shrunkTitle':
@@ -116,9 +116,6 @@ export const faAts: Record<AtsKey, string> = {
   'ats.jdLabel': 'تطبیق با آگهی',
   'ats.jdMatched': '{matched} از {total} کلیدواژه یافت شد',
   'ats.simTitle': '{n} سامانه این رزومه را چطور می‌خوانند',
-  'ats.simBodyBefore':
-    'شبیه‌سازی قطعی از خواندن رزومه‌ات توسط سامانه‌های بزرگ ATS. ضعیف‌ترینشان جلوی تو را می‌گیرد — و الان امتیازش ',
-  'ats.simBodyAfter': '.',
   'ats.profileExtracts': 'پروفایلی که بیرون می‌کشد',
   'ats.parseScoreTitle': '{name} — امتیاز خواندن {score}',
   'ats.roleOne': '۱ نقش',
@@ -346,9 +343,8 @@ export const faAts: Record<AtsKey, string> = {
   'atsSee.copied': 'کپی شد',
 
   // -------------------------------------- برگهٔ سبک یک بخش
-  'export.missingOne': '«{file}» دانلود شد، ولی یک کاراکتر قابل رسم نبود و حذف شد: {chars}. هنوز هیچ فونت همراهی آن را ندارد.',
-  'export.missingMany':
-    '«{file}» دانلود شد، ولی {n} کاراکتر قابل رسم نبودند و حذف شدند: {chars}. هنوز هیچ فونت همراهی این‌ها را ندارد.',
+  'export.missingOne': '«{file}» دانلود شد، ولی یک نویسه رسم نشد و کنار گذاشته شد: {chars}. هنوز هیچ فونت همراهی این نویسه را ندارد.',
+  'export.missingMany': '«{file}» دانلود شد، ولی {n} نویسه رسم نشد و کنار گذاشته شد: {chars}. هنوز هیچ فونت همراهی این نویسه‌ها را ندارد.',
   'export.doneOne': '«{file}» دانلود شد · یک صفحه · {size}',
   'export.doneMany': '«{file}» دانلود شد · {n} صفحه · {size}',
   'export.backupOffer': '{done}. رزومه‌هایت فقط در همین مرورگر هستند — یک نسخهٔ پشتیبان هم نگه دار.',
@@ -369,4 +365,6 @@ export const faAts: Record<AtsKey, string> = {
   'fit.useSetTitle': 'متن را با {pt} که خودت گذاشتی چاپ کن. ممکن است صفحه‌های بیشتری بخواهد؛ جادوی تناسب خاموش می‌شود.',
   'fit.printingToast': 'با {pt} که خودت گذاشتی چاپ می‌شود. ممکن است به صفحه‌های بیشتری برود.',
   'chip.fitsBare': 'جا می‌شود در {pages}',
+  'ats.simBody': 'شبیه‌سازی قطعی از خواندن رزومه‌ات توسط سامانه‌های بزرگ ATS. ضعیف‌ترینشان جلوی تو را می‌گیرد — و الان امتیازش {score} است.',
+  'ats.weakOpenerOne': '{n} شروع ضعیف',
 }

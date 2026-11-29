@@ -679,6 +679,7 @@ export const LABELS = {
   'A figure and a full stop (1., 2., 3.)': 'gear.t.numDot',
   'Roman capitals (I, II, III)': 'gear.t.numRoman',
   'Ats safe': 'gallery.tag.atsSafe',
+  'Add a section': 'content.addSection',
 } as const satisfies Record<string, MsgKey>
 
 /** Every panel label that has a translation: what `<T>`, `L()` and a field's

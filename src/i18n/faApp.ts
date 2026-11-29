@@ -591,8 +591,8 @@ export const faApp: Record<AppKey, string> = {
   'design.justifyNote': 'هم‌تراز دو طرف، لبهٔ خلاصه‌ها و بولت‌ها را صاف می‌کند. سرفصل‌ها، تاریخ‌ها و ستون کناری لبهٔ خودشان را نگه می‌دارند.',
   'design.headingStyleNote': 'همهٔ عنوان‌های بخش را یک‌جا می‌کشد. بخشی که در برگهٔ سبک خودش سبکی انتخاب کرده همان را نگه می‌دارد؛ «خودکار» همه را به قالب برمی‌گرداند.',
   'design.headingRuleNote': 'فضای زیر عنوان بخش و ضخامت خطش. «خودکار» خط خودِ قالب را نگه می‌دارد.',
-  'design.printingShrank': 'چاپ در {body}: تناسب جادویی برای رسیدن به {pages} صفحه کوچکش کرد.',
-  'design.printingEnlarged': 'چاپ در {body}: تناسب جادویی برای رسیدن به {pages} صفحه بزرگش کرد.',
+  'design.printingShrank': 'چاپ با {body}: تناسب جادویی آن را کوچک کرد تا به {pages} برسد.',
+  'design.printingEnlarged': 'چاپ با {body}: تناسب جادویی آن را بزرگ کرد تا به {pages} برسد.',
   'design.printAt': 'چاپ با {pt}',
   'design.hs.auto': 'سبک سرفصل خودِ قالب',
   'design.hs.underline': 'خطی زیر عنوان',
@@ -886,4 +886,7 @@ export const faApp: Record<AppKey, string> = {
   'gear.t.numDot': 'عدد و نقطه (.1، .2، .3)',
   'gear.t.numRoman': 'عدد رومی (I، II، III)',
   'gallery.tag.atsSafe': 'سازگار با ATS',
+  'gallery.matchOne': '{n} طرح',
+  'tour.skipShort': 'رد کردن',
+  'top.findCommand': 'یافتن فرمان…',
 }

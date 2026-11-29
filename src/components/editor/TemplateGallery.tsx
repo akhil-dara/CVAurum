@@ -152,7 +152,7 @@ export function TemplateGallery({ doc }: { doc: ResumeDocument }) {
       </div>
       {narrowed && (
         <div className="flex items-center justify-between gap-2 text-[11px] text-muted-foreground">
-          <span aria-live="polite">{t('gallery.matches', { n: shown.length })}</span>
+          <span aria-live="polite">{t(shown.length === 1 ? 'gallery.matchOne' : 'gallery.matches', { n: shown.length })}</span>
           <button className="transition hover:text-foreground" onClick={() => setFilter(EMPTY_FILTER)}>
             {t('gallery.clear')}
           </button>

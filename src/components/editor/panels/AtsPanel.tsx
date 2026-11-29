@@ -180,7 +180,7 @@ function WritingCard({ doc }: { doc: ResumeDocument }) {
             {t('ats.bulletsClean', { clean: report.cleanCount, total: report.bulletCount })}
             {report.totals['no-metric'] ? ` · ${t('ats.missingMetric', { n: report.totals['no-metric'] })}` : ''}
             {report.totals['weak-opener']
-              ? ` · ${t('ats.weakOpeners', { n: report.totals['weak-opener'] })}`
+              ? ` · ${t(report.totals['weak-opener'] === 1 ? 'ats.weakOpenerOne' : 'ats.weakOpeners', { n: report.totals['weak-opener'] })}`
               : ''}
           </p>
         </div>
